@@ -1041,13 +1041,26 @@
                     athletes = (data || []).map(hydrateAthleteRow);
                     if (!activeAthleteId && athletes[0]) activeAthleteId = athletes[0].rowId;
                 } else {
-                    const { data, error } = await sb.from('atletas_emg').select('*').eq('auth_user_id', currentAuthUser.id).single();
-                    if (error || !data) {
+                    let foundRow = null;
+                    const { data: byUid } = await sb.from('atletas_emg').select('*').eq('auth_user_id', currentAuthUser.id).maybeSingle();
+                    if (byUid) {
+                        foundRow = byUid;
+                    } else if (currentAuthUser.email) {
+                        const { data: byEmail } = await sb.from('atletas_emg').select('*').ilike('correo', currentAuthUser.email).maybeSingle();
+                        if (byEmail) {
+                            foundRow = byEmail;
+                            if (!byEmail.auth_user_id) {
+                                await sb.from('atletas_emg').update({ auth_user_id: currentAuthUser.id }).eq('id', byEmail.id);
+                            }
+                        }
+                    }
+                    if (!foundRow) {
                         athletes = [];
+                        activeAthleteId = null;
                         showToast('Tu cuenta aún no está vinculada en atletas_emg.', true);
                         return;
                     }
-                    const ath = hydrateAthleteRow(data);
+                    const ath = hydrateAthleteRow(foundRow);
                     athletes = [ath];
                     activeAthleteId = ath.rowId;
                 }
@@ -1958,7 +1971,14 @@
             // ---------------- PORTAL DEL ATLETA (SOLO LECTURA) ----------------
             function renderAthletePortal(rowId) {
                 const a = athletes.find(x => x.rowId === rowId) || athletes[0];
-                if (!a) return;
+                if (!a) {
+                    document.getElementById('ap-name').textContent = 'Perfil pendiente de vincular';
+                    document.getElementById('ap-dates').textContent = `Correo: ${currentAuthUser && currentAuthUser.email ? currentAuthUser.email : '—'} · Pide a tu coach que enlace o cree tu perfil en atletas_emg.`;
+                    document.getElementById('ap-remaining').textContent = '—';
+                    document.getElementById('ap-progress-pct').textContent = '0%';
+                    document.getElementById('ap-progress-bar').style.width = '0%';
+                    return;
+                }
 
                 const m = getAthleteMetrics(a);
                 const b = getValidityBadge(a);
