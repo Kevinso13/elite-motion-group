@@ -113,10 +113,19 @@
                             Error al iniciar sesión. Verifica el correo y la contraseña.
                         </div>
 
-                        <button type="submit" id="login-submit-btn"
-                            class="w-full py-3.5 px-5 rounded-xl bg-carbon hover:bg-bronce text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition shadow-xs cursor-pointer">
-                            Ingresar como Coach
-                        </button>
+                        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                            <button type="submit" id="login-submit-btn"
+                                class="flex-1 py-3.5 px-5 rounded-xl bg-carbon hover:bg-bronce text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition shadow-xs cursor-pointer">
+                                Ingresar como Coach
+                            </button>
+                            <button type="button" id="btn-send-pass-link"
+                                class="py-3.5 px-4 rounded-xl bg-arena hover:bg-piedra border border-piedra text-carbon text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                                Crear / Cambiar Clave
+                            </button>
+                        </div>
+                        <p id="pass-link-help" class="text-[11px] text-cafe leading-relaxed">
+                            Tu usuario es el <strong>correo</strong> que registró tu coach. Si aún no tienes contraseña, escribe tu correo y pulsa <strong>Crear / Cambiar Clave</strong> para recibir un enlace de activación.
+                        </p>
                     </form>
                 </div>
 
@@ -178,6 +187,9 @@
                     </span>
                     <button type="button" id="btn-print-view" class="px-3 py-2 rounded-xl bg-arena hover:bg-piedra/70 border border-piedra text-xs font-bold text-carbon transition cursor-pointer">
                         Imprimir / PDF
+                    </button>
+                    <button type="button" id="btn-open-pass-modal" class="px-3 py-2 rounded-xl bg-arena hover:bg-piedra border border-piedra text-carbon text-xs font-bold transition cursor-pointer">
+                        Contraseña
                     </button>
                     <button type="button" id="btn-logout" class="px-3.5 py-2 rounded-xl bg-carbon hover:bg-bronce text-white text-xs font-bold transition cursor-pointer">
                         Salir
@@ -763,6 +775,37 @@
         <strong class="block text-white tracking-[0.2em] uppercase mb-1">ELITEMOTIONGROUP</strong>
         <span>elitemotiongroup1@gmail.com · Celular: (310) 815-0519 · Instagram: @elitemotiongroup1</span>
     </footer>
+
+    <!-- Modal Crear / Cambiar Contraseña -->
+    <div id="set-password-modal" class="hidden fixed inset-0 z-50 bg-carbon/75 flex items-center justify-center p-4">
+        <div class="max-w-md w-full bg-white rounded-2xl border border-piedra shadow-2xl p-6 space-y-4 fade-in">
+            <div class="space-y-1">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-bronce">Seguridad de Cuenta</p>
+                <h3 class="editorial-title text-2xl font-bold text-carbon">Configurar Contraseña</h3>
+                <p class="text-xs text-cafe leading-relaxed">
+                    Define tu contraseña personal para iniciar sesión directamente con tu correo y clave en próximas visitas.
+                </p>
+            </div>
+            <form id="set-password-form" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-carbon mb-1">Nueva Contraseña (mín. 6 caracteres) *</label>
+                    <input type="password" id="new-account-pass" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-marfil border border-piedra text-sm text-carbon" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-carbon mb-1">Confirmar Contraseña *</label>
+                    <input type="password" id="confirm-account-pass" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-marfil border border-piedra text-sm text-carbon" />
+                </div>
+                <div class="flex justify-end gap-2.5 pt-2">
+                    <button type="button" id="btn-close-pass-modal" class="px-4 py-2 rounded-xl bg-arena hover:bg-piedra border border-piedra text-xs font-bold text-carbon cursor-pointer">
+                        Después
+                    </button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-carbon hover:bg-bronce text-white text-xs font-bold cursor-pointer">
+                        Guardar Contraseña
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- Modal Confirmación Eliminar Atleta -->
     <div id="delete-athlete-modal" class="hidden fixed inset-0 z-50 bg-carbon/75 flex items-center justify-center p-4">
@@ -2113,6 +2156,62 @@
                     else switchCoachNav('dashboard');
                 } else {
                     renderCoachDashboard();
+                }
+            });
+
+            
+            document.getElementById('btn-send-pass-link').addEventListener('click', async () => {
+                const email = loginEmailInput.value.trim();
+                if (!email) {
+                    showToast('Escribe primero el correo del atleta para enviar el enlace de contraseña.', true);
+                    loginEmailInput.focus();
+                    return;
+                }
+                const { error } = await sb.auth.resetPasswordForEmail(email, {
+                    redirectTo: PORTAL_URL
+                });
+                if (error) {
+                    showToast('No se pudo enviar el enlace: ' + error.message, true);
+                } else {
+                    showToast(`Te enviamos un enlace a ${email}. Al abrirlo podrás crear tu contraseña.`);
+                }
+            });
+
+            function openPassModal() {
+                document.getElementById('new-account-pass').value = '';
+                document.getElementById('confirm-account-pass').value = '';
+                document.getElementById('set-password-modal').classList.remove('hidden');
+            }
+
+            function closePassModal() {
+                document.getElementById('set-password-modal').classList.add('hidden');
+            }
+
+            document.getElementById('btn-open-pass-modal').addEventListener('click', openPassModal);
+            document.getElementById('btn-close-pass-modal').addEventListener('click', closePassModal);
+
+            document.getElementById('set-password-form').addEventListener('submit', async e => {
+                e.preventDefault();
+                const p1 = document.getElementById('new-account-pass').value;
+                const p2 = document.getElementById('confirm-account-pass').value;
+                if (p1 !== p2) {
+                    showToast('Las contraseñas no coinciden.', true);
+                    return;
+                }
+                const { error } = await sb.auth.updateUser({ password: p1 });
+                if (error) {
+                    showToast('Error al guardar contraseña: ' + error.message, true);
+                    return;
+                }
+                closePassModal();
+                showToast('Contraseña guardada. Ya puedes entrar con tu correo y contraseña.');
+            });
+
+            sb.auth.onAuthStateChange((event) => {
+                if (event === 'PASSWORD_RECOVERY') {
+                    setTimeout(() => {
+                        if (currentAuthUser) openPassModal();
+                    }, 300);
                 }
             });
 
