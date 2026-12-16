@@ -1,1146 +1,2053 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Performance Tracker · ELITEMOTIONGROUP</title>
-  <meta name="theme-color" content="#231F1C" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="EMG Tracker" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    :root {
-      --bg-page: #F9F6F1;
-      --bg-white: #FFFFFF;
-      --bg-sand: #EFE8DD;
-      --bg-dark: #231F1C;
-      --text-primary: #1F1B18;
-      --text-secondary: #5A5149;
-      --text-on-dark: #FAF7F2;
-      --bronze: #8A6D50;
-      --bronze-bright: #C6A47E;
-      --border: #DCD2C4;
-      --ok: #2E6F40;
-      --warn: #9A5B13;
-      --radius: 16px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      line-height: 1.55;
-      min-height: 100vh;
-    }
-    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; }
-
-    header {
-      background: var(--bg-dark);
-      color: var(--text-on-dark);
-      border-bottom: 1px solid rgba(198, 164, 126, 0.3);
-      padding: 14px 24px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-    .hdr-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .brand-txt strong { display: block; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #FFFFFF; }
-    .brand-txt span { font-size: 11px; color: var(--bronze-bright); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(198, 164, 126, 0.35);
-      color: var(--text-on-dark);
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bronze-bright); }
-    .dot.live { background: #4ADE80; }
-
-    .container { max-width: 1280px; margin: 24px auto; padding: 0 20px 60px; }
-
-    .card {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: 0 8px 24px rgba(31, 27, 24, 0.04);
-      margin-bottom: 18px;
-    }
-
-    .login-box { max-width: 440px; margin: 44px auto; }
-    .login-box h1 { font-size: 34px; margin-bottom: 6px; }
-    .login-box p.sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 20px; }
-
-    .form-group { margin-bottom: 13px; }
-    label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; color: var(--text-primary); }
-    input, select, textarea {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: var(--bg-page);
-      font-family: inherit;
-      font-size: 13.5px;
-      color: var(--text-primary);
-    }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--bronze); background: #FFFFFF; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 1.5px solid var(--bg-dark);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .btn-dark { background: var(--bg-dark); color: #FFFFFF; }
-    .btn-dark:hover { background: var(--bronze); border-color: var(--bronze); }
-    .btn-bronze { background: var(--bronze); border-color: var(--bronze); color: #FFFFFF; }
-    .btn-bronze:hover { background: var(--bg-dark); border-color: var(--bg-dark); }
-    .btn-light { background: #FFFFFF; color: var(--text-primary); border-color: var(--border); }
-    .btn-light:hover { border-color: var(--bg-dark); }
-    .btn-sm { padding: 7px 14px; font-size: 11px; }
-
-    .notice {
-      padding: 11px 15px;
-      border-radius: 12px;
-      font-size: 13px;
-      margin-bottom: 16px;
-      border: 1px solid var(--border);
-      background: var(--bg-sand);
-    }
-    .notice.warn { border-color: #D49B4B; background: #FFF8EC; color: var(--warn); font-weight: 600; }
-    .notice.ok { border-color: #67A879; background: #F1FAF3; color: var(--ok); font-weight: 600; }
-
-    .layout-coach { display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: start; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-
-    .athlete-item {
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-page);
-      margin-bottom: 9px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .athlete-item:hover, .athlete-item.active {
-      background: var(--bg-dark);
-      color: #FFFFFF;
-      border-color: var(--bg-dark);
-    }
-    .athlete-item.active small { color: var(--bronze-bright); }
-    .athlete-item small { display: block; font-size: 11.5px; color: var(--text-secondary); }
-
-    .kpi {
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .kpi small { display: block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bronze); }
-    .kpi strong { font-size: 18px; font-weight: 800; color: var(--text-primary); }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 18px;
-    }
-    .tab-btn {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-page);
-      color: var(--text-primary);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .tab-btn.active {
-      background: var(--bg-dark);
-      color: #FFFFFF;
-      border-color: var(--bg-dark);
-    }
-
-    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--bronze); font-weight: 800; }
-    tr.clickable-row:hover td { background: var(--bg-page); cursor: pointer; }
-
-    .check-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px 14px;
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-    .check-item input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--bronze);
-      cursor: pointer;
-    }
-
-    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
-    .photo-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--bg-page);
-    }
-    .photo-card img { width: 100%; height: 185px; object-fit: cover; display: block; }
-    .photo-card .meta { padding: 8px 10px; font-size: 11.5px; }
-    .photo-card .meta strong { display: block; color: var(--text-primary); }
-
-    .progress-bar {
-      width: 100%;
-      height: 10px;
-      background: var(--bg-sand);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 8px 0 18px;
-    }
-    .progress-fill { height: 100%; background: var(--bronze); transition: width 0.3s ease; }
-
-    .hidden { display: none !important; }
-
-    @media (max-width: 900px) {
-      .layout-coach, .grid-2, .grid-3, .grid-4, .check-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EMG Portal y Gestión · ELITEMOTIONGROUP</title>
+    <meta name="theme-color" content="#1F1B18" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        marfil: '#F9F6F1',
+                        arena: '#EFE8DD',
+                        piedra: '#DCD2C4',
+                        carbon: '#1F1B18',
+                        bronce: '#8A6D50',
+                        'bronce-claro': '#C6A47E',
+                        cafe: '#4D453E',
+                        'cafe-oscuro': '#2E2925'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #F9F6F1;
+            color: #1F1B18;
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .editorial-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F9F6F1; }
+        ::-webkit-scrollbar-thumb { background: #DCD2C4; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8A6D50; }
+        .fade-in { animation: fadeIn 0.22s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media print {
+            body { background: #FFFFFF !important; color: #1F1B18 !important; }
+            .no-print { display: none !important; }
+            .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; }
+        }
+    </style>
 </head>
-<body>
-  <header>
-    <div class="hdr-inner">
-      <div class="brand-txt">
-        <strong>ELITEMOTIONGROUP</strong>
-        <span>Performance Tracker · Seguimiento Semanal y Ciclo</span>
-      </div>
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <span class="status-pill" id="connStatus">
-          <span class="dot" id="connDot"></span>
-          <span id="connText">Conectando...</span>
-        </span>
-        <button class="btn btn-light btn-sm hidden" id="btnLogout" onclick="cerrarSesion()">Cerrar sesión</button>
-      </div>
+<body class="min-h-screen antialiased selection:bg-bronce/20 selection:text-carbon flex flex-col">
+
+    <!-- Notificaciones Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- =====================================================================
+         PANTALLA DE INICIO: ACCESO COACH Y ATLETA (SUPABASE AUTH)
+         ===================================================================== -->
+    <div id="login-view" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-marfil">
+        <div class="w-full max-w-4xl bg-white border border-piedra rounded-3xl shadow-md p-6 sm:p-10 fade-in">
+            <div class="text-center border-b border-piedra pb-6 mb-7">
+                <svg class="w-24 h-16 mx-auto mb-2" viewBox="0 0 180 116" role="img" xmlns="http://www.w3.org/2000/svg">
+                    <title>ELITEMOTIONGROUP</title>
+                    <path d="M44 72 L57 42 C62 32 71 26 84 22 L118 12 L110 24 L78 34 C72 36 69 39 67 45 L108 35 L101 46 L63 57 C60 58 58 60 57 63 L96 53 L88 65 L44 72 Z" fill="#8A6D50"></path>
+                    <text x="90" y="100" text-anchor="middle" fill="#1F1B18" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="18" letter-spacing="7">ELITE</text>
+                </svg>
+                <p class="text-[11px] font-bold uppercase tracking-[0.26em] text-bronce">ELITEMOTIONGROUP · Ciclo de 90 Días</p>
+                <h1 class="editorial-title text-3xl sm:text-4xl font-bold text-carbon mt-1">EMG Portal y Gestión</h1>
+                <p class="text-xs sm:text-sm text-cafe mt-1">Inicia sesión para gestionar el equipo como coach o consultar tu plan, días restantes y evolución en tiempo real.</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mb-6">
+                <button type="button" id="role-tab-coach"
+                    class="py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-carbon text-white border-2 border-carbon transition cursor-pointer">
+                    Acceso Coach (Vanessa Tovar)
+                </button>
+                <button type="button" id="role-tab-athlete"
+                    class="py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-arena text-carbon border-2 border-piedra hover:border-bronce transition cursor-pointer">
+                    Acceso Atleta (Portal Celular)
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+                <div class="lg:col-span-7 bg-marfil/70 border border-piedra rounded-2xl p-5 sm:p-6">
+                    <form id="login-form" class="space-y-4">
+                        <input type="hidden" id="login-role" value="coach" />
+                        <div>
+                            <label id="login-user-label" for="login-email" class="block text-xs font-bold uppercase tracking-wider text-carbon mb-1.5">
+                                Correo del Coach
+                            </label>
+                            <input type="email" id="login-email" required autocomplete="email" placeholder="elitemotiongroup1@gmail.com"
+                                class="w-full px-4 py-3 rounded-xl bg-white border border-piedra text-sm text-carbon font-medium focus:outline-none focus:border-bronce" />
+                        </div>
+                        <div>
+                            <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-carbon mb-1.5">
+                                Contraseña
+                            </label>
+                            <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••"
+                                class="w-full px-4 py-3 rounded-xl bg-white border border-piedra text-sm text-carbon font-medium focus:outline-none focus:border-bronce" />
+                        </div>
+
+                        <div id="login-error" class="hidden text-xs font-semibold text-red-800 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
+                            Error al iniciar sesión. Verifica el correo y la contraseña.
+                        </div>
+
+                        <button type="submit" id="login-submit-btn"
+                            class="w-full py-3.5 px-5 rounded-xl bg-carbon hover:bg-bronce text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition shadow-xs cursor-pointer">
+                            Ingresar como Coach
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-5 bg-arena/65 border border-piedra rounded-2xl p-5 space-y-4">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-widest text-bronce">Nube Supabase Activa</p>
+                        <h2 class="editorial-title text-2xl font-bold text-carbon">Cuenta Oficial</h2>
+                        <p class="text-xs text-cafe mt-0.5">Sincronización en tiempo real entre el panel del coach y el portal del atleta.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-white border border-piedra space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-carbon">Coach · ELITEMOTIONGROUP</span>
+                            <button type="button" id="fill-coach-demo" class="text-[11px] font-bold text-bronce hover:underline cursor-pointer">Usar correo oficial</button>
+                        </div>
+                        <p class="text-xs text-cafe">Correo: <strong class="text-carbon">elitemotiongroup1@gmail.com</strong></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-white border border-piedra text-xs text-cafe space-y-1">
+                        <p class="font-bold text-carbon">¿Eres atleta?</p>
+                        <p>Ingresa con el correo registrado por tu coach y tu contraseña para ver tu tiempo restante, fases, semanas, medidas, fotos y pagos en vivo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-  </header>
 
-  <div class="container">
-    <!-- LOGIN -->
-    <div class="card login-box" id="loginView">
-      <h1>Acceso al Portal</h1>
-      <p class="sub">Ingresa con tu correo y contraseña para ver tu progreso en tiempo real o gestionar el portal del coach.</p>
-      <div id="loginMsg" class="notice warn hidden"></div>
-      <form onsubmit="iniciarSesion(event)">
-        <div class="form-group">
-          <label for="loginEmail">Correo electrónico</label>
-          <input type="email" id="loginEmail" required placeholder="tu.correo@ejemplo.com" />
+    <!-- =====================================================================
+         APLICACIÓN PRINCIPAL (COACH O ATLETA)
+         ===================================================================== -->
+    <div id="main-app" class="hidden flex-1 flex flex-col">
+
+        <header class="no-print sticky top-0 z-30 bg-white border-b border-piedra shadow-2xs">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <svg class="w-11 h-8 shrink-0" viewBox="0 0 180 116" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M44 72 L57 42 C62 32 71 26 84 22 L118 12 L110 24 L78 34 C72 36 69 39 67 45 L108 35 L101 46 L63 57 C60 58 58 60 57 63 L96 53 L88 65 L44 72 Z" fill="#8A6D50"></path>
+                        <text x="90" y="100" text-anchor="middle" fill="#1F1B18" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="18" letter-spacing="7">ELITE</text>
+                    </svg>
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase tracking-[0.22em] text-bronce">ELITEMOTIONGROUP</span>
+                        <span id="header-role-title" class="editorial-title text-lg font-bold text-carbon leading-none">Panel del Coach</span>
+                    </div>
+                </div>
+
+                <nav id="coach-nav" class="hidden flex-wrap items-center gap-1.5 bg-marfil p-1 rounded-xl border border-piedra">
+                    <button type="button" data-cnav="dashboard" class="cnav-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-carbon text-white cursor-pointer">Base de Datos</button>
+                    <button type="button" data-cnav="enroll" class="cnav-btn px-3.5 py-2 rounded-lg text-xs font-bold text-cafe hover:text-carbon cursor-pointer">+ Inscribir Atleta</button>
+                    <button type="button" data-cnav="tracker" class="cnav-btn px-3.5 py-2 rounded-lg text-xs font-bold text-cafe hover:text-carbon cursor-pointer">Hoja de Vida &amp; Tracker</button>
+                    <button type="button" data-cnav="alerts" class="cnav-btn px-3.5 py-2 rounded-lg text-xs font-bold text-cafe hover:text-carbon cursor-pointer flex items-center gap-1.5">
+                        <span>Vencimientos</span>
+                        <span id="header-alert-count" class="px-1.5 py-0.5 rounded-full text-[10px] bg-amber-100 text-amber-900 font-extrabold">0</span>
+                    </button>
+                    <button type="button" data-cnav="sync" class="cnav-btn px-3.5 py-2 rounded-lg text-xs font-bold text-cafe hover:text-carbon cursor-pointer">Respaldo JSON</button>
+                </nav>
+
+                <div class="flex items-center gap-2">
+                    <span id="live-sync-pill" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-800">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+                        <span id="sync-status-label">Nube activa</span>
+                    </span>
+                    <button type="button" id="btn-print-view" class="px-3 py-2 rounded-xl bg-arena hover:bg-piedra/70 border border-piedra text-xs font-bold text-carbon transition cursor-pointer">
+                        Imprimir / PDF
+                    </button>
+                    <button type="button" id="btn-logout" class="px-3.5 py-2 rounded-xl bg-carbon hover:bg-bronce text-white text-xs font-bold transition cursor-pointer">
+                        Salir
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+            <!-- Banner de Alerta Global de Próximos a Vencer para el Coach -->
+            <div id="coach-expiry-banner" class="hidden no-print bg-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 fade-in">
+                <div class="text-xs sm:text-sm text-amber-950">
+                    <strong class="font-extrabold">Alerta de Renovación:</strong>
+                    <span id="coach-expiry-banner-text">Hay atletas próximos a vencer.</span>
+                </div>
+                <button type="button" id="btn-banner-go-alerts" class="px-3.5 py-1.5 rounded-xl bg-amber-900 text-white text-xs font-bold shrink-0 cursor-pointer">
+                    Ver Vencimientos
+                </button>
+            </div>
+
+            <!-- ===============================================================
+                 MODO COACH: VISTA 1 · BASE DE DATOS MAESTRA Y KPIs
+                 =============================================================== -->
+            <section id="coach-view-dashboard" class="hidden space-y-6 fade-in">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-bronce">Dirección Técnica · Vanessa Tovar</p>
+                        <h2 class="editorial-title text-3xl font-bold text-carbon">Base de Datos Maestra de Atletas</h2>
+                    </div>
+                    <button type="button" id="btn-go-enroll-top" class="px-5 py-2.5 rounded-xl bg-carbon hover:bg-bronce text-white text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                        + Inscribir Nuevo Atleta
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white border border-piedra rounded-2xl p-5">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-bronce">Total Atletas</p>
+                        <p id="ckpi-total" class="editorial-title text-3xl font-bold text-carbon mt-1">0</p>
+                        <p class="text-xs text-cafe mt-0.5">Perfiles sincronizados en la nube</p>
+                    </div>
+                    <div class="bg-white border border-piedra rounded-2xl p-5">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-bronce">Activos en 90 Días</p>
+                        <p id="ckpi-active" class="editorial-title text-3xl font-bold text-emerald-800 mt-1">0</p>
+                        <p class="text-xs text-cafe mt-0.5">Seguimiento en curso</p>
+                    </div>
+                    <div class="bg-white border border-piedra rounded-2xl p-5">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-bronce">Próximos a Vencer (≤15d)</p>
+                        <p id="ckpi-expiring" class="editorial-title text-3xl font-bold text-amber-800 mt-1">0</p>
+                        <p class="text-xs text-cafe mt-0.5">Requieren aviso de renovación</p>
+                    </div>
+                    <div class="bg-white border border-piedra rounded-2xl p-5">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-bronce">Ingresos Registrados</p>
+                        <p id="ckpi-revenue" class="editorial-title text-3xl font-bold text-carbon mt-1">$0</p>
+                        <p class="text-xs text-cafe mt-0.5">Acumulado COP</p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-piedra rounded-2xl p-4 flex flex-col md:flex-row gap-3">
+                    <input type="text" id="coach-search" placeholder="Buscar por nombre, código (EMG-001) o correo..."
+                        class="flex-1 px-4 py-2.5 rounded-xl bg-marfil border border-piedra text-sm text-carbon focus:outline-none focus:border-bronce focus:bg-white" />
+                    <select id="coach-filter-mod" class="px-3.5 py-2.5 rounded-xl bg-marfil border border-piedra text-xs font-semibold text-carbon">
+                        <option value="ALL">Todas las modalidades</option>
+                        <option value="Entrenamiento Híbrido">Entrenamiento Híbrido</option>
+                        <option value="Gimnasio | Musculación">Gimnasio | Musculación</option>
+                        <option value="Entrenamiento Individual">Entrenamiento Individual</option>
+                    </select>
+                </div>
+
+                <div class="bg-white border border-piedra rounded-2xl overflow-hidden shadow-2xs">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-arena/70 border-b border-piedra text-[11px] font-bold uppercase tracking-wider text-carbon">
+                                    <th class="py-3.5 px-4">Código</th>
+                                    <th class="py-3.5 px-4">Atleta &amp; Correo Portal</th>
+                                    <th class="py-3.5 px-4">Modalidad</th>
+                                    <th class="py-3.5 px-4">Ciclo 90 Días</th>
+                                    <th class="py-3.5 px-4">Tiempo Restante</th>
+                                    <th class="py-3.5 px-4 text-right">Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="coach-athletes-tbody" class="divide-y divide-piedra/60"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===============================================================
+                 MODO COACH: VISTA 2 · INSCRIBIR NUEVO ATLETA
+                 =============================================================== -->
+            <section id="coach-view-enroll" class="hidden space-y-6 fade-in">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-bronce">Alta de Expediente y Portal</p>
+                    <h2 class="editorial-title text-3xl font-bold text-carbon">Inscribir Nuevo Atleta</h2>
+                    <p class="text-xs text-cafe mt-1">Guarda el perfil en Supabase y envía su enlace de acceso al correo del atleta.</p>
+                </div>
+
+                <form id="enroll-athlete-form" class="bg-white border border-piedra rounded-2xl p-6 sm:p-8 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-carbon mb-1">Código Atleta *</label>
+                            <input type="text" id="new-ath-code" required class="w-full px-3.5 py-2.5 rounded-xl bg-marfil border border-piedra text-sm font-bold text-carbon" />
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold uppercase text-carbon mb-1">Nombre Completo *</label>
+                            <input type="text" id="new-ath-name" required placeholder="Ej. Valentina Gómez Ortiz" class="w-full px-3.5 py-2.5 rounded-xl bg-marfil border border-piedra text-sm text-carbon" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-carbon mb-1">Documento ID *</label>
+                            <input type="text" id="new-ath-doc" required placeholder="C.C. / Documento" class="w-full px-3.5 py-2.5 rounded-xl bg-marfil border border-piedra text-sm text-carbon" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-carbon mb-1">WhatsApp *</label>
+                            <input type="text" id="new-ath-wa" required placeholder="573108150519" class="w-full px-3.5 py-2.5 rounded-xl bg-marfil border border-piedra text-sm text-carbon" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-carbon mb-1">Modalidad *</label>
+                            <select id="new-ath-mod" class="w-full px-3.5 py-2.5 rounded-xl bg-marfil border border-piedra text-sm text-carbon">
+                                <option value="Entrenamiento Híbrido">Entrenamiento Híbrido</option>
+                                <option value="Gimnasio | Musculación">Gimnasio | Musculación</option>
+                                <option value="Entrenamiento Individual">Entrenamiento Individual</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-arena/60 border border-piedra space-y-3">
+                        <p class="text-xs font-bold uppercase tracking-wider text-bronce">Correo de Acceso y Fechas del Ciclo (+90 Días)</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-carbon mb-1">Usuario / Alias Portal *</label>
+                                <input type="text" id="new-ath-user" required placeholder="ej. valentina.emg" class="w-full px-3.5 py-2 rounded-xl bg-white border border-piedra text-sm font-semibold text-carbon" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-carbon mb-1">Correo del Atleta (Auth) *</label>
+                                <input type="email" id="new-ath-email" required placeholder="atleta@correo.com" class="w-full px-3.5 py-2 rounded-xl bg-white border border-piedra text-sm font-semibold text-carbon" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-carbon mb-1">Fecha Inicio (+90 días) *</label>
+                                <input type="date" id="new-ath-start" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-piedra text-sm text-carbon" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-carbon mb-1">Objetivo Principal a 90 Días *</label>
+                            <textarea id="new-ath-goal" rows="2" required placeholder="Ej. Recomposición corporal, fuerza y adherencia constante" class="w-full px-3.5 py-2.5 rounded-xl bg-marfil border border-piedra text-sm text-carbon"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-carbon mb-1">Antecedentes / Salud / Observaciones</label>
+                            <textarea id="new-ath-health" rows="2" placeholder="Lesiones previas, molestias o 'Sin restricciones'" class="w-full px-3.5 py-2.5 rounded-xl bg-marfil border border-piedra text-sm text-carbon"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end gap-3 pt-2">
+                        <button type="button" id="btn-cancel-enroll" class="px-5 py-2.5 rounded-xl border border-piedra text-xs font-bold text-carbon hover:bg-marfil cursor-pointer">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-carbon hover:bg-bronce text-white text-xs font-bold uppercase tracking-wider cursor-pointer">
+                            Guardar y Abrir Tracker
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ===============================================================
+                 MODO COACH: VISTA 3 · HOJA DE VIDA & PERFORMANCE TRACKER (90 DÍAS)
+                 =============================================================== -->
+            <section id="coach-view-tracker" class="hidden space-y-6 fade-in">
+                <div class="bg-white border border-piedra rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="tr-code-badge" class="px-2.5 py-0.5 rounded-lg bg-arena text-carbon text-xs font-extrabold">EMG-001</span>
+                            <span id="tr-mod-badge" class="text-xs font-bold uppercase tracking-wider text-bronce">Modalidad</span>
+                            <span id="tr-days-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold border">Vigencia</span>
+                        </div>
+                        <h2 id="tr-name-title" class="editorial-title text-3xl font-bold text-carbon">Nombre del Atleta</h2>
+                        <p id="tr-creds-info" class="text-xs text-cafe">Correo · Ciclo · Tiempo restante</p>
+                    </div>
+
+                    <div class="no-print flex flex-wrap items-center gap-2.5">
+                        <select id="tracker-athlete-selector" class="px-3.5 py-2.5 rounded-xl bg-marfil border border-piedra text-xs font-bold text-carbon"></select>
+                        <button type="button" id="btn-preview-as-athlete" class="px-3.5 py-2.5 rounded-xl bg-arena hover:bg-piedra border border-piedra text-xs font-bold text-carbon cursor-pointer">
+                            Ver como Atleta ↗
+                        </button>
+                    </div>
+                </div>
+
+                <div class="no-print flex flex-wrap gap-2 border-b border-piedra pb-3">
+                    <button type="button" data-ctab="profile" class="ctab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase bg-carbon text-white cursor-pointer">Ficha &amp; Fases</button>
+                    <button type="button" data-ctab="weekly" class="ctab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white border border-piedra text-carbon hover:bg-marfil cursor-pointer">Chequeo Semanal (1–12)</button>
+                    <button type="button" data-ctab="anthro" class="ctab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white border border-piedra text-carbon hover:bg-marfil cursor-pointer">Antropometría &amp; Fotos</button>
+                    <button type="button" data-ctab="strength" class="ctab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white border border-piedra text-carbon hover:bg-marfil cursor-pointer">Rendimiento / Fuerza</button>
+                    <button type="button" data-ctab="payments" class="ctab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white border border-piedra text-carbon hover:bg-marfil cursor-pointer">Pagos &amp; +90 Días</button>
+                </div>
+
+                <div id="ctab-profile" class="space-y-5">
+                    <div id="coach-phases-summary" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+                    <form id="edit-athlete-sheet-form" class="bg-white border border-piedra rounded-2xl p-6 space-y-4">
+                        <div class="flex items-center justify-between border-b border-piedra pb-3">
+                            <h3 class="editorial-title text-2xl font-bold text-carbon">Hoja de Vida del Atleta</h3>
+                            <button type="submit" class="no-print px-4 py-2 rounded-xl bg-carbon hover:bg-bronce text-white text-xs font-bold uppercase cursor-pointer">
+                                Guardar en la Nube
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-carbon mb-1">Nombre Completo</label>
+                                <input type="text" id="ed-name" required class="w-full px-3.5 py-2 rounded-xl bg-marfil border border-piedra text-sm text-carbon" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-carbon mb-1">Modalidad</label>
+                                <select id="ed-mod" class="w-full px-3.5 py-2 rounded-xl bg-marfil border border-piedra text-sm text-carbon">
+                                    <option value="Entrenamiento Híbrido">Entrenamiento Híbrido</option>
+                                    <option value="Gimnasio | Musculación">Gimnasio | Musculación</option>
+                                    <option value="Entrenamiento Individual">Entrenamiento Individual</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-carbon mb-1">Estado del Ciclo</label>
+                                <select id="ed-status" class="w-full px-3.5 py-2 rounded-xl bg-marfil border border-piedra text-sm text-carbon">
+                                    <option value="Activo">Activo</option>
+                                    <option value="Pausado / Congelado">Pausado / Congelado</option>
+                                    <option value="Finalizado">Finalizado</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-carbon mb-1">Usuario / Alias Portal</label>
+                                <input type="text" id="ed-puser" required class="w-full px-3.5 py-2 rounded-xl bg-arena/60 border border-piedra text-sm font-semibold text-carbon" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-carbon mb-1">Correo del Atleta</label>
+                                <input type="email" id="ed-pemail" required class="w-full px-3.5 py-2 rounded-xl bg-arena/60 border border-piedra text-sm font-semibold text-carbon" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-carbon mb-1">Fecha Inicio</label>
+                                <input type="date" id="ed-start" required class="w-full px-3.5 py-2 rounded-xl bg-marfil border border-piedra text-sm text-carbon" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-carbon mb-1">Fecha Cierre (+90d)</label>
+                                <input type="date" id="ed-end" required class="w-full px-3.5 py-2 rounded-xl bg-marfil border border-piedra text-sm text-carbon" />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-carbon mb-1">Objetivo Principal</label>
+                                <textarea id="ed-goal" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-marfil border border-piedra text-sm text-carbon"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-carbon mb-1">Salud / Lesiones / Observaciones</label>
+                                <textarea id="ed-health" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-marfil border border-piedra text-sm text-carbon"></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="ctab-weekly" class="hidden bg-white border border-piedra rounded-2xl overflow-hidden">
+                    <div class="px-5 py-4 bg-arena/60 border-b border-piedra flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="editorial-title text-2xl font-bold text-carbon">Chequeo Semanal · Semanas 1 a 12</h3>
+                            <p class="text-xs text-cafe">Cada cambio se guarda en Supabase y se refleja en el portal del atleta.</p>
+                        </div>
+                        <span class="text-xs font-bold text-bronce">Meta adherencia: ≥ 85%</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-marfil border-b border-piedra text-[10px] font-bold uppercase text-carbon">
+                                    <th class="py-3 px-3">Sem</th>
+                                    <th class="py-3 px-3">Fase</th>
+                                    <th class="py-3 px-3">Peso Ayunas (kg)</th>
+                                    <th class="py-3 px-3">Var. Sem.</th>
+                                    <th class="py-3 px-3">Plan</th>
+                                    <th class="py-3 px-3">Hechas</th>
+                                    <th class="py-3 px-3">% Adh.</th>
+                                    <th class="py-3 px-3">Sueño (1–5)</th>
+                                    <th class="py-3 px-3">Energía (1–5)</th>
+                                    <th class="py-3 px-3 min-w-[200px]">Notas del Coach</th>
+                                </tr>
+                            </thead>
+                            <tbody id="coach-weekly-tbody" class="divide-y divide-piedra/60"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="ctab-anthro" class="hidden space-y-6">
+                    <div class="bg-white border border-piedra rounded-2xl overflow-hidden">
+                        <div class="px-5 py-4 bg-arena/60 border-b border-piedra">
+                            <h3 class="editorial-title text-2xl font-bold text-carbon">Antropometría · Día 1, Sem 4, Sem 8 y Sem 12</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-marfil border-b border-piedra text-[10px] font-bold uppercase text-carbon">
+                                        <th class="py-3 px-4">Hito</th>
+                                        <th class="py-3 px-3">Fecha</th>
+                                        <th class="py-3 px-3">Peso (kg)</th>
+                                        <th class="py-3 px-3">Cintura (cm)</th>
+                                        <th class="py-3 px-3">Cadera (cm)</th>
+                                        <th class="py-3 px-3">Pecho (cm)</th>
+                                        <th class="py-3 px-3">Brazo (cm)</th>
+                                        <th class="py-3 px-3">Muslo (cm)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="coach-anthro-tbody" class="divide-y divide-piedra/60"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="coach-photos-container" class="space-y-5"></div>
+                </div>
+
+                <div id="ctab-strength" class="hidden bg-white border border-piedra rounded-2xl overflow-hidden">
+                    <div class="px-5 py-4 bg-arena/60 border-b border-piedra flex flex-wrap items-center justify-between gap-3">
+                        <h3 class="editorial-title text-2xl font-bold text-carbon">Rendimiento y Fuerza (12 Semanas)</h3>
+                        <form id="coach-add-lift-form" class="no-print flex flex-wrap items-center gap-2">
+                            <input type="text" id="new-lift-name" required placeholder="Ej. Sentadilla o Press Banca" class="px-3 py-2 rounded-xl bg-white border border-piedra text-xs text-carbon" />
+                            <input type="text" id="new-lift-unit" value="kg" class="w-16 px-2.5 py-2 rounded-xl bg-white border border-piedra text-xs text-center text-carbon" />
+                            <button type="submit" class="px-3.5 py-2 rounded-xl bg-carbon hover:bg-bronce text-white text-xs font-bold cursor-pointer">+ Agregar</button>
+                        </form>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-marfil border-b border-piedra text-[10px] font-bold uppercase text-carbon">
+                                    <th class="py-3 px-4">Ejercicio / Marca</th>
+                                    <th class="py-3 px-3">Unidad</th>
+                                    <th class="py-3 px-3">Sem 1</th>
+                                    <th class="py-3 px-3">Sem 4</th>
+                                    <th class="py-3 px-3">Sem 8</th>
+                                    <th class="py-3 px-3">Sem 12</th>
+                                    <th class="py-3 px-3">Mejora</th>
+                                    <th class="py-3 px-3 text-right no-print">Quitar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="coach-strength-tbody" class="divide-y divide-piedra/60"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="ctab-payments" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <form id="coach-payment-form" class="no-print bg-white border border-piedra rounded-2xl p-5 space-y-3.5">
+                        <h3 class="editorial-title text-2xl font-bold text-carbon border-b border-piedra pb-2">Registrar Pago</h3>
+                        <div>
+                            <label class="block text-xs font-bold text-carbon mb-1">Fecha *</label>
+                            <input type="date" id="cpay-date" required class="w-full px-3 py-2 rounded-xl bg-marfil border border-piedra text-xs text-carbon" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-carbon mb-1">Concepto *</label>
+                            <select id="cpay-concept" class="w-full px-3 py-2 rounded-xl bg-marfil border border-piedra text-xs text-carbon">
+                                <option value="Ciclo Completo 90 Días">Ciclo Completo 90 Días</option>
+                                <option value="Renovación +90 Días">Renovación +90 Días</option>
+                                <option value="Abono Inicial">Abono Inicial</option>
+                                <option value="Saldo Restante">Saldo Restante</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-xs font-bold text-carbon mb-1">Monto (COP) *</label>
+                                <input type="number" step="1000" id="cpay-amount" required placeholder="480000" class="w-full px-3 py-2 rounded-xl bg-marfil border border-piedra text-xs text-carbon" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-carbon mb-1">Método</label>
+                                <select id="cpay-method" class="w-full px-3 py-2 rounded-xl bg-marfil border border-piedra text-xs text-carbon">
+                                    <option value="Bancolombia">Bancolombia</option>
+                                    <option value="Transferencia">Transferencia</option>
+                                    <option value="Efectivo">Efectivo</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-carbon mb-1">Comprobante / Nota</label>
+                            <input type="text" id="cpay-note" placeholder="Ej. Comprobante #5012" class="w-full px-3 py-2 rounded-xl bg-marfil border border-piedra text-xs text-carbon" />
+                        </div>
+                        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-arena/60 border border-piedra cursor-pointer">
+                            <input type="checkbox" id="cpay-renew90" class="accent-carbon" />
+                            <span class="text-xs font-semibold text-carbon">Renovar ciclo automáticamente (+90 días)</span>
+                        </label>
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-carbon hover:bg-bronce text-white text-xs font-bold uppercase cursor-pointer">
+                            Registrar Pago
+                        </button>
+                    </form>
+
+                    <div class="lg:col-span-2 bg-white border border-piedra rounded-2xl overflow-hidden">
+                        <div class="px-5 py-3.5 bg-arena/60 border-b border-piedra flex items-center justify-between">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-carbon">Historial de Pagos</h3>
+                            <span id="cpay-total-badge" class="text-xs font-extrabold text-bronce">Total: $0</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-marfil border-b border-piedra text-[10px] font-bold uppercase text-carbon">
+                                        <th class="py-3 px-4">Fecha</th>
+                                        <th class="py-3 px-4">Concepto</th>
+                                        <th class="py-3 px-4">Método</th>
+                                        <th class="py-3 px-4">Monto COP</th>
+                                        <th class="py-3 px-4">Nota</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cpay-tbody" class="divide-y divide-piedra/60"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===============================================================
+                 MODO COACH: VISTA 4 · VENCIMIENTOS & RECORDATORIOS WHATSAPP
+                 =============================================================== -->
+            <section id="coach-view-alerts" class="hidden space-y-5 fade-in">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-bronce">Control Preventivo</p>
+                    <h2 class="editorial-title text-3xl font-bold text-carbon">Atletas Próximos a Vencer (≤ 15 Días)</h2>
+                </div>
+                <div id="coach-alerts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </section>
+
+            <!-- ===============================================================
+                 MODO COACH: VISTA 5 · RESPALDO JSON
+                 =============================================================== -->
+            <section id="coach-view-sync" class="hidden space-y-6 fade-in">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-bronce">Supabase + Respaldo Local</p>
+                    <h2 class="editorial-title text-3xl font-bold text-carbon">Exportar / Importar Respaldo (.JSON)</h2>
+                </div>
+                <div class="bg-white border border-piedra rounded-2xl p-6 space-y-4">
+                    <p class="text-xs text-cafe leading-relaxed">
+                        Los cambios del coach se guardan en <strong>Supabase</strong> en tiempo real. También puedes exportar o importar un archivo <strong>.json</strong> como respaldo adicional.
+                    </p>
+                    <div class="flex flex-wrap gap-2.5 pt-1">
+                        <button type="button" id="btn-export-all-json" class="px-4 py-2.5 rounded-xl bg-carbon hover:bg-bronce text-white text-xs font-bold uppercase cursor-pointer">
+                            Exportar Base Completa (.JSON)
+                        </button>
+                        <button type="button" id="btn-export-athlete-json" class="px-4 py-2.5 rounded-xl bg-bronce hover:bg-carbon text-white text-xs font-bold uppercase cursor-pointer">
+                            Exportar Atleta Activo (.JSON)
+                        </button>
+                        <label class="px-4 py-2.5 rounded-xl bg-arena hover:bg-piedra border border-piedra text-carbon text-xs font-bold uppercase cursor-pointer">
+                            Importar y Sincronizar (.JSON)
+                            <input type="file" id="input-import-json" accept=".json,application/json" class="hidden" />
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===============================================================
+                 MODO ATLETA: PORTAL PERSONAL (SOLO LECTURA EN TIEMPO REAL)
+                 =============================================================== -->
+            <section id="athlete-portal-view" class="hidden space-y-5 max-w-4xl mx-auto fade-in">
+                <div id="ap-expiry-alert" class="hidden p-4 rounded-2xl border text-xs sm:text-sm font-semibold"></div>
+
+                <div class="bg-white border border-piedra rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-piedra pb-4">
+                        <div>
+                            <span id="ap-code-badge" class="inline-block px-2.5 py-0.5 rounded-lg bg-arena text-carbon text-xs font-extrabold">EMG-001</span>
+                            <span id="ap-mod-badge" class="ml-1.5 text-xs font-bold uppercase tracking-wider text-bronce">Modalidad</span>
+                            <h2 id="ap-name" class="editorial-title text-3xl sm:text-4xl font-bold text-carbon mt-1">Nombre del Atleta</h2>
+                            <p id="ap-dates" class="text-xs text-cafe mt-0.5">Inicio · Cierre 90 Días · Estado</p>
+                        </div>
+                        <div class="text-left sm:text-right bg-marfil border border-piedra rounded-2xl px-4 py-3">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-bronce">Tiempo Restante del Plan</span>
+                            <span id="ap-remaining" class="editorial-title text-2xl font-bold text-carbon">0 días</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-xs font-bold text-carbon">
+                            <span>Progreso de tu Ciclo de 90 Días</span>
+                            <span id="ap-progress-pct" class="text-bronce">0%</span>
+                        </div>
+                        <div class="w-full h-3 bg-arena rounded-full overflow-hidden border border-piedra/60">
+                            <div id="ap-progress-bar" class="h-full bg-bronce rounded-full transition-all duration-300" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                    <div class="bg-white border border-piedra rounded-2xl p-4">
+                        <p class="text-[10px] font-bold uppercase text-bronce">Variación Peso</p>
+                        <p id="ap-kpi-weight" class="editorial-title text-2xl sm:text-3xl font-bold text-carbon mt-1">—</p>
+                    </div>
+                    <div class="bg-white border border-piedra rounded-2xl p-4">
+                        <p class="text-[10px] font-bold uppercase text-bronce">Variación Cintura</p>
+                        <p id="ap-kpi-waist" class="editorial-title text-2xl sm:text-3xl font-bold text-bronce mt-1">—</p>
+                    </div>
+                    <div class="bg-white border border-piedra rounded-2xl p-4">
+                        <p class="text-[10px] font-bold uppercase text-bronce">Adherencia</p>
+                        <p id="ap-kpi-adh" class="editorial-title text-2xl sm:text-3xl font-bold text-emerald-800 mt-1">0%</p>
+                    </div>
+                    <div class="bg-white border border-piedra rounded-2xl p-4">
+                        <p class="text-[10px] font-bold uppercase text-bronce">Sueño / Energía</p>
+                        <p id="ap-kpi-well" class="editorial-title text-xl sm:text-2xl font-bold text-carbon mt-1">—</p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-piedra rounded-2xl p-5 sm:p-6 space-y-4">
+                    <h3 class="editorial-title text-2xl font-bold text-carbon">Tus 3 Fases de 12 Semanas</h3>
+                    <div id="ap-phases-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+                </div>
+
+                <div class="bg-white border border-piedra rounded-2xl overflow-hidden">
+                    <div class="px-5 py-4 bg-arena/60 border-b border-piedra">
+                        <h3 class="editorial-title text-2xl font-bold text-carbon">Seguimiento Semanal y Notas del Coach</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-marfil border-b border-piedra text-[10px] font-bold uppercase text-carbon">
+                                    <th class="py-3 px-3">Sem</th>
+                                    <th class="py-3 px-3">Peso (kg)</th>
+                                    <th class="py-3 px-3">Adherencia</th>
+                                    <th class="py-3 px-3">Sueño</th>
+                                    <th class="py-3 px-3">Energía</th>
+                                    <th class="py-3 px-4">Retroalimentación del Coach</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ap-weeks-tbody" class="divide-y divide-piedra/60"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-piedra rounded-2xl overflow-hidden">
+                    <div class="px-5 py-4 bg-arena/60 border-b border-piedra">
+                        <h3 class="editorial-title text-2xl font-bold text-carbon">Mis Marcas de Rendimiento / Fuerza</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-marfil border-b border-piedra text-[10px] font-bold uppercase text-carbon">
+                                    <th class="py-3 px-4">Ejercicio</th>
+                                    <th class="py-3 px-3">Sem 1</th>
+                                    <th class="py-3 px-3">Sem 4</th>
+                                    <th class="py-3 px-3">Sem 8</th>
+                                    <th class="py-3 px-3">Sem 12</th>
+                                    <th class="py-3 px-3">Mejora</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ap-strength-tbody" class="divide-y divide-piedra/60"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-piedra rounded-2xl p-5 sm:p-6 space-y-4">
+                    <h3 class="editorial-title text-2xl font-bold text-carbon">Mis Fotografías de Progreso</h3>
+                    <div id="ap-photos-container" class="space-y-5"></div>
+                </div>
+
+                <div class="bg-white border border-piedra rounded-2xl overflow-hidden">
+                    <div class="px-5 py-4 bg-arena/60 border-b border-piedra">
+                        <h3 class="editorial-title text-2xl font-bold text-carbon">Estado de Mi Ciclo y Pagos</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-marfil border-b border-piedra text-[10px] font-bold uppercase text-carbon">
+                                    <th class="py-3 px-4">Fecha</th>
+                                    <th class="py-3 px-4">Concepto</th>
+                                    <th class="py-3 px-4">Método</th>
+                                    <th class="py-3 px-4">Monto COP</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ap-payments-tbody" class="divide-y divide-piedra/60"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
         </div>
-        <div class="form-group">
-          <label for="loginPass">Contraseña</label>
-          <input type="password" id="loginPass" required placeholder="••••••••" />
-        </div>
-        <button type="submit" class="btn btn-dark" style="width:100%;">Ingresar</button>
-      </form>
     </div>
 
-    <!-- APP UNIFICADA (COACH + ATLETA) -->
-    <div id="appView" class="hidden">
-      <div class="notice ok hidden" id="statusMsg"></div>
+    <footer class="no-print bg-carbon text-arena/80 text-center py-5 px-4 text-xs border-t border-bronce/30">
+        <strong class="block text-white tracking-[0.2em] uppercase mb-1">ELITEMOTIONGROUP</strong>
+        <span>elitemotiongroup1@gmail.com · Celular: (310) 815-0519 · Instagram: @elitemotiongroup1</span>
+    </footer>
 
-      <div id="mainLayout">
-        <!-- SIDEBAR SOLO PARA COACH -->
-        <div class="card hidden" id="coachSidebar">
-          <h2 style="font-size:25px; margin-bottom:10px;">Atletas</h2>
-          <button class="btn btn-bronze btn-sm" style="width:100%; margin-bottom:14px;" onclick="prepararNuevoAtleta()">+ Nuevo atleta</button>
-          <div id="athletesList"></div>
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-carbon/85 flex items-center justify-center p-4">
+        <div class="max-w-2xl w-full bg-white rounded-2xl overflow-hidden border border-piedra shadow-2xl">
+            <div class="px-5 py-3 bg-marfil border-b border-piedra flex items-center justify-between">
+                <p id="lightbox-title" class="text-xs font-bold uppercase tracking-wider text-carbon">Fotografía de Progreso</p>
+                <button type="button" id="close-lightbox" class="px-2.5 py-1 rounded-lg bg-arena text-xs font-bold text-carbon cursor-pointer">✕</button>
+            </div>
+            <div class="p-4 flex items-center justify-center max-h-[75vh]">
+                <img id="lightbox-img" src="" alt="Vista ampliada" class="max-h-[66vh] w-auto rounded-xl object-contain" />
+            </div>
         </div>
-
-        <!-- PANEL PRINCIPAL -->
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
-            <div>
-              <span style="font-size:11px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--bronze);" id="panelSubtitle">Performance Tracker</span>
-              <h2 id="panelTitle" style="font-size:32px;">—</h2>
-              <p id="panelMeta" style="font-size:13px; color:var(--text-secondary);">—</p>
-            </div>
-            <div style="text-align:right;">
-              <span class="status-pill" style="background:var(--bg-sand); color:var(--text-primary);">
-                <span class="dot live"></span> En vivo
-              </span>
-            </div>
-          </div>
-
-          <div style="margin-top:12px;">
-            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
-              <span id="progLabel">Cronograma de 12 semanas</span>
-              <span id="progPct">0%</span>
-            </div>
-            <div class="progress-bar"><div class="progress-fill" id="progFill" style="width:8%"></div></div>
-          </div>
-
-          <!-- PESTAÑAS ALINEADAS AL DOCUMENTO -->
-          <div class="tabs">
-            <button class="tab-btn active" onclick="cambiarTab('datos', this)">Datos del Atleta</button>
-            <button class="tab-btn" onclick="cambiarTab('semanal', this)">Seguimiento Semanal (1–12)</button>
-            <button class="tab-btn" onclick="cambiarTab('mensual', this)">Control Mensual &amp; Evaluación</button>
-            <button class="tab-btn" onclick="cambiarTab('fotos', this)">Fotos de Progreso</button>
-          </div>
-
-          <!-- TAB 1: DATOS DEL ATLETA -->
-          <div id="tab-datos">
-            <div class="grid-4" style="margin-bottom:18px;">
-              <div class="kpi"><small>Coach</small><strong id="kpiCoach">Vanessa Tovar</strong></div>
-              <div class="kpi"><small>Semana Actual</small><strong id="kpiSemana">—</strong></div>
-              <div class="kpi"><small>Adherencia Prom.</small><strong id="kpiAdherencia">—</strong></div>
-              <div class="kpi"><small>Fecha Inicio</small><strong id="kpiInicio">—</strong></div>
-            </div>
-
-            <form id="perfilForm" onsubmit="guardarPerfil(event)">
-              <input type="hidden" id="editId" />
-              <div class="grid-3">
-                <div class="form-group">
-                  <label for="fNombre">Nombre completo</label>
-                  <input type="text" id="fNombre" required />
-                </div>
-                <div class="form-group">
-                  <label for="fUsuario">Usuario portal</label>
-                  <input type="text" id="fUsuario" required />
-                </div>
-                <div class="form-group">
-                  <label for="fCorreo">Correo (acceso Auth)</label>
-                  <input type="email" id="fCorreo" required />
-                </div>
-              </div>
-
-              <div class="grid-4">
-                <div class="form-group">
-                  <label for="fCoach">Coach</label>
-                  <input type="text" id="fCoach" value="Vanessa Tovar" />
-                </div>
-                <div class="form-group">
-                  <label for="fInicio">Fecha de inicio</label>
-                  <input type="date" id="fInicio" required />
-                </div>
-                <div class="form-group">
-                  <label for="fFin">Fecha cierre (12 sem / anual)</label>
-                  <input type="date" id="fFin" required />
-                </div>
-                <div class="form-group">
-                  <label for="fSemana">Semana activa (1–12)</label>
-                  <input type="number" id="fSemana" min="1" max="12" value="1" />
-                </div>
-              </div>
-
-              <div class="grid-2">
-                <div class="form-group">
-                  <label for="fObjetivo">Objetivo principal</label>
-                  <input type="text" id="fObjetivo" placeholder="Ej. Recomposición corporal, fuerza, rendimiento..." />
-                </div>
-                <div class="form-group">
-                  <label for="fModalidad">Modalidad / Estado</label>
-                  <select id="fModalidad">
-                    <option value="Híbrido">Híbrido</option>
-                    <option value="Presencial">Presencial</option>
-                    <option value="Online">Online</option>
-                  </select>
-                </div>
-              </div>
-
-              <button type="submit" class="btn btn-dark" id="btnGuardarPerfil">Guardar datos del atleta</button>
-            </form>
-          </div>
-
-          <!-- TAB 2: SEGUIMIENTO SEMANAL (1–12) + CHECKLIST SEMANAL -->
-          <div id="tab-semanal" class="hidden">
-            <form id="semanalForm" onsubmit="guardarSemana(event)" style="background:var(--bg-page); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:18px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-                <h3 style="font-size:22px;">Registro Semanal &amp; Checklist Semanal</h3>
-                <span id="adhCalculadaTxt" style="font-size:12px; font-weight:800; color:var(--bronze);">Adherencia automática: 0%</span>
-              </div>
-
-              <div class="grid-4">
-                <div class="form-group">
-                  <label for="sSemana">Semana (1–12)</label>
-                  <select id="sSemana" onchange="cargarSemanaEnFormulario()">
-                    <option value="1">Semana 1</option>
-                    <option value="2">Semana 2</option>
-                    <option value="3">Semana 3</option>
-                    <option value="4">Semana 4</option>
-                    <option value="5">Semana 5</option>
-                    <option value="6">Semana 6</option>
-                    <option value="7">Semana 7</option>
-                    <option value="8">Semana 8</option>
-                    <option value="9">Semana 9</option>
-                    <option value="10">Semana 10</option>
-                    <option value="11">Semana 11</option>
-                    <option value="12">Semana 12</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="sFecha">Fecha</label>
-                  <input type="date" id="sFecha" required />
-                </div>
-                <div class="form-group">
-                  <label for="sPeso">Peso (kg)</label>
-                  <input type="number" step="0.1" id="sPeso" placeholder="ej. 74.5" />
-                </div>
-                <div class="form-group">
-                  <label for="sEntrenos">Entrenos</label>
-                  <input type="text" id="sEntrenos" placeholder="ej. 4/4 sesiones" />
-                </div>
-              </div>
-
-              <div class="grid-2">
-                <div class="form-group">
-                  <label for="sAdherencia">Adherencia (%) — autocalculada o editable</label>
-                  <input type="number" min="0" max="100" id="sAdherencia" placeholder="0 - 100" />
-                </div>
-                <div class="form-group">
-                  <label for="sAjustes">Ajustes</label>
-                  <input type="text" id="sAjustes" placeholder="Ajustes de cargas o plan para la próxima semana..." />
-                </div>
-              </div>
-
-              <label style="margin-bottom:6px;">Checklist Semanal</label>
-              <div class="check-grid" id="checklistBox">
-                <label class="check-item"><input type="checkbox" id="chkEntreno" onchange="recalcularAdherencia()" /> Cumplí el plan de entrenamiento</label>
-                <label class="check-item"><input type="checkbox" id="chkAlimento" onchange="recalcularAdherencia()" /> Cumplí la alimentación</label>
-                <label class="check-item"><input type="checkbox" id="chkSueno" onchange="recalcularAdherencia()" /> Dormí 7-8 horas en promedio</label>
-                <label class="check-item"><input type="checkbox" id="chkAgua" onchange="recalcularAdherencia()" /> Consumí suficiente agua</label>
-                <label class="check-item"><input type="checkbox" id="chkReporte" onchange="recalcularAdherencia()" /> Reporté mis avances</label>
-                <label class="check-item"><input type="checkbox" id="chkEnergia" onchange="recalcularAdherencia()" /> Tuve buena energía</label>
-              </div>
-
-              <div class="form-group">
-                <label for="sObservaciones">Observaciones</label>
-                <input type="text" id="sObservaciones" placeholder="Observaciones de la semana..." />
-              </div>
-
-              <button type="submit" class="btn btn-bronze btn-sm">Guardar semana en la nube</button>
-            </form>
-
-            <!-- GRÁFICA AUTOMÁTICA DE EVOLUCIÓN DE PESO -->
-            <div style="background:var(--bg-page); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:18px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-                <h3 style="font-size:21px;">Evolución del peso semanal (kg)</h3>
-                <span id="pesoResumenTxt" style="font-size:12px; font-weight:700; color:var(--bronze);">Sin registros</span>
-              </div>
-              <svg id="pesoChartSvg" viewBox="0 0 640 190" style="width:100%; height:auto; display:block; background:#FFFFFF; border:1px solid var(--border); border-radius:10px;"></svg>
-            </div>
-
-            <!-- TABLA CRONOGRAMA DE SEGUIMIENTO (SEMANAS 1–12) -->
-            <h3 style="font-size:22px;">Cronograma de Seguimiento (Semanas 1 a 12)</h3>
-            <div style="overflow-x:auto;">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Semana</th>
-                    <th>Fecha</th>
-                    <th>Peso</th>
-                    <th>Adherencia (%)</th>
-                    <th>Entrenos</th>
-                    <th>Observaciones</th>
-                    <th>Ajustes</th>
-                  </tr>
-                </thead>
-                <tbody id="semanalTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- TAB 3: CONTROL MENSUAL & EVALUACIÓN FINAL -->
-          <div id="tab-mensual" class="hidden">
-            <form id="mensualForm" onsubmit="guardarMensualYEvaluacion(event)">
-              <h3 style="font-size:23px; margin-bottom:10px;">Control Mensual (Mes 1 · Mes 2 · Mes 3)</h3>
-              <div style="overflow-x:auto; margin-bottom:20px;">
-                <table>
-                  <thead>
-                    <tr>
-                      <th style="width:80px;">Mes</th>
-                      <th>Peso</th>
-                      <th>Medidas</th>
-                      <th>Fotos</th>
-                      <th>Comentarios Coach</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><strong>Mes 1</strong></td>
-                      <td><input type="text" id="m1Peso" placeholder="ej. 75.0 kg" /></td>
-                      <td><input type="text" id="m1Medidas" placeholder="Cintura / cadera / brazo..." /></td>
-                      <td><input type="text" id="m1Fotos" placeholder="Frente / perfil / espalda" /></td>
-                      <td><input type="text" id="m1Coment" placeholder="Comentarios del mes 1..." /></td>
-                    </tr>
-                    <tr>
-                      <td><strong>Mes 2</strong></td>
-                      <td><input type="text" id="m2Peso" placeholder="ej. 73.8 kg" /></td>
-                      <td><input type="text" id="m2Medidas" placeholder="Cintura / cadera / brazo..." /></td>
-                      <td><input type="text" id="m2Fotos" placeholder="Frente / perfil / espalda" /></td>
-                      <td><input type="text" id="m2Coment" placeholder="Comentarios del mes 2..." /></td>
-                    </tr>
-                    <tr>
-                      <td><strong>Mes 3</strong></td>
-                      <td><input type="text" id="m3Peso" placeholder="ej. 72.5 kg" /></td>
-                      <td><input type="text" id="m3Medidas" placeholder="Cintura / cadera / brazo..." /></td>
-                      <td><input type="text" id="m3Fotos" placeholder="Frente / perfil / espalda" /></td>
-                      <td><input type="text" id="m3Coment" placeholder="Comentarios del mes 3..." /></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h3 style="font-size:23px; margin-bottom:10px;">Evaluación Final</h3>
-              <div class="grid-2" style="margin-bottom:14px;">
-                <div class="form-group">
-                  <label for="evResultados">Resultados obtenidos</label>
-                  <textarea id="evResultados" rows="2" placeholder="Síntesis de resultados alcanzados..."></textarea>
-                </div>
-                <div class="form-group">
-                  <label for="evFortalezas">Fortalezas</label>
-                  <textarea id="evFortalezas" rows="2" placeholder="Puntos fuertes y constancia..."></textarea>
-                </div>
-              </div>
-              <div class="grid-2" style="margin-bottom:16px;">
-                <div class="form-group">
-                  <label for="evMejorar">Aspectos a mejorar</label>
-                  <textarea id="evMejorar" rows="2" placeholder="Áreas de oportunidad..."></textarea>
-                </div>
-                <div class="form-group">
-                  <label for="evRecomendaciones">Recomendaciones para la siguiente etapa</label>
-                  <textarea id="evRecomendaciones" rows="2" placeholder="Plan anual o siguiente ciclo..."></textarea>
-                </div>
-              </div>
-
-              <button type="submit" class="btn btn-dark btn-sm" id="btnGuardarMensual">Guardar control mensual y evaluación</button>
-            </form>
-          </div>
-
-          <!-- TAB 4: FOTOS DE PROGRESO -->
-          <div id="tab-fotos" class="hidden">
-            <form id="fotoUploadForm" onsubmit="subirFotoProgreso(event)" style="background:var(--bg-page); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:18px;">
-              <h3 style="font-size:22px; margin-bottom:10px;">Subir foto de progreso</h3>
-              <div class="grid-3">
-                <div class="form-group">
-                  <label for="phEtapa">Etapa / Mes</label>
-                  <select id="phEtapa">
-                    <option value="Mes 1 (Inicio)">Mes 1 (Inicio)</option>
-                    <option value="Mes 2">Mes 2</option>
-                    <option value="Mes 3 (Cierre)">Mes 3 (Cierre)</option>
-                    <option value="Control Anual">Control Anual</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="phAngulo">Ángulo</label>
-                  <select id="phAngulo">
-                    <option value="Frente">Frente</option>
-                    <option value="Perfil">Perfil</option>
-                    <option value="Espalda">Espalda</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="phArchivo">Archivo de imagen</label>
-                  <input type="file" id="phArchivo" accept="image/*" required />
-                </div>
-              </div>
-              <button type="submit" class="btn btn-bronze btn-sm" id="btnSubirFoto">Subir a la nube</button>
-            </form>
-
-            <h3 style="font-size:22px;">Galería de evolución</h3>
-            <div class="photo-grid" id="fotosGrid"></div>
-          </div>
-        </div>
-      </div>
     </div>
-  </div>
-
-  <script>
-    const SUPABASE_URL = "https://thsvwftxnfpushmuedxo.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_TBHcEOj2CwI08kfjJWa-bw_5Yr3t6qm";
-    const PORTAL_URL = "https://kevinso13.github.io/elite-motion-group/portal_emg.html";
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    const CHK_IDS = ["chkEntreno", "chkAlimento", "chkSueno", "chkAgua", "chkReporte", "chkEnergia"];
-
-    let currentSession = null;
-    let currentRole = "atleta";
-    let athletesCache = [];
-    let currentAthlete = null;
-    let realtimeChannel = null;
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      document.getElementById("sFecha").value = new Date().toISOString().slice(0, 10);
-      setConnState(true, "Conectado a Supabase");
-      const { data: { session } } = await sb.auth.getSession();
-      if (session) await manejarSesionActiva(session);
-    });
-
-    function setConnState(ok, text) {
-      document.getElementById("connDot").classList.toggle("live", ok);
-      document.getElementById("connText").textContent = text;
-    }
-
-    function mostrarMensaje(texto, esError = false) {
-      const el = document.getElementById("statusMsg");
-      el.textContent = texto;
-      el.className = "notice " + (esError ? "warn" : "ok");
-      el.classList.remove("hidden");
-    }
-
-    function cambiarTab(tabId, btn) {
-      ["datos", "semanal", "mensual", "fotos"].forEach(id => {
-        document.getElementById("tab-" + id).classList.toggle("hidden", id !== tabId);
-      });
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-    }
-
-    function recalcularAdherencia() {
-      const marcadas = CHK_IDS.filter(id => document.getElementById(id).checked).length;
-      const pct = Math.round((marcadas / CHK_IDS.length) * 100);
-      document.getElementById("adhCalculadaTxt").textContent = `Adherencia automática: ${pct}% (${marcadas}/6)`;
-      document.getElementById("sAdherencia").value = pct;
-    }
-
-    async function iniciarSesion(e) {
-      e.preventDefault();
-      const msgEl = document.getElementById("loginMsg");
-      msgEl.classList.add("hidden");
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPass").value;
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) {
-        msgEl.textContent = "Error de acceso: " + error.message;
-        msgEl.classList.remove("hidden");
-        return;
-      }
-      await manejarSesionActiva(data.session);
-    }
-
-    async function cerrarSesion() {
-      if (realtimeChannel) { await sb.removeChannel(realtimeChannel); realtimeChannel = null; }
-      await sb.auth.signOut();
-      currentSession = null;
-      currentAthlete = null;
-      document.getElementById("btnLogout").classList.add("hidden");
-      document.getElementById("appView").classList.add("hidden");
-      document.getElementById("loginView").classList.remove("hidden");
-    }
-
-    async function manejarSesionActiva(session) {
-      currentSession = session;
-      const metaRol = (session.user.user_metadata && session.user.user_metadata.rol) || "atleta";
-      currentRole = metaRol === "coach" ? "coach" : "atleta";
-
-      document.getElementById("loginView").classList.add("hidden");
-      document.getElementById("appView").classList.remove("hidden");
-      document.getElementById("btnLogout").classList.remove("hidden");
-
-      const layout = document.getElementById("mainLayout");
-      const sidebar = document.getElementById("coachSidebar");
-
-      if (currentRole === "coach") {
-        layout.classList.add("layout-coach");
-        sidebar.classList.remove("hidden");
-        await cargarListaAtletasCoach();
-      } else {
-        layout.classList.remove("layout-coach");
-        sidebar.classList.add("hidden");
-        await cargarPerfilAtletaEnVivo();
-      }
-    }
-
-    async function cargarListaAtletasCoach() {
-      const { data, error } = await sb.from("atletas_emg").select("*").order("nombre_completo", { ascending: true });
-      if (error) { mostrarMensaje("Error al cargar atletas: " + error.message, true); return; }
-      athletesCache = data || [];
-      renderListaAtletas();
-      if (currentAthlete) {
-        const actualizado = athletesCache.find(a => a.id === currentAthlete.id);
-        if (actualizado) renderAtleta(actualizado);
-      } else if (athletesCache.length) {
-        renderAtleta(athletesCache[0]);
-      } else {
-        prepararNuevoAtleta();
-      }
-    }
-
-    function renderListaAtletas() {
-      const box = document.getElementById("athletesList");
-      if (!athletesCache.length) {
-        box.innerHTML = "<p style='font-size:13px; color:var(--text-secondary);'>Aún no hay atletas registrados.</p>";
-        return;
-      }
-      box.innerHTML = athletesCache.map(a => `
-        <div class="athlete-item ${currentAthlete && a.id === currentAthlete.id ? "active" : ""}" onclick="seleccionarAtleta('${a.id}')">
-          <strong>${a.nombre_completo}</strong>
-          <small>${a.modalidad || "Híbrido"} · Sem ${a.semana_actual || 1}/12</small>
-        </div>
-      `).join("");
-    }
-
-    function seleccionarAtleta(id) {
-      const a = athletesCache.find(x => x.id === id);
-      if (a) renderAtleta(a);
-    }
-
-    async function cargarPerfilAtletaEnVivo() {
-      const { data, error } = await sb.from("atletas_emg").select("*").eq("auth_user_id", currentSession.user.id).single();
-      if (error || !data) {
-        document.getElementById("panelTitle").textContent = "Perfil pendiente de vincular";
-        document.getElementById("panelMeta").textContent = "Tu cuenta aún no está vinculada a una fila en atletas_emg.";
-        return;
-      }
-      renderAtleta(data);
-      if (realtimeChannel) await sb.removeChannel(realtimeChannel);
-      realtimeChannel = sb.channel("perfil-" + data.id)
-        .on("postgres_changes", { event: "UPDATE", schema: "public", table: "atletas_emg", filter: `id=eq.${data.id}` },
-          (payload) => renderAtleta(payload.new))
-        .subscribe();
-    }
-
-    function prepararNuevoAtleta() {
-      currentAthlete = null;
-      renderListaAtletas();
-      document.getElementById("panelSubtitle").textContent = "Nuevo registro";
-      document.getElementById("panelTitle").textContent = "Crear perfil de atleta";
-      document.getElementById("panelMeta").textContent = "Completa los datos del atleta y guarda para iniciar su tracker semanal y mensual.";
-      document.getElementById("perfilForm").reset();
-      document.getElementById("editId").value = "";
-      document.getElementById("fCoach").value = "Vanessa Tovar";
-      const hoy = new Date(), fin = new Date(hoy);
-      fin.setDate(fin.getDate() + 90);
-      document.getElementById("fInicio").value = hoy.toISOString().slice(0, 10);
-      document.getElementById("fFin").value = fin.toISOString().slice(0, 10);
-      document.getElementById("fSemana").value = 1;
-      renderPesoChart([]);
-      renderTablaSemanas([]);
-      document.getElementById("fotosGrid").innerHTML = "";
-    }
-
-    function cargarSemanaEnFormulario() {
-      const semNum = parseInt(document.getElementById("sSemana").value, 10) || 1;
-      const semanas = (currentAthlete && currentAthlete.datos_seguimiento && Array.isArray(currentAthlete.datos_seguimiento.semanas))
-        ? currentAthlete.datos_seguimiento.semanas
-        : [];
-      const reg = semanas.find(s => Number(s.semana) === semNum) || {};
-      document.getElementById("sFecha").value = reg.fecha || new Date().toISOString().slice(0, 10);
-      document.getElementById("sPeso").value = reg.peso ?? "";
-      document.getElementById("sEntrenos").value = reg.entrenos || "";
-      document.getElementById("sObservaciones").value = reg.observaciones || "";
-      document.getElementById("sAjustes").value = reg.ajustes || "";
-
-      const chk = reg.checklist || {};
-      document.getElementById("chkEntreno").checked = !!chk.entreno;
-      document.getElementById("chkAlimento").checked = !!chk.alimento;
-      document.getElementById("chkSueno").checked = !!chk.sueno;
-      document.getElementById("chkAgua").checked = !!chk.agua;
-      document.getElementById("chkReporte").checked = !!chk.reporte;
-      document.getElementById("chkEnergia").checked = !!chk.energia;
-
-      if (reg.adherencia != null && reg.adherencia !== "") {
-        document.getElementById("sAdherencia").value = reg.adherencia;
-        document.getElementById("adhCalculadaTxt").textContent = `Adherencia: ${reg.adherencia}%`;
-      } else {
-        recalcularAdherencia();
-      }
-    }
-
-    function renderPesoChart(semanas) {
-      const svg = document.getElementById("pesoChartSvg");
-      const summary = document.getElementById("pesoResumenTxt");
-      if (!svg || !summary) return;
-
-      const puntos = (Array.isArray(semanas) ? semanas : [])
-        .filter(r => r.peso != null && r.peso !== "" && !Number.isNaN(Number(r.peso)))
-        .map(r => ({ sem: Number(r.semana), fecha: r.fecha || `Sem ${r.semana}`, peso: Number(r.peso) }))
-        .sort((a, b) => a.sem - b.sem);
-
-      if (puntos.length < 2) {
-        summary.textContent = puntos.length === 1
-          ? `Sem ${puntos[0].sem}: ${puntos[0].peso} kg — registra otra semana para trazar la curva`
-          : "Sin registros de peso aún";
-        svg.innerHTML = `<text x="320" y="100" text-anchor="middle" fill="#5A5149" font-size="13" font-family="Plus Jakarta Sans, sans-serif">Registra al menos 2 semanas con peso para ver la evolución.</text>`;
-        return;
-      }
-
-      const diff = (puntos[puntos.length - 1].peso - puntos[0].peso).toFixed(1);
-      const signo = diff > 0 ? "+" : "";
-      summary.textContent = `${puntos[0].peso} kg → ${puntos[puntos.length - 1].peso} kg (${signo}${diff} kg)`;
-
-      const W = 640, H = 190, padL = 46, padR = 24, padT = 22, padB = 34;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-
-      const pesos = puntos.map(p => p.peso);
-      let minP = Math.min(...pesos);
-      let maxP = Math.max(...pesos);
-      if (minP === maxP) { minP -= 1; maxP += 1; }
-      const margin = (maxP - minP) * 0.15;
-      minP -= margin;
-      maxP += margin;
-
-      const xPos = i => padL + (i / (puntos.length - 1)) * plotW;
-      const yPos = p => padT + plotH - ((p - minP) / (maxP - minP)) * plotH;
-
-      let gridSvg = "";
-      for (let g = 0; g <= 3; g++) {
-        const val = minP + (g / 3) * (maxP - minP);
-        const y = yPos(val);
-        gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#EFE8DD" stroke-width="1" />`;
-        gridSvg += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#5A5149" font-size="10.5" font-family="Plus Jakarta Sans, sans-serif">${val.toFixed(1)}</text>`;
-      }
-
-      const coords = puntos.map((p, i) => `${xPos(i).toFixed(1)},${yPos(p.peso).toFixed(1)}`);
-      const areaCoords = `${xPos(0).toFixed(1)},${(padT + plotH).toFixed(1)} ` + coords.join(" ") + ` ${xPos(puntos.length - 1).toFixed(1)},${(padT + plotH).toFixed(1)}`;
-
-      const dotsSvg = puntos.map((p, i) => {
-        const cx = xPos(i).toFixed(1);
-        const cy = yPos(p.peso).toFixed(1);
-        return `
-          <circle cx="${cx}" cy="${cy}" r="4.5" fill="#231F1C" stroke="#C6A47E" stroke-width="2" />
-          <text x="${cx}" y="${(Number(cy) - 8).toFixed(1)}" text-anchor="middle" fill="#1F1B18" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">${p.peso}</text>
-          <text x="${cx}" y="${H - 10}" text-anchor="middle" fill="#5A5149" font-size="10.5" font-family="Plus Jakarta Sans, sans-serif">S${p.sem}</text>
-        `;
-      }).join("");
-
-      svg.innerHTML = `
-        <defs>
-          <linearGradient id="bronzeGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#8A6D50" stop-opacity="0.28" />
-            <stop offset="100%" stop-color="#8A6D50" stop-opacity="0.02" />
-          </linearGradient>
-        </defs>
-        ${gridSvg}
-        <polygon points="${areaCoords}" fill="url(#bronzeGrad)" />
-        <polyline fill="none" stroke="#8A6D50" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${coords.join(" ")}" />
-        ${dotsSvg}
-      `;
-    }
-
-    function renderTablaSemanas(semanas) {
-      const tb = document.getElementById("semanalTableBody");
-      const arr = Array.isArray(semanas) ? semanas : [];
-      const filas = [];
-      for (let w = 1; w <= 12; w++) {
-        const r = arr.find(x => Number(x.semana) === w) || {};
-        filas.push(`
-          <tr class="clickable-row" onclick="irASemana(${w})">
-            <td><strong>${w}</strong></td>
-            <td>${r.fecha || "—"}</td>
-            <td>${r.peso != null && r.peso !== "" ? r.peso + " kg" : "—"}</td>
-            <td>${r.adherencia != null && r.adherencia !== "" ? r.adherencia + "%" : "—"}</td>
-            <td>${r.entrenos || "—"}</td>
-            <td>${r.observaciones || "—"}</td>
-            <td>${r.ajustes || "—"}</td>
-          </tr>
-        `);
-      }
-      tb.innerHTML = filas.join("");
-    }
-
-    function irASemana(w) {
-      document.getElementById("sSemana").value = String(w);
-      cargarSemanaEnFormulario();
-    }
-
-    function renderAtleta(a) {
-      currentAthlete = a;
-      if (currentRole === "coach") renderListaAtletas();
-
-      const datos = a.datos_seguimiento || {};
-      const semanas = Array.isArray(datos.semanas) ? datos.semanas : [];
-      const mensual = datos.mensual || {};
-      const evalFin = datos.evaluacion_final || {};
-      const fotos = Array.isArray(datos.fotos) ? datos.fotos : [];
-
-      const sem = Math.min(12, Math.max(1, a.semana_actual || 1));
-      const pct = Math.round((sem / 12) * 100);
-      document.getElementById("progLabel").textContent = `Semana ${sem} de 12 · ${datos.objetivo || a.fase_actual || "Plan 90 Días"}`;
-      document.getElementById("progPct").textContent = `${pct}%`;
-      document.getElementById("progFill").style.width = `${pct}%`;
-
-      const adhVals = semanas.map(s => Number(s.adherencia)).filter(v => !Number.isNaN(v));
-      const adhProm = adhVals.length ? Math.round(adhVals.reduce((acc, x) => acc + x, 0) / adhVals.length) + "%" : "—";
-
-      document.getElementById("panelSubtitle").textContent = currentRole === "coach" ? "Gestionando atleta" : "Mi Performance Tracker · En Vivo";
-      document.getElementById("panelTitle").textContent = a.nombre_completo;
-      document.getElementById("panelMeta").textContent = `${datos.objetivo ? "Objetivo: " + datos.objetivo + " · " : ""}Usuario: ${a.usuario_portal} · ${a.correo}`;
-
-      document.getElementById("kpiCoach").textContent = datos.coach || "Vanessa Tovar";
-      document.getElementById("kpiSemana").textContent = `Sem ${sem} / 12`;
-      document.getElementById("kpiAdherencia").textContent = adhProm;
-      document.getElementById("kpiInicio").textContent = a.fecha_inicio || "—";
-
-      // Formulario Datos del Atleta
-      document.getElementById("editId").value = a.id;
-      document.getElementById("fNombre").value = a.nombre_completo || "";
-      document.getElementById("fUsuario").value = a.usuario_portal || "";
-      document.getElementById("fCorreo").value = a.correo || "";
-      document.getElementById("fCoach").value = datos.coach || "Vanessa Tovar";
-      document.getElementById("fInicio").value = a.fecha_inicio || "";
-      document.getElementById("fFin").value = a.fecha_fin || "";
-      document.getElementById("fSemana").value = sem;
-      document.getElementById("fObjetivo").value = datos.objetivo || "";
-      document.getElementById("fModalidad").value = a.modalidad || "Híbrido";
-
-      // Control Mensual (Mes 1, Mes 2, Mes 3)
-      [1, 2, 3].forEach(m => {
-        const md = mensual["mes" + m] || {};
-        document.getElementById(`m${m}Peso`).value = md.peso || "";
-        document.getElementById(`m${m}Medidas`).value = md.medidas || "";
-        document.getElementById(`m${m}Fotos`).value = md.fotos || "";
-        document.getElementById(`m${m}Coment`).value = md.comentarios || "";
-      });
-
-      // Evaluación Final
-      document.getElementById("evResultados").value = evalFin.resultados || "";
-      document.getElementById("evFortalezas").value = evalFin.fortalezas || "";
-      document.getElementById("evMejorar").value = evalFin.mejorar || "";
-      document.getElementById("evRecomendaciones").value = evalFin.recomendaciones || "";
-
-      // Restricción de edición: solo coach ingresa datos; atleta solo visualiza en tiempo real
-      const isCoach = currentRole === "coach";
-      ["fNombre","fUsuario","fCorreo","fCoach","fInicio","fFin","fSemana","fObjetivo","fModalidad"].forEach(id => {
-        document.getElementById(id).disabled = !isCoach;
-      });
-      document.getElementById("btnGuardarPerfil").classList.toggle("hidden", !isCoach);
-      document.getElementById("semanalForm").classList.toggle("hidden", !isCoach);
-      document.getElementById("fotoUploadForm").classList.toggle("hidden", !isCoach);
-      document.getElementById("btnGuardarMensual").classList.toggle("hidden", !isCoach);
-
-      [1, 2, 3].forEach(m => {
-        ["Peso", "Medidas", "Fotos", "Coment"].forEach(k => {
-          document.getElementById(`m${m}${k}`).disabled = !isCoach;
-        });
-      });
-      ["evResultados", "evFortalezas", "evMejorar", "evRecomendaciones"].forEach(id => {
-        document.getElementById(id).disabled = !isCoach;
-      });
-
-      document.getElementById("sSemana").value = String(sem);
-      cargarSemanaEnFormulario();
-      renderPesoChart(semanas);
-      renderTablaSemanas(semanas);
-
-      const fg = document.getElementById("fotosGrid");
-      if (!fotos.length) {
-        fg.innerHTML = "<p style='font-size:13px; color:var(--text-secondary);'>Aún no hay fotos subidas.</p>";
-      } else {
-        fg.innerHTML = fotos.map(f => `
-          <div class="photo-card">
-            <img src="${f.url}" alt="${f.etapa} ${f.angulo}" />
-            <div class="meta">
-              <strong>${f.etapa} · ${f.angulo}</strong>
-              <span>${f.fecha || ""}</span>
-            </div>
-          </div>
-        `).join("");
-      }
-    }
-
-    async function guardarPerfil(e) {
-      e.preventDefault();
-      const id = document.getElementById("editId").value || null;
-      const esCreacion = !id;
-      const prevDatos = (currentAthlete && currentAthlete.datos_seguimiento) || {};
-      const datosActualizados = {
-        ...prevDatos,
-        coach: document.getElementById("fCoach").value.trim() || "Vanessa Tovar",
-        objetivo: document.getElementById("fObjetivo").value.trim(),
-        semanas: Array.isArray(prevDatos.semanas) ? prevDatos.semanas : [],
-        mensual: prevDatos.mensual || {},
-        evaluacion_final: prevDatos.evaluacion_final || {},
-        fotos: Array.isArray(prevDatos.fotos) ? prevDatos.fotos : []
-      };
-
-      const payload = {
-        nombre_completo: document.getElementById("fNombre").value.trim(),
-        usuario_portal: document.getElementById("fUsuario").value.trim(),
-        correo: document.getElementById("fCorreo").value.trim(),
-        modalidad: document.getElementById("fModalidad").value,
-        semana_actual: parseInt(document.getElementById("fSemana").value, 10) || 1,
-        fecha_inicio: document.getElementById("fInicio").value,
-        fecha_fin: document.getElementById("fFin").value,
-        datos_seguimiento: datosActualizados
-      };
-
-      const { data, error } = id
-        ? await sb.from("atletas_emg").update(payload).eq("id", id).select().single()
-        : await sb.from("atletas_emg").insert(payload).select().single();
-
-      if (error) { mostrarMensaje("Error al guardar: " + error.message, true); return; }
-      currentAthlete = data;
-
-      let avisoExtra = "";
-      if (esCreacion && data.correo) {
-        const { error: otpErr } = await sb.auth.signInWithOtp({
-          email: data.correo,
-          options: {
-            shouldCreateUser: true,
-            emailRedirectTo: PORTAL_URL,
-            data: { nombre_completo: data.nombre_completo, rol: "atleta" }
-          }
-        });
-        avisoExtra = otpErr
-          ? ` (Nota Auth: ${otpErr.message})`
-          : ` Se envió el enlace de acceso a ${data.correo} y se enlazará automáticamente.`;
-      }
-
-      mostrarMensaje(`Datos de ${data.nombre_completo} guardados en Supabase.${avisoExtra}`);
-      await cargarListaAtletasCoach();
-    }
-
-    async function actualizarDatosSeguimiento(nuevoDatos, mensajeOk) {
-      if (!currentAthlete) { mostrarMensaje("Primero crea o selecciona un atleta.", true); return; }
-      const { data, error } = await sb
-        .from("atletas_emg")
-        .update({ datos_seguimiento: nuevoDatos })
-        .eq("id", currentAthlete.id)
-        .select().single();
-      if (error) { mostrarMensaje("Error al guardar: " + error.message, true); return; }
-      renderAtleta(data);
-      mostrarMensaje(mensajeOk);
-    }
-
-    async function guardarSemana(e) {
-      e.preventDefault();
-      if (!currentAthlete) return;
-      const datos = currentAthlete.datos_seguimiento || {};
-      const semanas = Array.isArray(datos.semanas) ? [...datos.semanas] : [];
-      const semNum = parseInt(document.getElementById("sSemana").value, 10) || 1;
-      const pesoVal = document.getElementById("sPeso").value !== "" ? parseFloat(document.getElementById("sPeso").value) : null;
-      const adhVal = document.getElementById("sAdherencia").value !== "" ? parseInt(document.getElementById("sAdherencia").value, 10) : null;
-
-      const nuevo = {
-        semana: semNum,
-        fecha: document.getElementById("sFecha").value,
-        peso: pesoVal,
-        adherencia: adhVal,
-        entrenos: document.getElementById("sEntrenos").value.trim(),
-        observaciones: document.getElementById("sObservaciones").value.trim(),
-        ajustes: document.getElementById("sAjustes").value.trim(),
-        checklist: {
-          entreno: document.getElementById("chkEntreno").checked,
-          alimento: document.getElementById("chkAlimento").checked,
-          sueno: document.getElementById("chkSueno").checked,
-          agua: document.getElementById("chkAgua").checked,
-          reporte: document.getElementById("chkReporte").checked,
-          energia: document.getElementById("chkEnergia").checked
-        }
-      };
-
-      const idx = semanas.findIndex(x => Number(x.semana) === semNum);
-      if (idx >= 0) semanas[idx] = nuevo; else semanas.push(nuevo);
-      await actualizarDatosSeguimiento({ ...datos, semanas }, `Semana ${semNum} guardada en la nube.`);
-    }
-
-    async function guardarMensualYEvaluacion(e) {
-      e.preventDefault();
-      if (!currentAthlete) return;
-      const datos = currentAthlete.datos_seguimiento || {};
-      const mensual = {
-        mes1: {
-          peso: document.getElementById("m1Peso").value.trim(),
-          medidas: document.getElementById("m1Medidas").value.trim(),
-          fotos: document.getElementById("m1Fotos").value.trim(),
-          comentarios: document.getElementById("m1Coment").value.trim()
-        },
-        mes2: {
-          peso: document.getElementById("m2Peso").value.trim(),
-          medidas: document.getElementById("m2Medidas").value.trim(),
-          fotos: document.getElementById("m2Fotos").value.trim(),
-          comentarios: document.getElementById("m2Coment").value.trim()
-        },
-        mes3: {
-          peso: document.getElementById("m3Peso").value.trim(),
-          medidas: document.getElementById("m3Medidas").value.trim(),
-          fotos: document.getElementById("m3Fotos").value.trim(),
-          comentarios: document.getElementById("m3Coment").value.trim()
-        }
-      };
-      const evaluacion_final = {
-        resultados: document.getElementById("evResultados").value.trim(),
-        fortalezas: document.getElementById("evFortalezas").value.trim(),
-        mejorar: document.getElementById("evMejorar").value.trim(),
-        recomendaciones: document.getElementById("evRecomendaciones").value.trim()
-      };
-      await actualizarDatosSeguimiento({ ...datos, mensual, evaluacion_final }, "Control mensual y evaluación final guardados.");
-    }
-
-    async function subirFotoProgreso(e) {
-      e.preventDefault();
-      if (!currentAthlete) return;
-      const file = document.getElementById("phArchivo").files[0];
-      if (!file) return;
-      const btn = document.getElementById("btnSubirFoto");
-      btn.disabled = true; btn.textContent = "Subiendo...";
-
-      const etapa = document.getElementById("phEtapa").value;
-      const angulo = document.getElementById("phAngulo").value;
-      const ext = file.name.split(".").pop();
-      const path = `${currentAthlete.id}/${Date.now()}_${angulo.toLowerCase()}.${ext}`;
-
-      const { error: upErr } = await sb.storage.from("fotos-progreso-emg").upload(path, file, { upsert: true });
-      btn.disabled = false; btn.textContent = "Subir a la nube";
-      if (upErr) { mostrarMensaje("Error al subir foto: " + upErr.message, true); return; }
-
-      const { data: pub } = sb.storage.from("fotos-progreso-emg").getPublicUrl(path);
-      const datos = currentAthlete.datos_seguimiento || {};
-      const fotos = Array.isArray(datos.fotos) ? [...datos.fotos] : [];
-      fotos.unshift({ etapa, angulo, fecha: new Date().toISOString().slice(0, 10), url: pub.publicUrl });
-      await actualizarDatosSeguimiento({ ...datos, fotos }, "Foto subida y vinculada al perfil.");
-      document.getElementById("phArchivo").value = "";
-    }
-  </script>
-
-  <footer style="background:#181513; color:#DDD3C5; text-align:center; padding:22px 20px; font-size:12.5px; border-top:1px solid rgba(255,255,255,0.08);">
-    <strong style="display:block; color:#FFFFFF; letter-spacing:0.18em; margin-bottom:4px;">ELITEMOTIONGROUP</strong>
-    <span>elitemotiongroup1@gmail.com · Celular: (310) 815-0519 · Instagram: @elitemotiongroup1</span>
-  </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const SUPABASE_URL = "https://thsvwftxnfpushmuedxo.supabase.co";
+            const SUPABASE_ANON_KEY = "sb_publishable_TBHcEOj2CwI08kfjJWa-bw_5Yr3t6qm";
+            const PORTAL_URL = "https://kevinso13.github.io/elite-motion-group/portal_emg.html";
+            const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+            let currentAuthUser = null;
+            let currentRole = 'coach';
+            let athletes = [];
+            let activeAthleteId = null;
+            let coachNav = 'dashboard';
+            let coachSubTab = 'profile';
+            let realtimeSub = null;
+
+            function todayISO() {
+                const now = new Date();
+                const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+                return local.toISOString().split('T')[0];
+            }
+
+            function addDaysISO(iso, days) {
+                if (!iso) return '';
+                const [y, m, d] = iso.split('-').map(Number);
+                const dt = new Date(y, m - 1, d);
+                dt.setDate(dt.getDate() + days);
+                return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+            }
+
+            function daysUntil(iso) {
+                if (!iso) return 0;
+                const now = new Date();
+                const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                const [y, m, d] = iso.split('-').map(Number);
+                const target = new Date(y, m - 1, d);
+                return Math.round((target - today) / (1000 * 60 * 60 * 24));
+            }
+
+            function formatCOP(val) {
+                return new Intl.NumberFormat('es-CO', {
+                    style: 'currency',
+                    currency: 'COP',
+                    maximumFractionDigits: 0
+                }).format(Number(val) || 0);
+            }
+
+            function formatDateES(iso) {
+                if (!iso) return '—';
+                const parts = String(iso).split('-');
+                if (parts.length !== 3) return iso;
+                const [y, m, d] = parts;
+                const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+                const idx = Number(m) - 1;
+                return `${d} ${months[idx] || m} ${y}`;
+            }
+
+            function showToast(msg, isError = false) {
+                const wrap = document.getElementById('toast-container');
+                const el = document.createElement('div');
+                el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-lg text-xs font-semibold max-w-xs fade-in ${
+                    isError ? 'bg-red-900 text-white border-red-700' : 'bg-carbon text-marfil border-bronce'
+                }`;
+                el.textContent = msg;
+                wrap.appendChild(el);
+                setTimeout(() => {
+                    el.style.opacity = '0';
+                    el.style.transition = 'opacity 0.25s';
+                    setTimeout(() => el.remove(), 250);
+                }, 3400);
+            }
+
+            function copyToClipboard(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Recordatorio copiado al portapapeles.');
+                } catch (e) {
+                    showToast('No se pudo copiar.', true);
+                }
+                document.body.removeChild(ta);
+            }
+
+            function makeWeeks(plannedDefault = 4) {
+                return Array.from({ length: 12 }, (_, i) => ({
+                    week: i + 1,
+                    weight: '',
+                    planned: plannedDefault,
+                    done: '',
+                    sleep: '',
+                    energy: '',
+                    notes: ''
+                }));
+            }
+
+            function makeAnthro(startDate) {
+                return [
+                    { key: 'day1', label: 'Día 1 · Evaluación Inicial', date: startDate, weight: '', waist: '', hip: '', chest: '', arm: '', thigh: '' },
+                    { key: 'sem4', label: 'Semana 4 · Fase Adaptación', date: addDaysISO(startDate, 28), weight: '', waist: '', hip: '', chest: '', arm: '', thigh: '' },
+                    { key: 'sem8', label: 'Semana 8 · Fase Progresión', date: addDaysISO(startDate, 56), weight: '', waist: '', hip: '', chest: '', arm: '', thigh: '' },
+                    { key: 'sem12', label: 'Semana 12 · Consolidación', date: addDaysISO(startDate, 84), weight: '', waist: '', hip: '', chest: '', arm: '', thigh: '' }
+                ];
+            }
+
+            function makePhotos() {
+                const emptyAngles = () => ({ frontal: '', lateral: '', posterior: '' });
+                return { day1: emptyAngles(), sem4: emptyAngles(), sem8: emptyAngles(), sem12: emptyAngles() };
+            }
+
+            function makeStrength() {
+                return [
+                    { id: 's1', name: 'Sentadilla', unit: 'kg', w1: '', w4: '', w8: '', w12: '' },
+                    { id: 's2', name: 'Peso Muerto Rumano', unit: 'kg', w1: '', w4: '', w8: '', w12: '' },
+                    { id: 's3', name: 'Press Banca / Empuje', unit: 'kg', w1: '', w4: '', w8: '', w12: '' },
+                    { id: 's4', name: 'Remo / Tracción', unit: 'kg', w1: '', w4: '', w8: '', w12: '' }
+                ];
+            }
+
+            // Adapta cualquier fila de public.atletas_emg a la estructura completa del tracker
+            function hydrateAthleteRow(row) {
+                const d = (row.datos_seguimiento && typeof row.datos_seguimiento === 'object') ? row.datos_seguimiento : {};
+                const startDate = row.fecha_inicio || d.startDate || todayISO();
+                const endDate = row.fecha_fin || d.endDate || addDaysISO(startDate, 90);
+                return {
+                    rowId: row.id,
+                    authUserId: row.auth_user_id || null,
+                    id: d.code || `EMG-${String(row.id || '').slice(0, 4).toUpperCase()}`,
+                    name: row.nombre_completo || 'Atleta',
+                    doc: d.doc || '',
+                    whatsapp: d.whatsapp || '',
+                    modality: row.modalidad || d.modality || 'Entrenamiento Híbrido',
+                    startDate,
+                    endDate,
+                    status: d.status || 'Activo',
+                    portalUser: row.usuario_portal || d.portalUser || '',
+                    portalEmail: row.correo || d.portalEmail || '',
+                    goal: d.goal || row.notas_coach || '',
+                    health: d.health || 'Sin restricciones',
+                    weeks: Array.isArray(d.weeks) && d.weeks.length === 12 ? d.weeks : makeWeeks(4),
+                    anthro: Array.isArray(d.anthro) && d.anthro.length === 4 ? d.anthro : makeAnthro(startDate),
+                    photos: (d.photos && typeof d.photos === 'object') ? d.photos : makePhotos(),
+                    strength: Array.isArray(d.strength) ? d.strength : makeStrength(),
+                    payments: Array.isArray(d.payments) ? d.payments : []
+                };
+            }
+
+            function buildPayloadFromAthlete(a) {
+                const { rowId, authUserId, name, modality, startDate, endDate, portalUser, portalEmail, ...rest } = a;
+                return {
+                    nombre_completo: name,
+                    usuario_portal: portalUser,
+                    correo: portalEmail,
+                    modalidad: modality,
+                    fecha_inicio: startDate,
+                    fecha_fin: endDate,
+                    datos_seguimiento: {
+                        ...rest,
+                        code: a.id,
+                        modality,
+                        startDate,
+                        endDate,
+                        portalUser,
+                        portalEmail
+                    }
+                };
+            }
+
+            async function persistAthleteToCloud(a, notify = true) {
+                const payload = buildPayloadFromAthlete(a);
+                if (a.rowId) {
+                    const { data, error } = await sb.from('atletas_emg').update(payload).eq('id', a.rowId).select().single();
+                    if (error) { showToast('Error en Supabase: ' + error.message, true); return null; }
+                    const updated = hydrateAthleteRow(data);
+                    const idx = athletes.findIndex(x => x.rowId === updated.rowId);
+                    if (idx !== -1) athletes[idx] = updated;
+                    if (notify) showToast('Guardado y sincronizado en Supabase.');
+                    return updated;
+                } else {
+                    const { data, error } = await sb.from('atletas_emg').insert(payload).select().single();
+                    if (error) { showToast('Error al crear en Supabase: ' + error.message, true); return null; }
+                    const created = hydrateAthleteRow(data);
+                    athletes.unshift(created);
+                    if (notify) showToast('Atleta creado en Supabase.');
+                    return created;
+                }
+            }
+
+            async function loadAthletesFromCloud() {
+                if (currentRole === 'coach') {
+                    const { data, error } = await sb.from('atletas_emg').select('*').order('nombre_completo', { ascending: true });
+                    if (error) { showToast('Error al cargar atletas: ' + error.message, true); return; }
+                    athletes = (data || []).map(hydrateAthleteRow);
+                    if (!activeAthleteId && athletes[0]) activeAthleteId = athletes[0].rowId;
+                } else {
+                    const { data, error } = await sb.from('atletas_emg').select('*').eq('auth_user_id', currentAuthUser.id).single();
+                    if (error || !data) {
+                        athletes = [];
+                        showToast('Tu cuenta aún no está vinculada en atletas_emg.', true);
+                        return;
+                    }
+                    const ath = hydrateAthleteRow(data);
+                    athletes = [ath];
+                    activeAthleteId = ath.rowId;
+                }
+            }
+
+            function subscribeRealtime() {
+                if (realtimeSub) { sb.removeChannel(realtimeSub); realtimeSub = null; }
+                realtimeSub = sb.channel('emg-live-sync')
+                    .on('postgres_changes', { event: '*', schema: 'public', table: 'atletas_emg' }, async () => {
+                        await loadAthletesFromCloud();
+                        if (currentAuthUser) {
+                            renderUI();
+                            showToast('Datos actualizados en tiempo real.');
+                        }
+                    })
+                    .subscribe();
+            }
+
+            // ---------------- CÁLCULOS DE TIEMPO RESTANTE Y VENCIMIENTO ----------------
+            function getAthleteMetrics(a) {
+                const weeks = a.weeks || [];
+                let planSum = 0, doneSum = 0, sleepSum = 0, sleepN = 0, energySum = 0, energyN = 0;
+                weeks.forEach(w => {
+                    if (w.done !== '' && !isNaN(Number(w.done))) {
+                        planSum += Number(w.planned) || 0;
+                        doneSum += Number(w.done) || 0;
+                    }
+                    if (w.sleep !== '' && !isNaN(Number(w.sleep))) { sleepSum += Number(w.sleep); sleepN++; }
+                    if (w.energy !== '' && !isNaN(Number(w.energy))) { energySum += Number(w.energy); energyN++; }
+                });
+                const adherence = planSum > 0 ? Math.round((doneSum / planSum) * 100) : 0;
+                const avgSleep = sleepN > 0 ? (sleepSum / sleepN).toFixed(1) : '—';
+                const avgEnergy = energyN > 0 ? (energySum / energyN).toFixed(1) : '—';
+
+                const anthro = a.anthro || [];
+                const w0 = anthro[0] && anthro[0].weight !== '' ? Number(anthro[0].weight) : null;
+                let wLast = w0;
+                anthro.forEach(r => { if (r.weight !== '' && !isNaN(Number(r.weight))) wLast = Number(r.weight); });
+                weeks.forEach(w => { if (w.weight !== '' && !isNaN(Number(w.weight))) wLast = Number(w.weight); });
+                const weightDiff = (w0 !== null && wLast !== null) ? (wLast - w0) : 0;
+
+                const c0 = anthro[0] && anthro[0].waist !== '' ? Number(anthro[0].waist) : null;
+                let cLast = c0;
+                anthro.forEach(r => { if (r.waist !== '' && !isNaN(Number(r.waist))) cLast = Number(r.waist); });
+                const waistDiff = (c0 !== null && cLast !== null) ? (cLast - c0) : 0;
+
+                const remDays = daysUntil(a.endDate);
+                const elapsedDays = Math.min(90, Math.max(0, 90 - Math.max(0, remDays)));
+                const progressPct = Math.round((elapsedDays / 90) * 100);
+
+                return { adherence, avgSleep, avgEnergy, w0, wLast, weightDiff, c0, cLast, waistDiff, remDays, elapsedDays, progressPct };
+            }
+
+            function getValidityBadge(a) {
+                if (a.status === 'Pausado / Congelado') return { text: 'Pausado', cls: 'bg-arena text-carbon border-piedra', kind: 'paused' };
+                if (a.status === 'Finalizado') return { text: 'Finalizado', cls: 'bg-gray-100 text-gray-700 border-gray-200', kind: 'done' };
+                const d = daysUntil(a.endDate);
+                if (d < 0) return { text: `Vencido hace ${Math.abs(d)}d`, cls: 'bg-red-50 text-red-800 border-red-200', kind: 'expired', days: d };
+                if (d <= 15) return { text: `Vence en ${d}d`, cls: 'bg-amber-50 text-amber-900 border-amber-200', kind: 'expiring', days: d };
+                return { text: `${d} días restantes`, cls: 'bg-emerald-50 text-emerald-800 border-emerald-200', kind: 'active', days: d };
+            }
+
+            // ---------------- LOGIN ----------------
+            const roleTabCoach = document.getElementById('role-tab-coach');
+            const roleTabAthlete = document.getElementById('role-tab-athlete');
+            const loginRoleInput = document.getElementById('login-role');
+            const loginUserLabel = document.getElementById('login-user-label');
+            const loginEmailInput = document.getElementById('login-email');
+            const loginPassInput = document.getElementById('login-password');
+            const loginSubmitBtn = document.getElementById('login-submit-btn');
+
+            function setLoginRoleUI(role) {
+                loginRoleInput.value = role;
+                document.getElementById('login-error').classList.add('hidden');
+                if (role === 'coach') {
+                    roleTabCoach.className = 'py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-carbon text-white border-2 border-carbon transition cursor-pointer';
+                    roleTabAthlete.className = 'py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-arena text-carbon border-2 border-piedra hover:border-bronce transition cursor-pointer';
+                    loginUserLabel.textContent = 'Correo del Coach';
+                    loginEmailInput.placeholder = 'elitemotiongroup1@gmail.com';
+                    loginSubmitBtn.textContent = 'Ingresar como Coach';
+                } else {
+                    roleTabAthlete.className = 'py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-bronce text-white border-2 border-bronce transition cursor-pointer';
+                    roleTabCoach.className = 'py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-arena text-carbon border-2 border-piedra hover:border-bronce transition cursor-pointer';
+                    loginUserLabel.textContent = 'Correo del Atleta';
+                    loginEmailInput.placeholder = 'atleta@correo.com';
+                    loginSubmitBtn.textContent = 'Ingresar a mi Portal';
+                }
+            }
+
+            roleTabCoach.addEventListener('click', () => setLoginRoleUI('coach'));
+            roleTabAthlete.addEventListener('click', () => setLoginRoleUI('athlete'));
+            document.getElementById('fill-coach-demo').addEventListener('click', () => {
+                setLoginRoleUI('coach');
+                loginEmailInput.value = 'elitemotiongroup1@gmail.com';
+            });
+
+            document.getElementById('login-form').addEventListener('submit', async e => {
+                e.preventDefault();
+                document.getElementById('login-error').classList.add('hidden');
+                const email = loginEmailInput.value.trim();
+                const password = loginPassInput.value;
+
+                const { data, error } = await sb.auth.signInWithPassword({ email, password });
+                if (error) {
+                    const errBox = document.getElementById('login-error');
+                    errBox.textContent = error.message || 'Credenciales inválidas.';
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+
+                currentAuthUser = data.session.user;
+                const metaRol = (currentAuthUser.user_metadata && currentAuthUser.user_metadata.rol) || 'atleta';
+                currentRole = metaRol === 'coach' ? 'coach' : 'atleta';
+
+                await loadAthletesFromCloud();
+                subscribeRealtime();
+                mountApp();
+                showToast(currentRole === 'coach' ? 'Bienvenida, Vanessa.' : 'Portal del atleta sincronizado.');
+            });
+
+            document.getElementById('btn-logout').addEventListener('click', async () => {
+                if (realtimeSub) { await sb.removeChannel(realtimeSub); realtimeSub = null; }
+                await sb.auth.signOut();
+                currentAuthUser = null;
+                athletes = [];
+                loginPassInput.value = '';
+                mountApp();
+            });
+
+            document.getElementById('btn-print-view').addEventListener('click', () => window.print());
+
+            function mountApp() {
+                if (!currentAuthUser) {
+                    document.getElementById('login-view').classList.remove('hidden');
+                    document.getElementById('main-app').classList.add('hidden');
+                    return;
+                }
+                document.getElementById('login-view').classList.add('hidden');
+                document.getElementById('main-app').classList.remove('hidden');
+                renderUI();
+            }
+
+            function renderUI() {
+                const cNav = document.getElementById('coach-nav');
+                if (currentRole === 'coach') {
+                    document.getElementById('header-role-title').textContent = 'Panel del Coach · Vanessa Tovar';
+                    cNav.classList.remove('hidden');
+                    cNav.classList.add('flex');
+                    document.getElementById('athlete-portal-view').classList.add('hidden');
+                    switchCoachNav(coachNav);
+                } else {
+                    document.getElementById('header-role-title').textContent = 'Portal del Atleta · 90 Días';
+                    cNav.classList.add('hidden');
+                    cNav.classList.remove('flex');
+                    document.getElementById('coach-expiry-banner').classList.add('hidden');
+                    ['dashboard', 'enroll', 'tracker', 'alerts', 'sync'].forEach(v => {
+                        document.getElementById(`coach-view-${v}`).classList.add('hidden');
+                    });
+                    document.getElementById('athlete-portal-view').classList.remove('hidden');
+                    renderAthletePortal(activeAthleteId);
+                }
+            }
+
+            // ---------------- NAVEGACIÓN COACH ----------------
+            function switchCoachNav(nav) {
+                coachNav = nav;
+                ['dashboard', 'enroll', 'tracker', 'alerts', 'sync'].forEach(v => {
+                    document.getElementById(`coach-view-${v}`).classList.toggle('hidden', v !== nav);
+                });
+                document.querySelectorAll('.cnav-btn').forEach(btn => {
+                    btn.className = btn.dataset.cnav === nav
+                        ? 'cnav-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-carbon text-white cursor-pointer'
+                        : 'cnav-btn px-3.5 py-2 rounded-lg text-xs font-bold text-cafe hover:text-carbon cursor-pointer';
+                });
+
+                updateCoachAlertsBanner();
+                if (nav === 'dashboard') renderCoachDashboard();
+                if (nav === 'enroll') prepareEnrollForm();
+                if (nav === 'tracker') renderCoachTracker();
+                if (nav === 'alerts') renderCoachAlerts();
+                if (nav === 'sync') {}
+            }
+
+            document.querySelectorAll('.cnav-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchCoachNav(btn.dataset.cnav));
+            });
+            document.getElementById('btn-go-enroll-top').addEventListener('click', () => switchCoachNav('enroll'));
+            document.getElementById('btn-banner-go-alerts').addEventListener('click', () => switchCoachNav('alerts'));
+
+            function updateCoachAlertsBanner() {
+                const urgent = athletes.filter(a => {
+                    const b = getValidityBadge(a);
+                    return b.kind === 'expiring' || b.kind === 'expired';
+                });
+                document.getElementById('header-alert-count').textContent = urgent.length;
+                const banner = document.getElementById('coach-expiry-banner');
+                if (urgent.length > 0 && currentRole === 'coach') {
+                    const names = urgent.map(x => `${x.name} (${getValidityBadge(x).text})`).join(', ');
+                    document.getElementById('coach-expiry-banner-text').textContent = ` ${names}`;
+                    banner.classList.remove('hidden');
+                } else {
+                    banner.classList.add('hidden');
+                }
+            }
+
+            function renderCoachDashboard() {
+                let active = 0, expiring = 0, revenue = 0;
+                athletes.forEach(a => {
+                    if (a.status === 'Activo') active++;
+                    const b = getValidityBadge(a);
+                    if (b.kind === 'expiring' || b.kind === 'expired') expiring++;
+                    (a.payments || []).forEach(p => { revenue += Number(p.amount) || 0; });
+                });
+
+                document.getElementById('ckpi-total').textContent = athletes.length;
+                document.getElementById('ckpi-active').textContent = active;
+                document.getElementById('ckpi-expiring').textContent = expiring;
+                document.getElementById('ckpi-revenue').textContent = formatCOP(revenue);
+
+                const q = document.getElementById('coach-search').value.trim().toLowerCase();
+                const modF = document.getElementById('coach-filter-mod').value;
+
+                const list = athletes.filter(a => {
+                    const matchQ = !q ||
+                        a.name.toLowerCase().includes(q) ||
+                        a.id.toLowerCase().includes(q) ||
+                        String(a.portalEmail || '').toLowerCase().includes(q);
+                    const matchM = modF === 'ALL' || a.modality === modF;
+                    return matchQ && matchM;
+                });
+
+                const tbody = document.getElementById('coach-athletes-tbody');
+                tbody.innerHTML = '';
+
+                if (!list.length) {
+                    tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-xs text-cafe">No hay atletas registrados aún. Haz clic en "+ Inscribir Nuevo Atleta".</td></tr>`;
+                    return;
+                }
+
+                list.forEach(a => {
+                    const b = getValidityBadge(a);
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-marfil/80 transition';
+                    tr.innerHTML = `
+                        <td class="py-3.5 px-4 font-extrabold text-xs text-bronce whitespace-nowrap">${a.id}</td>
+                        <td class="py-3.5 px-4">
+                            <div class="font-semibold text-carbon">${a.name}</div>
+                            <div class="text-xs text-cafe">${a.portalEmail || '—'} · Usuario: <strong>${a.portalUser || '—'}</strong></div>
+                        </td>
+                        <td class="py-3.5 px-4 text-xs font-medium text-carbon">${a.modality}</td>
+                        <td class="py-3.5 px-4 text-xs text-cafe whitespace-nowrap">
+                            <div>${formatDateES(a.startDate)} → ${formatDateES(a.endDate)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 whitespace-nowrap">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold border ${b.cls}">${b.text}</span>
+                        </td>
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                            <button type="button" data-open-tr="${a.rowId}" class="px-3.5 py-1.5 rounded-xl bg-carbon hover:bg-bronce text-white text-xs font-bold cursor-pointer">
+                                Abrir Tracker
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                tbody.querySelectorAll('[data-open-tr]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        activeAthleteId = btn.dataset.openTr;
+                        coachSubTab = 'profile';
+                        switchCoachNav('tracker');
+                    });
+                });
+            }
+
+            document.getElementById('coach-search').addEventListener('input', renderCoachDashboard);
+            document.getElementById('coach-filter-mod').addEventListener('change', renderCoachDashboard);
+
+            // ---------------- INSCRIBIR NUEVO ATLETA ----------------
+            function nextCode() {
+                let maxN = 0;
+                athletes.forEach(a => {
+                    const m = String(a.id).match(/(\d+)$/);
+                    if (m) maxN = Math.max(maxN, Number(m[1]));
+                });
+                return `EMG-${String(maxN + 1).padStart(3, '0')}`;
+            }
+
+            function prepareEnrollForm() {
+                const code = nextCode();
+                const num = code.replace(/\D/g, '').toLowerCase();
+                document.getElementById('new-ath-code').value = code;
+                document.getElementById('new-ath-name').value = '';
+                document.getElementById('new-ath-doc').value = '';
+                document.getElementById('new-ath-wa').value = '';
+                document.getElementById('new-ath-mod').value = 'Gimnasio | Musculación';
+                document.getElementById('new-ath-user').value = `atleta${num}`;
+                document.getElementById('new-ath-email').value = '';
+                document.getElementById('new-ath-start').value = todayISO();
+                document.getElementById('new-ath-goal').value = '';
+                document.getElementById('new-ath-health').value = '';
+            }
+
+            document.getElementById('btn-cancel-enroll').addEventListener('click', () => switchCoachNav('dashboard'));
+
+            document.getElementById('enroll-athlete-form').addEventListener('submit', async e => {
+                e.preventDefault();
+                const startDate = document.getElementById('new-ath-start').value;
+                const portalEmail = document.getElementById('new-ath-email').value.trim();
+
+                const draft = {
+                    rowId: null,
+                    authUserId: null,
+                    id: document.getElementById('new-ath-code').value.trim().toUpperCase(),
+                    name: document.getElementById('new-ath-name').value.trim(),
+                    doc: document.getElementById('new-ath-doc').value.trim(),
+                    whatsapp: document.getElementById('new-ath-wa').value.trim(),
+                    modality: document.getElementById('new-ath-mod').value,
+                    startDate,
+                    endDate: addDaysISO(startDate, 90),
+                    status: 'Activo',
+                    portalUser: document.getElementById('new-ath-user').value.trim().toLowerCase(),
+                    portalEmail,
+                    goal: document.getElementById('new-ath-goal').value.trim(),
+                    health: document.getElementById('new-ath-health').value.trim() || 'Sin restricciones',
+                    weeks: makeWeeks(4),
+                    anthro: makeAnthro(startDate),
+                    photos: makePhotos(),
+                    strength: makeStrength(),
+                    payments: []
+                };
+
+                const saved = await persistAthleteToCloud(draft, false);
+                if (!saved) return;
+
+                const { error: otpErr } = await sb.auth.signInWithOtp({
+                    email: portalEmail,
+                    options: {
+                        shouldCreateUser: true,
+                        emailRedirectTo: PORTAL_URL,
+                        data: { nombre_completo: saved.name, rol: 'atleta' }
+                    }
+                });
+
+                showToast(otpErr
+                    ? `Perfil guardado (${otpErr.message})`
+                    : `Perfil guardado y enlace de acceso enviado a ${portalEmail}.`);
+
+                activeAthleteId = saved.rowId;
+                coachSubTab = 'profile';
+                switchCoachNav('tracker');
+            });
+
+            // ---------------- TRACKER DEL COACH ----------------
+            function getActiveCoachAthlete() {
+                return athletes.find(a => a.rowId === activeAthleteId) || athletes[0];
+            }
+
+            function renderCoachTracker() {
+                const sel = document.getElementById('tracker-athlete-selector');
+                sel.innerHTML = '';
+                athletes.forEach(a => {
+                    const opt = document.createElement('option');
+                    opt.value = a.rowId;
+                    opt.textContent = `${a.id} · ${a.name}`;
+                    if (a.rowId === activeAthleteId) opt.selected = true;
+                    sel.appendChild(opt);
+                });
+
+                const a = getActiveCoachAthlete();
+                if (!a) { switchCoachNav('dashboard'); return; }
+                activeAthleteId = a.rowId;
+                const b = getValidityBadge(a);
+
+                document.getElementById('tr-code-badge').textContent = a.id;
+                document.getElementById('tr-mod-badge').textContent = a.modality;
+                const dBadge = document.getElementById('tr-days-badge');
+                dBadge.textContent = b.text;
+                dBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold border ${b.cls}`;
+
+                document.getElementById('tr-name-title').textContent = a.name;
+                document.getElementById('tr-creds-info').textContent =
+                    `Correo Atleta: ${a.portalEmail} · Ciclo: ${formatDateES(a.startDate)} al ${formatDateES(a.endDate)} (${b.text})`;
+
+                switchCoachSubTab(coachSubTab);
+            }
+
+            document.getElementById('tracker-athlete-selector').addEventListener('change', e => {
+                activeAthleteId = e.target.value;
+                renderCoachTracker();
+            });
+
+            document.getElementById('btn-preview-as-athlete').addEventListener('click', () => {
+                const a = getActiveCoachAthlete();
+                if (!a) return;
+                document.getElementById('athlete-portal-view').classList.remove('hidden');
+                ['dashboard', 'enroll', 'tracker', 'alerts', 'sync'].forEach(v => {
+                    document.getElementById(`coach-view-${v}`).classList.add('hidden');
+                });
+                document.getElementById('coach-nav').classList.add('hidden');
+                document.getElementById('coach-nav').classList.remove('flex');
+                document.getElementById('header-role-title').textContent = `Vista Previa Atleta · ${a.name.split(' ')[0]}`;
+                renderAthletePortal(a.rowId);
+            });
+
+            function switchCoachSubTab(tab) {
+                coachSubTab = tab;
+                ['profile', 'weekly', 'anthro', 'strength', 'payments'].forEach(t => {
+                    document.getElementById(`ctab-${t}`).classList.toggle('hidden', t !== tab);
+                });
+                document.querySelectorAll('.ctab-btn').forEach(btn => {
+                    btn.className = btn.dataset.ctab === tab
+                        ? 'ctab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase bg-carbon text-white cursor-pointer'
+                        : 'ctab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white border border-piedra text-carbon hover:bg-marfil cursor-pointer';
+                });
+
+                if (tab === 'profile') renderCoachProfileTab();
+                if (tab === 'weekly') renderCoachWeeklyTab();
+                if (tab === 'anthro') renderCoachAnthroTab();
+                if (tab === 'strength') renderCoachStrengthTab();
+                if (tab === 'payments') renderCoachPaymentsTab();
+            }
+
+            document.querySelectorAll('.ctab-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchCoachSubTab(btn.dataset.ctab));
+            });
+
+            function renderCoachProfileTab() {
+                const a = getActiveCoachAthlete();
+                const phases = [
+                    { title: '01 · Adaptación', weeks: 'Semanas 1 – 4', slice: [0, 4], desc: 'Base técnica, movilidad y hábitos.' },
+                    { title: '02 · Progresión', weeks: 'Semanas 5 – 8', slice: [4, 8], desc: 'Sobrecarga progresiva y métricas.' },
+                    { title: '03 · Consolidación', weeks: 'Semanas 9 – 12', slice: [8, 12], desc: 'Consolidación y cierre de ciclo.' }
+                ];
+                const wrap = document.getElementById('coach-phases-summary');
+                wrap.innerHTML = '';
+                phases.forEach(p => {
+                    const sub = (a.weeks || []).slice(p.slice[0], p.slice[1]);
+                    let plan = 0, done = 0;
+                    sub.forEach(w => {
+                        if (w.done !== '' && !isNaN(Number(w.done))) { plan += Number(w.planned) || 0; done += Number(w.done) || 0; }
+                    });
+                    const pct = plan > 0 ? Math.round((done / plan) * 100) : 0;
+                    const card = document.createElement('div');
+                    card.className = 'bg-white border border-piedra rounded-2xl p-4 space-y-1.5';
+                    card.innerHTML = `
+                        <div class="flex justify-between text-xs font-bold text-bronce"><span>${p.weeks}</span><span>${pct}% adh.</span></div>
+                        <h4 class="editorial-title text-xl font-bold text-carbon">${p.title}</h4>
+                        <p class="text-xs text-cafe">${p.desc}</p>
+                    `;
+                    wrap.appendChild(card);
+                });
+
+                document.getElementById('ed-name').value = a.name;
+                document.getElementById('ed-mod').value = a.modality;
+                document.getElementById('ed-status').value = a.status;
+                document.getElementById('ed-puser').value = a.portalUser;
+                document.getElementById('ed-pemail').value = a.portalEmail;
+                document.getElementById('ed-start').value = a.startDate;
+                document.getElementById('ed-end').value = a.endDate;
+                document.getElementById('ed-goal').value = a.goal || '';
+                document.getElementById('ed-health').value = a.health || '';
+            }
+
+            document.getElementById('edit-athlete-sheet-form').addEventListener('submit', async e => {
+                e.preventDefault();
+                const a = getActiveCoachAthlete();
+                a.name = document.getElementById('ed-name').value.trim();
+                a.modality = document.getElementById('ed-mod').value;
+                a.status = document.getElementById('ed-status').value;
+                a.portalUser = document.getElementById('ed-puser').value.trim().toLowerCase();
+                a.portalEmail = document.getElementById('ed-pemail').value.trim();
+                a.startDate = document.getElementById('ed-start').value;
+                a.endDate = document.getElementById('ed-end').value;
+                a.goal = document.getElementById('ed-goal').value.trim();
+                a.health = document.getElementById('ed-health').value.trim();
+
+                await persistAthleteToCloud(a, true);
+                updateCoachAlertsBanner();
+                renderCoachTracker();
+            });
+
+            function renderCoachWeeklyTab() {
+                const a = getActiveCoachAthlete();
+                if (!a.weeks || a.weeks.length !== 12) a.weeks = makeWeeks(4);
+                const tbody = document.getElementById('coach-weekly-tbody');
+                tbody.innerHTML = '';
+
+                a.weeks.forEach((row, idx) => {
+                    const phase = idx < 4 ? 'Adaptación' : idx < 8 ? 'Progresión' : 'Consolidación';
+                    let diffStr = '—';
+                    if (row.weight !== '' && !isNaN(Number(row.weight)) && idx > 0) {
+                        for (let p = idx - 1; p >= 0; p--) {
+                            if (a.weeks[p].weight !== '' && !isNaN(Number(a.weeks[p].weight))) {
+                                const d = Number(row.weight) - Number(a.weeks[p].weight);
+                                diffStr = `${d > 0 ? '+' : ''}${d.toFixed(1)} kg`;
+                                break;
+                            }
+                        }
+                    }
+
+                    let adhBadge = `<span class="px-2 py-0.5 rounded-full bg-marfil border border-piedra text-cafe">—</span>`;
+                    if (row.done !== '' && !isNaN(Number(row.done)) && Number(row.planned) > 0) {
+                        const pct = Math.round((Number(row.done) / Number(row.planned)) * 100);
+                        const cls = pct >= 85 ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-amber-50 text-amber-900 border-amber-200';
+                        adhBadge = `<span class="px-2 py-0.5 rounded-full font-bold border ${cls}">${pct}%</span>`;
+                    }
+
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-marfil/60';
+                    tr.innerHTML = `
+                        <td class="py-2 px-3 font-bold text-carbon whitespace-nowrap">Sem ${row.week}</td>
+                        <td class="py-2 px-3 text-[11px] font-semibold text-bronce whitespace-nowrap">${phase}</td>
+                        <td class="py-2 px-3"><input type="number" step="0.1" value="${row.weight}" data-wi="${idx}" data-wf="weight" class="w-20 px-2 py-1 rounded-lg bg-marfil border border-piedra text-xs" /></td>
+                        <td class="py-2 px-3 font-semibold text-cafe whitespace-nowrap">${diffStr}</td>
+                        <td class="py-2 px-3"><input type="number" min="1" max="7" value="${row.planned}" data-wi="${idx}" data-wf="planned" class="w-14 px-2 py-1 rounded-lg bg-marfil border border-piedra text-xs text-center" /></td>
+                        <td class="py-2 px-3"><input type="number" min="0" max="7" value="${row.done}" data-wi="${idx}" data-wf="done" class="w-14 px-2 py-1 rounded-lg bg-marfil border border-piedra text-xs text-center" /></td>
+                        <td class="py-2 px-3 whitespace-nowrap">${adhBadge}</td>
+                        <td class="py-2 px-3"><input type="number" min="1" max="5" value="${row.sleep}" data-wi="${idx}" data-wf="sleep" placeholder="1-5" class="w-14 px-2 py-1 rounded-lg bg-marfil border border-piedra text-xs text-center" /></td>
+                        <td class="py-2 px-3"><input type="number" min="1" max="5" value="${row.energy}" data-wi="${idx}" data-wf="energy" placeholder="1-5" class="w-14 px-2 py-1 rounded-lg bg-marfil border border-piedra text-xs text-center" /></td>
+                        <td class="py-2 px-3"><input type="text" value="${row.notes || ''}" data-wi="${idx}" data-wf="notes" placeholder="Notas visibles en portal..." class="w-full px-2.5 py-1 rounded-lg bg-marfil border border-piedra text-xs" /></td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                tbody.querySelectorAll('input').forEach(inp => {
+                    inp.addEventListener('change', async () => {
+                        const i = Number(inp.dataset.wi);
+                        const f = inp.dataset.wf;
+                        a.weeks[i][f] = f === 'notes' ? inp.value : (inp.value === '' ? '' : Number(inp.value));
+                        await persistAthleteToCloud(a, true);
+                        renderCoachWeeklyTab();
+                    });
+                });
+            }
+
+            function compressImage(file, cb) {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        const maxSide = 600;
+                        let w = img.width, h = img.height;
+                        if (w > maxSide || h > maxSide) {
+                            if (w > h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+                            else { w = Math.round((w * maxSide) / h); h = maxSide; }
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        cb(canvas.toDataURL('image/jpeg', 0.7));
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function renderCoachAnthroTab() {
+                const a = getActiveCoachAthlete();
+                if (!a.anthro || a.anthro.length !== 4) a.anthro = makeAnthro(a.startDate);
+                if (!a.photos) a.photos = makePhotos();
+
+                const tbody = document.getElementById('coach-anthro-tbody');
+                tbody.innerHTML = '';
+                const fields = ['weight', 'waist', 'hip', 'chest', 'arm', 'thigh'];
+
+                a.anthro.forEach((row, idx) => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-marfil/60';
+                    let html = `
+                        <td class="py-2.5 px-4 font-bold text-carbon whitespace-nowrap">${row.label}</td>
+                        <td class="py-2.5 px-3"><input type="date" value="${row.date || ''}" data-ai="${idx}" data-af="date" class="px-2 py-1 rounded-lg bg-marfil border border-piedra text-xs" /></td>
+                    `;
+                    fields.forEach(f => {
+                        html += `<td class="py-2.5 px-3"><input type="number" step="0.1" value="${row[f]}" data-ai="${idx}" data-af="${f}" placeholder="—" class="w-20 px-2 py-1 rounded-lg bg-marfil border border-piedra text-xs" /></td>`;
+                    });
+                    tr.innerHTML = html;
+                    tbody.appendChild(tr);
+                });
+
+                tbody.querySelectorAll('input').forEach(inp => {
+                    inp.addEventListener('change', async () => {
+                        const i = Number(inp.dataset.ai);
+                        const f = inp.dataset.af;
+                        a.anthro[i][f] = f === 'date' ? inp.value : (inp.value === '' ? '' : Number(inp.value));
+                        await persistAthleteToCloud(a, true);
+                    });
+                });
+
+                const milestones = [
+                    { key: 'day1', label: 'Día 1 · Evaluación Inicial' },
+                    { key: 'sem4', label: 'Semana 4 · Control Mes 1' },
+                    { key: 'sem8', label: 'Semana 8 · Control Mes 2' },
+                    { key: 'sem12', label: 'Semana 12 · Cierre 90 Días' }
+                ];
+                const angles = [
+                    { key: 'frontal', label: 'Frontal' },
+                    { key: 'lateral', label: 'Lateral' },
+                    { key: 'posterior', label: 'Posterior' }
+                ];
+
+                const pWrap = document.getElementById('coach-photos-container');
+                pWrap.innerHTML = '';
+
+                milestones.forEach(ms => {
+                    if (!a.photos[ms.key]) a.photos[ms.key] = { frontal: '', lateral: '', posterior: '' };
+                    const card = document.createElement('div');
+                    card.className = 'bg-white border border-piedra rounded-2xl p-5 space-y-4';
+                    let cols = '';
+                    angles.forEach(ang => {
+                        const src = a.photos[ms.key][ang.key] || '';
+                        cols += `
+                            <div class="p-3.5 rounded-xl bg-marfil/70 border border-piedra space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase text-carbon">${ang.label}</span>
+                                    ${src ? `<button type="button" data-delp="${ms.key}|${ang.key}" class="text-[11px] font-bold text-red-700 hover:underline cursor-pointer">Quitar</button>` : ''}
+                                </div>
+                                <div class="h-44 rounded-xl bg-white border border-dashed border-piedra flex items-center justify-center overflow-hidden">
+                                    ${src
+                                        ? `<img src="${src}" alt="${ms.label} ${ang.label}" data-zoom="${src}|${ms.label} · ${ang.label}" class="h-full w-full object-cover cursor-zoom-in" />`
+                                        : `<span class="text-xs text-cafe/65">Sin foto</span>`
+                                    }
+                                </div>
+                                <label class="block w-full py-1.5 px-3 rounded-lg bg-arena hover:bg-piedra border border-piedra text-center text-xs font-bold text-carbon cursor-pointer">
+                                    Subir Foto Local
+                                    <input type="file" accept="image/*" data-upp="${ms.key}|${ang.key}" class="hidden" />
+                                </label>
+                                <div class="flex gap-1.5">
+                                    <input type="url" placeholder="O enlace de imagen..." value="${src.startsWith('http') ? src : ''}" data-lnk="${ms.key}|${ang.key}" class="flex-1 px-2.5 py-1 rounded-lg bg-white border border-piedra text-xs" />
+                                    <button type="button" data-savelnk="${ms.key}|${ang.key}" class="px-2.5 py-1 rounded-lg bg-carbon text-white text-xs font-bold cursor-pointer">OK</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    card.innerHTML = `<h4 class="editorial-title text-xl font-bold text-carbon border-b border-piedra pb-2">${ms.label}</h4><div class="grid grid-cols-1 md:grid-cols-3 gap-4">${cols}</div>`;
+                    pWrap.appendChild(card);
+                });
+
+                pWrap.querySelectorAll('[data-upp]').forEach(inp => {
+                    inp.addEventListener('change', function () {
+                        const file = this.files[0];
+                        if (!file) return;
+                        const [mk, ak] = this.dataset.upp.split('|');
+                        compressImage(file, async url => {
+                            a.photos[mk][ak] = url;
+                            await persistAthleteToCloud(a, true);
+                            renderCoachAnthroTab();
+                        });
+                    });
+                });
+
+                pWrap.querySelectorAll('[data-savelnk]').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        const key = btn.dataset.savelnk;
+                        const [mk, ak] = key.split('|');
+                        a.photos[mk][ak] = pWrap.querySelector(`[data-lnk="${key}"]`).value.trim();
+                        await persistAthleteToCloud(a, true);
+                        renderCoachAnthroTab();
+                    });
+                });
+
+                pWrap.querySelectorAll('[data-delp]').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        const [mk, ak] = btn.dataset.delp.split('|');
+                        a.photos[mk][ak] = '';
+                        await persistAthleteToCloud(a, true);
+                        renderCoachAnthroTab();
+                    });
+                });
+
+                attachZoomListeners(pWrap);
+            }
+
+            function renderCoachStrengthTab() {
+                const a = getActiveCoachAthlete();
+                if (!a.strength) a.strength = makeStrength();
+                const tbody = document.getElementById('coach-strength-tbody');
+                tbody.innerHTML = '';
+
+                a.strength.forEach((ex, idx) => {
+                    const start = ex.w1 !== '' && !isNaN(Number(ex.w1)) ? Number(ex.w1) : null;
+                    let end = null;
+                    ['w12', 'w8', 'w4'].forEach(k => { if (end === null && ex[k] !== '' && !isNaN(Number(ex[k]))) end = Number(ex[k]); });
+                    const imp = (start !== null && end !== null) ? `${end - start > 0 ? '+' : ''}${(end - start).toFixed(1)} ${ex.unit}` : '—';
+
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-marfil/60';
+                    tr.innerHTML = `
+                        <td class="py-2.5 px-4 font-semibold text-carbon">${ex.name}</td>
+                        <td class="py-2.5 px-3 text-xs text-cafe">${ex.unit}</td>
+                        <td class="py-2.5 px-3"><input type="number" step="0.5" value="${ex.w1}" data-si="${idx}" data-sf="w1" class="w-20 px-2 py-1 rounded-lg bg-marfil border border-piedra text-xs" /></td>
+                        <td class="py-2.5 px-3"><input type="number" step="0.5" value="${ex.w4}" data-si="${idx}" data-sf="w4" class="w-20 px-2 py-1 rounded-lg bg-marfil border border-piedra text-xs" /></td>
+                        <td class="py-2.5 px-3"><input type="number" step="0.5" value="${ex.w8}" data-si="${idx}" data-sf="w8" class="w-20 px-2 py-1 rounded-lg bg-marfil border border-piedra text-xs" /></td>
+                        <td class="py-2.5 px-3"><input type="number" step="0.5" value="${ex.w12}" data-si="${idx}" data-sf="w12" class="w-20 px-2 py-1 rounded-lg bg-marfil border border-piedra text-xs" /></td>
+                        <td class="py-2.5 px-3 font-bold text-bronce whitespace-nowrap">${imp}</td>
+                        <td class="py-2.5 px-3 text-right no-print"><button type="button" data-dels="${ex.id}" class="text-xs font-bold text-red-700 hover:underline cursor-pointer">Quitar</button></td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                tbody.querySelectorAll('input').forEach(inp => {
+                    inp.addEventListener('change', async () => {
+                        const i = Number(inp.dataset.si);
+                        const f = inp.dataset.sf;
+                        a.strength[i][f] = inp.value === '' ? '' : Number(inp.value);
+                        await persistAthleteToCloud(a, true);
+                        renderCoachStrengthTab();
+                    });
+                });
+
+                tbody.querySelectorAll('[data-dels]').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        a.strength = a.strength.filter(item => item.id !== btn.dataset.dels);
+                        await persistAthleteToCloud(a, true);
+                        renderCoachStrengthTab();
+                    });
+                });
+            }
+
+            document.getElementById('coach-add-lift-form').addEventListener('submit', async e => {
+                e.preventDefault();
+                const a = getActiveCoachAthlete();
+                a.strength.push({
+                    id: 's_' + Date.now(),
+                    name: document.getElementById('new-lift-name').value.trim(),
+                    unit: document.getElementById('new-lift-unit').value.trim() || 'kg',
+                    w1: '', w4: '', w8: '', w12: ''
+                });
+                document.getElementById('new-lift-name').value = '';
+                await persistAthleteToCloud(a, true);
+                renderCoachStrengthTab();
+            });
+
+            function renderCoachPaymentsTab() {
+                const a = getActiveCoachAthlete();
+                document.getElementById('cpay-date').value = todayISO();
+                const list = [...(a.payments || [])].sort((x, y) => y.date.localeCompare(x.date));
+                const total = list.reduce((s, p) => s + (Number(p.amount) || 0), 0);
+                document.getElementById('cpay-total-badge').textContent = `Total: ${formatCOP(total)}`;
+
+                const tbody = document.getElementById('cpay-tbody');
+                tbody.innerHTML = '';
+                if (!list.length) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-xs text-cafe">Sin pagos registrados aún.</td></tr>`;
+                    return;
+                }
+                list.forEach(p => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td class="py-3 px-4 whitespace-nowrap">${formatDateES(p.date)}</td>
+                        <td class="py-3 px-4 font-semibold text-carbon">${p.concept}</td>
+                        <td class="py-3 px-4">${p.method}</td>
+                        <td class="py-3 px-4 font-bold text-carbon whitespace-nowrap">${formatCOP(p.amount)}</td>
+                        <td class="py-3 px-4 text-xs text-cafe">${p.note || '—'}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            document.getElementById('coach-payment-form').addEventListener('submit', async e => {
+                e.preventDefault();
+                const a = getActiveCoachAthlete();
+                const payDate = document.getElementById('cpay-date').value;
+                const amount = Number(document.getElementById('cpay-amount').value);
+                const renew = document.getElementById('cpay-renew90').checked;
+
+                a.payments.push({
+                    id: 'pay_' + Date.now(),
+                    date: payDate,
+                    concept: document.getElementById('cpay-concept').value,
+                    method: document.getElementById('cpay-method').value,
+                    amount,
+                    note: document.getElementById('cpay-note').value.trim()
+                });
+
+                if (renew) {
+                    const base = daysUntil(a.endDate) > 0 ? a.endDate : payDate;
+                    a.startDate = payDate;
+                    a.endDate = addDaysISO(base, 90);
+                    a.status = 'Activo';
+                }
+
+                document.getElementById('cpay-amount').value = '';
+                document.getElementById('cpay-note').value = '';
+                document.getElementById('cpay-renew90').checked = false;
+                await persistAthleteToCloud(a, true);
+                updateCoachAlertsBanner();
+                renderCoachTracker();
+                switchCoachSubTab('payments');
+            });
+
+            function renderCoachAlerts() {
+                const grid = document.getElementById('coach-alerts-grid');
+                grid.innerHTML = '';
+                const alerts = athletes
+                    .map(a => ({ a, b: getValidityBadge(a), d: daysUntil(a.endDate) }))
+                    .filter(item => item.b.kind === 'expiring' || item.b.kind === 'expired')
+                    .sort((x, y) => x.d - y.d);
+
+                if (!alerts.length) {
+                    grid.innerHTML = `<div class="col-span-full bg-white border border-piedra rounded-2xl p-8 text-center text-sm text-cafe">No hay atletas próximos a vencer en los próximos 15 días.</div>`;
+                    return;
+                }
+
+                alerts.forEach(({ a, b, d }) => {
+                    const first = a.name.split(' ')[0];
+                    const msg = `¡Hola ${first}! Qué gran proceso llevas en ${a.modality} con ELITEMOTIONGROUP. Tu plan actual vence el ${formatDateES(a.endDate)} (${d < 0 ? 'vencido' : `te quedan ${d} días`}). ¿Renovamos tu ciclo de +90 días para seguir avanzando?`;
+                    const card = document.createElement('div');
+                    card.className = 'bg-white border border-piedra rounded-2xl p-5 flex flex-col justify-between gap-4';
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-bronce">${a.id} · ${a.modality}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${b.cls}">${b.text}</span>
+                            </div>
+                            <h3 class="editorial-title text-2xl font-bold text-carbon mt-1">${a.name}</h3>
+                            <p class="text-xs text-cafe mt-1">Cierre: <strong>${formatDateES(a.endDate)}</strong> · WA: <strong>${a.whatsapp || '—'}</strong></p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="button" data-copy-ren="${encodeURIComponent(msg)}" class="flex-1 py-2 px-3 rounded-xl bg-bronce hover:bg-carbon text-white text-xs font-bold cursor-pointer">
+                                Copiar Recordatorio WhatsApp
+                            </button>
+                            <button type="button" data-go-pay="${a.rowId}" class="py-2 px-3.5 rounded-xl bg-carbon hover:bg-bronce text-white text-xs font-bold cursor-pointer">
+                                Renovar +90d
+                            </button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+
+                grid.querySelectorAll('[data-copy-ren]').forEach(btn => {
+                    btn.addEventListener('click', () => copyToClipboard(decodeURIComponent(btn.dataset.copyRen)));
+                });
+                grid.querySelectorAll('[data-go-pay]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        activeAthleteId = btn.dataset.goPay;
+                        coachSubTab = 'payments';
+                        switchCoachNav('tracker');
+                    });
+                });
+            }
+
+            // Respaldo JSON
+            function downloadJSON(payload, filename) {
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            }
+
+            document.getElementById('btn-export-all-json').addEventListener('click', () => {
+                downloadJSON({ type: 'emg_full_db', athletes }, `EMG_Respaldo_Completo_${todayISO()}.json`);
+                showToast('Base completa exportada en .JSON.');
+            });
+
+            document.getElementById('btn-export-athlete-json').addEventListener('click', () => {
+                const a = getActiveCoachAthlete();
+                if (!a) return;
+                downloadJSON({ type: 'emg_athlete_packet', athlete: a }, `EMG_Paquete_${a.id}_${todayISO()}.json`);
+                showToast(`Paquete de ${a.name} exportado.`);
+            });
+
+            document.getElementById('input-import-json').addEventListener('change', function () {
+                const file = this.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = async ev => {
+                    try {
+                        const parsed = JSON.parse(ev.target.result);
+                        if (parsed && parsed.type === 'emg_full_db' && Array.isArray(parsed.athletes)) {
+                            for (const item of parsed.athletes) {
+                                await persistAthleteToCloud(item, false);
+                            }
+                            await loadAthletesFromCloud();
+                            renderUI();
+                            showToast('Respaldo importado y sincronizado en Supabase.');
+                        } else if (parsed && parsed.type === 'emg_athlete_packet' && parsed.athlete) {
+                            await persistAthleteToCloud(parsed.athlete, true);
+                            await loadAthletesFromCloud();
+                            renderUI();
+                        } else {
+                            showToast('Archivo .JSON no válido.', true);
+                        }
+                    } catch (err) {
+                        showToast('Error al leer el archivo .JSON.', true);
+                    }
+                };
+                reader.readAsText(file);
+                this.value = '';
+            });
+
+            // ---------------- PORTAL DEL ATLETA (SOLO LECTURA) ----------------
+            function renderAthletePortal(rowId) {
+                const a = athletes.find(x => x.rowId === rowId) || athletes[0];
+                if (!a) return;
+
+                const m = getAthleteMetrics(a);
+                const b = getValidityBadge(a);
+
+                const alertBox = document.getElementById('ap-expiry-alert');
+                if (b.kind === 'expiring') {
+                    alertBox.className = 'p-4 rounded-2xl border bg-amber-50 border-amber-300 text-amber-950 text-xs sm:text-sm font-semibold fade-in';
+                    alertBox.textContent = `Aviso de Renovación: Tu plan vence en ${m.remDays} días (${formatDateES(a.endDate)}). Comunícate con ELITEMOTIONGROUP al (310) 815-0519 para renovar tu ciclo de +90 días.`;
+                    alertBox.classList.remove('hidden');
+                } else if (b.kind === 'expired') {
+                    alertBox.className = 'p-4 rounded-2xl border bg-red-50 border-red-300 text-red-900 text-xs sm:text-sm font-semibold fade-in';
+                    alertBox.textContent = `Tu ciclo finalizó el ${formatDateES(a.endDate)}. Escríbenos al (310) 815-0519 para activar tu siguiente etapa.`;
+                    alertBox.classList.remove('hidden');
+                } else {
+                    alertBox.classList.add('hidden');
+                }
+
+                document.getElementById('ap-code-badge').textContent = a.id;
+                document.getElementById('ap-mod-badge').textContent = a.modality;
+                document.getElementById('ap-name').textContent = a.name;
+                document.getElementById('ap-dates').textContent = `Ciclo: ${formatDateES(a.startDate)} al ${formatDateES(a.endDate)} · Estado: ${a.status}`;
+                document.getElementById('ap-remaining').textContent = m.remDays > 0 ? `${m.remDays} días` : (a.status === 'Activo' ? 'Vencido' : a.status);
+                document.getElementById('ap-progress-pct').textContent = `${m.progressPct}% (${m.elapsedDays}/90d)`;
+                document.getElementById('ap-progress-bar').style.width = `${m.progressPct}%`;
+
+                document.getElementById('ap-kpi-weight').textContent =
+                    (m.w0 !== null && m.wLast !== null) ? `${m.weightDiff > 0 ? '+' : ''}${m.weightDiff.toFixed(1)} kg` : '—';
+                document.getElementById('ap-kpi-waist').textContent =
+                    (m.c0 !== null && m.cLast !== null) ? `${m.waistDiff > 0 ? '+' : ''}${m.waistDiff.toFixed(1)} cm` : '—';
+                document.getElementById('ap-kpi-adh').textContent = `${m.adherence}%`;
+                document.getElementById('ap-kpi-well').textContent = `${m.avgSleep} / ${m.avgEnergy}`;
+
+                const pGrid = document.getElementById('ap-phases-grid');
+                pGrid.innerHTML = '';
+                [
+                    { num: '01', name: 'Adaptación', sem: 'Sem 1–4', sl: [0, 4], txt: 'Base técnica, movilidad y hábitos.' },
+                    { num: '02', name: 'Progresión', sem: 'Sem 5–8', sl: [4, 8], txt: 'Sobrecarga progresiva y métricas.' },
+                    { num: '03', name: 'Consolidación', sem: 'Sem 9–12', sl: [8, 12], txt: 'Consolidación y cierre de 90 días.' }
+                ].forEach(ph => {
+                    const sub = (a.weeks || []).slice(ph.sl[0], ph.sl[1]);
+                    let pl = 0, dn = 0;
+                    sub.forEach(w => {
+                        if (w.done !== '' && !isNaN(Number(w.done))) { pl += Number(w.planned) || 0; dn += Number(w.done) || 0; }
+                    });
+                    const pct = pl > 0 ? Math.round((dn / pl) * 100) : 0;
+                    const c = document.createElement('div');
+                    c.className = 'p-4 rounded-2xl bg-marfil border border-piedra space-y-1.5';
+                    c.innerHTML = `
+                        <div class="flex justify-between text-xs font-bold text-bronce"><span>${ph.num} · ${ph.sem}</span><span>${pct}%</span></div>
+                        <h4 class="editorial-title text-xl font-bold text-carbon">${ph.name}</h4>
+                        <p class="text-xs text-cafe">${ph.txt}</p>
+                    `;
+                    pGrid.appendChild(c);
+                });
+
+                const wTbody = document.getElementById('ap-weeks-tbody');
+                wTbody.innerHTML = '';
+                (a.weeks || []).forEach(w => {
+                    const hasAdh = w.done !== '' && !isNaN(Number(w.done)) && Number(w.planned) > 0;
+                    const adhTxt = hasAdh ? `${Math.round((Number(w.done) / Number(w.planned)) * 100)}% (${w.done}/${w.planned})` : '—';
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-marfil/60';
+                    tr.innerHTML = `
+                        <td class="py-2.5 px-3 font-bold text-carbon whitespace-nowrap">Sem ${w.week}</td>
+                        <td class="py-2.5 px-3 font-semibold text-carbon whitespace-nowrap">${w.weight !== '' ? `${w.weight} kg` : '—'}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">${adhTxt}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">${w.sleep !== '' ? `${w.sleep}/5` : '—'}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">${w.energy !== '' ? `${w.energy}/5` : '—'}</td>
+                        <td class="py-2.5 px-4 text-cafe">${w.notes || '—'}</td>
+                    `;
+                    wTbody.appendChild(tr);
+                });
+
+                const sTbody = document.getElementById('ap-strength-tbody');
+                sTbody.innerHTML = '';
+                (a.strength || []).forEach(ex => {
+                    const s1 = ex.w1 !== '' && !isNaN(Number(ex.w1)) ? Number(ex.w1) : null;
+                    let sEnd = null;
+                    ['w12', 'w8', 'w4'].forEach(k => { if (sEnd === null && ex[k] !== '' && !isNaN(Number(ex[k]))) sEnd = Number(ex[k]); });
+                    const imp = (s1 !== null && sEnd !== null) ? `${sEnd - s1 > 0 ? '+' : ''}${(sEnd - s1).toFixed(1)} ${ex.unit}` : '—';
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td class="py-2.5 px-4 font-semibold text-carbon">${ex.name}</td>
+                        <td class="py-2.5 px-3">${ex.w1 !== '' ? `${ex.w1} ${ex.unit}` : '—'}</td>
+                        <td class="py-2.5 px-3">${ex.w4 !== '' ? `${ex.w4} ${ex.unit}` : '—'}</td>
+                        <td class="py-2.5 px-3">${ex.w8 !== '' ? `${ex.w8} ${ex.unit}` : '—'}</td>
+                        <td class="py-2.5 px-3">${ex.w12 !== '' ? `${ex.w12} ${ex.unit}` : '—'}</td>
+                        <td class="py-2.5 px-3 font-bold text-bronce">${imp}</td>
+                    `;
+                    sTbody.appendChild(tr);
+                });
+
+                const phWrap = document.getElementById('ap-photos-container');
+                phWrap.innerHTML = '';
+                [
+                    { key: 'day1', label: 'Día 1 · Evaluación Inicial' },
+                    { key: 'sem4', label: 'Semana 4 · Control Mes 1' },
+                    { key: 'sem8', label: 'Semana 8 · Control Mes 2' },
+                    { key: 'sem12', label: 'Semana 12 · Cierre 90 Días' }
+                ].forEach(ms => {
+                    const anglesObj = (a.photos && a.photos[ms.key]) || {};
+                    const hasAny = anglesObj.frontal || anglesObj.lateral || anglesObj.posterior;
+                    if (!hasAny) return;
+                    const box = document.createElement('div');
+                    box.className = 'p-4 rounded-2xl bg-marfil/70 border border-piedra space-y-3';
+                    let imgsHtml = '';
+                    ['frontal', 'lateral', 'posterior'].forEach(ang => {
+                        const src = anglesObj[ang];
+                        if (src) {
+                            imgsHtml += `
+                                <div class="space-y-1">
+                                    <span class="block text-[11px] font-bold uppercase text-bronce">${ang}</span>
+                                    <img src="${src}" alt="${ms.label} ${ang}" data-zoom="${src}|${ms.label} · ${ang}" class="w-full h-48 object-cover rounded-xl border border-piedra cursor-zoom-in" />
+                                </div>
+                            `;
+                        }
+                    });
+                    box.innerHTML = `<h4 class="editorial-title text-xl font-bold text-carbon">${ms.label}</h4><div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">${imgsHtml}</div>`;
+                    phWrap.appendChild(box);
+                });
+                if (!phWrap.innerHTML) {
+                    phWrap.innerHTML = `<p class="text-xs text-cafe">Tus fotografías registradas por el coach aparecerán aquí en cada hito.</p>`;
+                }
+                attachZoomListeners(phWrap);
+
+                const payTbody = document.getElementById('ap-payments-tbody');
+                payTbody.innerHTML = '';
+                (a.payments || []).forEach(p => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td class="py-2.5 px-4">${formatDateES(p.date)}</td>
+                        <td class="py-2.5 px-4 font-semibold text-carbon">${p.concept}</td>
+                        <td class="py-2.5 px-4">${p.method}</td>
+                        <td class="py-2.5 px-4 font-bold text-carbon">${formatCOP(p.amount)}</td>
+                    `;
+                    payTbody.appendChild(tr);
+                });
+            }
+
+            function attachZoomListeners(root) {
+                root.querySelectorAll('[data-zoom]').forEach(img => {
+                    img.addEventListener('click', () => {
+                        const [src, title] = img.dataset.zoom.split('|');
+                        document.getElementById('lightbox-img').src = src;
+                        document.getElementById('lightbox-title').textContent = title;
+                        document.getElementById('lightbox-modal').classList.remove('hidden');
+                    });
+                });
+            }
+
+            document.getElementById('close-lightbox').addEventListener('click', () => {
+                document.getElementById('lightbox-modal').classList.add('hidden');
+            });
+
+            // Sesión inicial desde Supabase Auth
+            (async () => {
+                const { data: { session } } = await sb.auth.getSession();
+                if (session && session.user) {
+                    currentAuthUser = session.user;
+                    const metaRol = (currentAuthUser.user_metadata && currentAuthUser.user_metadata.rol) || 'atleta';
+                    currentRole = metaRol === 'coach' ? 'coach' : 'atleta';
+                    await loadAthletesFromCloud();
+                    subscribeRealtime();
+                }
+                mountApp();
+            })();
+        })();
+    </script>
 </body>
 </html>
