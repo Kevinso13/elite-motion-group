@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EMG Portal en Vivo · Elite Motion Group</title>
+  <title>EMG Portal · Elite Motion Group</title>
   <meta name="theme-color" content="#231F1C" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -18,11 +18,9 @@
       --bg-white: #FFFFFF;
       --bg-sand: #EFE8DD;
       --bg-dark: #231F1C;
-      --bg-dark-card: #2E2925;
       --text-primary: #1F1B18;
-      --text-secondary: #4D453E;
+      --text-secondary: #5A5149;
       --text-on-dark: #FAF7F2;
-      --text-on-dark-muted: #DDD3C5;
       --bronze: #8A6D50;
       --bronze-bright: #C6A47E;
       --border: #DCD2C4;
@@ -36,7 +34,7 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      line-height: 1.6;
+      line-height: 1.55;
       min-height: 100vh;
     }
     h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; }
@@ -45,13 +43,13 @@
       background: var(--bg-dark);
       color: var(--text-on-dark);
       border-bottom: 1px solid rgba(198, 164, 126, 0.3);
-      padding: 16px 24px;
+      padding: 14px 24px;
       position: sticky;
       top: 0;
       z-index: 50;
     }
     .hdr-inner {
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -77,26 +75,26 @@
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bronze-bright); }
     .dot.live { background: #4ADE80; }
 
-    .container { max-width: 1180px; margin: 28px auto; padding: 0 20px 60px; }
+    .container { max-width: 1240px; margin: 24px auto; padding: 0 20px 60px; }
 
     .card {
       background: var(--bg-white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: 0 8px 24px rgba(31, 27, 24, 0.05);
-      margin-bottom: 20px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(31, 27, 24, 0.04);
+      margin-bottom: 18px;
     }
 
-    .login-box { max-width: 460px; margin: 36px auto; }
-    .login-box h1 { font-size: 32px; margin-bottom: 6px; }
+    .login-box { max-width: 440px; margin: 44px auto; }
+    .login-box h1 { font-size: 34px; margin-bottom: 6px; }
     .login-box p.sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 20px; }
 
     .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; color: var(--text-primary); }
+    label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; color: var(--text-primary); }
     input, select, textarea {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 13px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
       background: var(--bg-page);
@@ -111,10 +109,10 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 20px;
+      padding: 10px 18px;
       border-radius: 999px;
       border: 1.5px solid var(--bg-dark);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -127,12 +125,12 @@
     .btn-bronze:hover { background: var(--bg-dark); border-color: var(--bg-dark); }
     .btn-light { background: #FFFFFF; color: var(--text-primary); border-color: var(--border); }
     .btn-light:hover { border-color: var(--bg-dark); }
-    .btn-sm { padding: 8px 14px; font-size: 11.5px; }
+    .btn-sm { padding: 7px 14px; font-size: 11px; }
 
     .notice {
-      padding: 12px 16px;
+      padding: 11px 15px;
       border-radius: 12px;
-      font-size: 13.5px;
+      font-size: 13px;
       margin-bottom: 16px;
       border: 1px solid var(--border);
       background: var(--bg-sand);
@@ -140,16 +138,17 @@
     .notice.warn { border-color: #D49B4B; background: #FFF8EC; color: var(--warn); font-weight: 600; }
     .notice.ok { border-color: #67A879; background: #F1FAF3; color: var(--ok); font-weight: 600; }
 
-    .grid-2 { display: grid; grid-template-columns: 340px 1fr; gap: 22px; align-items: start; }
+    .layout-coach { display: grid; grid-template-columns: 290px 1fr; gap: 20px; align-items: start; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 
     .athlete-item {
       padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg-page);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       cursor: pointer;
       transition: all 0.15s;
     }
@@ -165,15 +164,65 @@
       background: var(--bg-page);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px 14px;
     }
-    .kpi small { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bronze); }
-    .kpi strong { font-size: 20px; font-weight: 800; color: var(--text-primary); }
+    .kpi small { display: block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bronze); }
+    .kpi strong { font-size: 19px; font-weight: 800; color: var(--text-primary); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      border-color: var(--bg-dark);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--bronze); font-weight: 800; }
+
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
+    .photo-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-page);
+    }
+    .photo-card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .photo-card .meta { padding: 8px 10px; font-size: 11.5px; }
+    .photo-card .meta strong { display: block; color: var(--text-primary); }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-sand);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 18px;
+    }
+    .progress-fill { height: 100%; background: var(--bronze); transition: width 0.3s ease; }
 
     .hidden { display: none !important; }
 
     @media (max-width: 900px) {
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .layout-coach, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -182,12 +231,12 @@
     <div class="hdr-inner">
       <div class="brand-txt">
         <strong>Elite Motion Group</strong>
-        <span>Portal y Gestión en la Nube · 90 Días</span>
+        <span>Portal Unificado en la Nube · 90 Días</span>
       </div>
       <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
         <span class="status-pill" id="connStatus">
           <span class="dot" id="connDot"></span>
-          <span id="connText">Configuración pendiente</span>
+          <span id="connText">Conectando...</span>
         </span>
         <button class="btn btn-light btn-sm hidden" id="btnLogout" onclick="cerrarSesion()">Cerrar sesión</button>
       </div>
@@ -195,15 +244,10 @@
   </header>
 
   <div class="container">
-    <!-- AVISO INICIAL DE CONFIGURACIÓN -->
-    <div class="notice warn" id="setupBanner">
-      <strong>Paso pendiente antes de usar en producción:</strong> Reemplaza <code>SUPABASE_URL</code> y <code>SUPABASE_ANON_KEY</code> en el bloque <code>&lt;script&gt;</code> de este archivo con las credenciales de tu proyecto en Supabase y ejecuta el script SQL en el SQL Editor de Supabase.
-    </div>
-
-    <!-- PANTALLA DE INICIO DE SESIÓN -->
+    <!-- LOGIN -->
     <div class="card login-box" id="loginView">
       <h1>Acceso al Portal</h1>
-      <p class="sub">Inicia sesión con tu correo y contraseña asignada para consultar o actualizar tu hoja de vida en tiempo real.</p>
+      <p class="sub">Ingresa con tu correo y contraseña para gestionar tu seguimiento diario, medidas, marcas y fotos de progreso.</p>
       <div id="loginMsg" class="notice warn hidden"></div>
       <form onsubmit="iniciarSesion(event)">
         <div class="form-group">
@@ -218,173 +262,297 @@
       </form>
     </div>
 
-    <!-- VISTA DEL ATLETA (CELULAR / SOLO LECTURA + TIEMPO REAL) -->
-    <div id="athleteView" class="hidden">
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
-          <div>
-            <span style="font-size:11px; font-weight:800; letter-spacing:0.15em; text-transform:uppercase; color:var(--bronze);">Hoja de Vida del Atleta · En Vivo</span>
-            <h2 id="athName" style="font-size:32px;">—</h2>
-            <p id="athMeta" style="font-size:13.5px; color:var(--text-secondary);">—</p>
-          </div>
-          <span class="status-pill" style="background:var(--bg-sand); color:var(--text-primary);">
-            <span class="dot live"></span> Sincronización en tiempo real activa
-          </span>
-        </div>
+    <!-- APP UNIFICADA (COACH + ATLETA) -->
+    <div id="appView" class="hidden">
+      <div class="notice ok hidden" id="statusMsg"></div>
 
-        <div class="grid-4" style="margin-bottom:18px;">
-          <div class="kpi"><small>Fase Actual</small><strong id="athFase">—</strong></div>
-          <div class="kpi"><small>Semana del Ciclo</small><strong id="athSemana">—</strong></div>
-          <div class="kpi"><small>Estado de Pago</small><strong id="athPago">—</strong></div>
-          <div class="kpi"><small>Vencimiento (90d)</small><strong id="athVence">—</strong></div>
-        </div>
-
-        <div class="grid-4" style="margin-bottom:18px;">
-          <div class="kpi"><small>Peso (kg)</small><strong id="athPeso">—</strong></div>
-          <div class="kpi"><small>Grasa (%)</small><strong id="athGrasa">—</strong></div>
-          <div class="kpi"><small>Cintura (cm)</small><strong id="athCintura">—</strong></div>
-          <div class="kpi"><small>Cadera (cm)</small><strong id="athCadera">—</strong></div>
-        </div>
-
-        <div class="form-group">
-          <label>Retroalimentación y notas del coach</label>
-          <div id="athNotas" style="background:var(--bg-page); border:1px solid var(--border); border-radius:12px; padding:14px; font-size:14px;">—</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- VISTA DEL COACH (GESTIÓN Y GUARDADO EN LA NUBE) -->
-    <div id="coachView" class="hidden">
-      <div class="notice ok" id="coachMsg">Panel del Coach conectado a la nube. Los cambios guardados se reflejan en el perfil del atleta.</div>
-      <div class="grid-2">
-        <div class="card">
-          <h2 style="font-size:26px; margin-bottom:12px;">Atletas registrados</h2>
-          <button class="btn btn-bronze btn-sm" style="width:100%; margin-bottom:14px;" onclick="prepararNuevoAtleta()">+ Nuevo perfil de atleta</button>
+      <div id="mainLayout">
+        <!-- SIDEBAR SOLO PARA COACH -->
+        <div class="card hidden" id="coachSidebar">
+          <h2 style="font-size:25px; margin-bottom:10px;">Atletas</h2>
+          <button class="btn btn-bronze btn-sm" style="width:100%; margin-bottom:14px;" onclick="prepararNuevoAtleta()">+ Nuevo atleta</button>
           <div id="athletesList"></div>
         </div>
 
+        <!-- PANEL PRINCIPAL UNIFICADO -->
         <div class="card">
-          <h2 id="formTitle" style="font-size:28px; margin-bottom:14px;">Editar hoja de vida del atleta</h2>
-          <form id="athleteForm" onsubmit="guardarAtleta(event)">
-            <input type="hidden" id="editId" />
-            <div class="grid-3">
-              <div class="form-group">
-                <label for="fNombre">Nombre completo</label>
-                <input type="text" id="fNombre" required />
-              </div>
-              <div class="form-group">
-                <label for="fUsuario">Usuario portal</label>
-                <input type="text" id="fUsuario" required placeholder="ej. camila.emg" />
-              </div>
-              <div class="form-group">
-                <label for="fCorreo">Correo (acceso Auth)</label>
-                <input type="email" id="fCorreo" required placeholder="atleta@correo.com" />
-              </div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+            <div>
+              <span style="font-size:11px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--bronze);" id="panelSubtitle">Hoja de Vida del Atleta</span>
+              <h2 id="panelTitle" style="font-size:32px;">—</h2>
+              <p id="panelMeta" style="font-size:13px; color:var(--text-secondary);">—</p>
+            </div>
+            <div style="text-align:right;">
+              <span class="status-pill" style="background:var(--bg-sand); color:var(--text-primary);">
+                <span class="dot live"></span> En vivo
+              </span>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+              <span id="progLabel">Progreso del ciclo (90 días)</span>
+              <span id="progPct">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progFill" style="width:8%"></div></div>
+          </div>
+
+          <!-- PESTAÑAS -->
+          <div class="tabs">
+            <button class="tab-btn active" onclick="cambiarTab('resumen', this)">Resumen & Perfil</button>
+            <button class="tab-btn" onclick="cambiarTab('diario', this)">Control Diario</button>
+            <button class="tab-btn" onclick="cambiarTab('medidas', this)">Medidas & Marcas</button>
+            <button class="tab-btn" onclick="cambiarTab('fotos', this)">Fotos de Progreso</button>
+          </div>
+
+          <!-- TAB 1: RESUMEN & PERFIL -->
+          <div id="tab-resumen">
+            <div class="grid-4" style="margin-bottom:18px;">
+              <div class="kpi"><small>Fase Actual</small><strong id="kpiFase">—</strong></div>
+              <div class="kpi"><small>Semana</small><strong id="kpiSemana">—</strong></div>
+              <div class="kpi"><small>Estado de Pago</small><strong id="kpiPago">—</strong></div>
+              <div class="kpi"><small>Vencimiento</small><strong id="kpiVence">—</strong></div>
             </div>
 
-            <div class="grid-4">
+            <form id="perfilForm" onsubmit="guardarPerfil(event)">
+              <input type="hidden" id="editId" />
+              <div class="grid-3">
+                <div class="form-group">
+                  <label for="fNombre">Nombre completo</label>
+                  <input type="text" id="fNombre" required />
+                </div>
+                <div class="form-group">
+                  <label for="fUsuario">Usuario portal</label>
+                  <input type="text" id="fUsuario" required />
+                </div>
+                <div class="form-group">
+                  <label for="fCorreo">Correo (acceso Auth)</label>
+                  <input type="email" id="fCorreo" required />
+                </div>
+              </div>
+
+              <div class="grid-4">
+                <div class="form-group">
+                  <label for="fModalidad">Modalidad</label>
+                  <select id="fModalidad">
+                    <option value="Presencial">Presencial</option>
+                    <option value="Híbrido">Híbrido</option>
+                    <option value="Online">Online</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="fFase">Fase (90 días)</label>
+                  <select id="fFase">
+                    <option value="Adaptación">Adaptación (Sem 1–4)</option>
+                    <option value="Progresión">Progresión (Sem 5–8)</option>
+                    <option value="Consolidación">Consolidación (Sem 9–12)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="fSemana">Semana (1–12)</label>
+                  <input type="number" id="fSemana" min="1" max="12" value="1" />
+                </div>
+                <div class="form-group">
+                  <label for="fPago">Estado de pago</label>
+                  <select id="fPago">
+                    <option value="Al día">Al día</option>
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="Vencido">Vencido</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="fInicio">Fecha inicio</label>
+                  <input type="date" id="fInicio" required />
+                </div>
+                <div class="form-group">
+                  <label for="fFin">Fecha fin (+90 días)</label>
+                  <input type="date" id="fFin" required />
+                </div>
+              </div>
+
               <div class="form-group">
-                <label for="fModalidad">Modalidad</label>
-                <select id="fModalidad">
-                  <option value="Presencial">Presencial</option>
-                  <option value="Híbrido">Híbrido</option>
-                  <option value="Online">Online</option>
-                </select>
+                <label for="fNotas">Notas y retroalimentación semanal del coach</label>
+                <textarea id="fNotas" rows="3" placeholder="Ajustes de cargas, nutrición o indicaciones..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-dark" id="btnGuardarPerfil">Guardar perfil en la nube</button>
+            </form>
+          </div>
+
+          <!-- TAB 2: CONTROL DIARIO -->
+          <div id="tab-diario" class="hidden">
+            <form onsubmit="guardarControlDiario(event)" style="background:var(--bg-page); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:18px;">
+              <h3 style="font-size:22px; margin-bottom:12px;">Registrar día</h3>
+              <div class="grid-4">
+                <div class="form-group">
+                  <label for="dFecha">Fecha</label>
+                  <input type="date" id="dFecha" required />
+                </div>
+                <div class="form-group">
+                  <label for="dPeso">Peso (kg)</label>
+                  <input type="number" step="0.1" id="dPeso" placeholder="ej. 74.5" />
+                </div>
+                <div class="form-group">
+                  <label for="dAgua">Agua (L)</label>
+                  <input type="number" step="0.1" id="dAgua" placeholder="ej. 2.5" />
+                </div>
+                <div class="form-group">
+                  <label for="dSueno">Sueño (h)</label>
+                  <input type="number" step="0.5" id="dSueno" placeholder="ej. 7.5" />
+                </div>
+              </div>
+              <div class="grid-4">
+                <div class="form-group">
+                  <label for="dPasos">Pasos</label>
+                  <input type="number" id="dPasos" placeholder="ej. 8500" />
+                </div>
+                <div class="form-group">
+                  <label for="dEnergia">Energía (1–5)</label>
+                  <select id="dEnergia">
+                    <option value="5">5 · Excelente</option>
+                    <option value="4" selected>4 · Buena</option>
+                    <option value="3">3 · Normal</option>
+                    <option value="2">2 · Baja</option>
+                    <option value="1">1 · Muy baja</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="dEntreno">Entrenamiento</label>
+                  <select id="dEntreno">
+                    <option value="Cumplido">Cumplido</option>
+                    <option value="Parcial">Parcial</option>
+                    <option value="Descanso">Descanso</option>
+                    <option value="No">No cumplido</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="dNutri">Nutrición</label>
+                  <select id="dNutri">
+                    <option value="Cumplida">Cumplida</option>
+                    <option value="Parcial">Parcial</option>
+                    <option value="Libre">Comida libre</option>
+                  </select>
+                </div>
               </div>
               <div class="form-group">
-                <label for="fFase">Fase (90 días)</label>
-                <select id="fFase">
-                  <option value="Adaptación">Adaptación (Sem 1–4)</option>
-                  <option value="Progresión">Progresión (Sem 5–8)</option>
-                  <option value="Consolidación">Consolidación (Sem 9–12)</option>
-                </select>
+                <label for="dObs">Observación del día</label>
+                <input type="text" id="dObs" placeholder="Sensaciones, fatiga, molestias o comentarios..." />
               </div>
-              <div class="form-group">
-                <label for="fSemana">Semana (1–12)</label>
-                <input type="number" id="fSemana" min="1" max="12" value="1" />
+              <button type="submit" class="btn btn-bronze btn-sm">Guardar registro diario</button>
+            </form>
+
+            <div style="background:var(--bg-page); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:18px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <h3 style="font-size:21px;">Evolución del peso (kg)</h3>
+                <span id="pesoResumenTxt" style="font-size:12px; font-weight:700; color:var(--bronze);">Sin registros</span>
               </div>
-              <div class="form-group">
-                <label for="fPago">Estado de pago</label>
-                <select id="fPago">
-                  <option value="Al día">Al día</option>
-                  <option value="Pendiente">Pendiente</option>
-                  <option value="Vencido">Vencido</option>
-                </select>
-              </div>
+              <svg id="pesoChartSvg" viewBox="0 0 640 190" style="width:100%; height:auto; display:block; background:#FFFFFF; border:1px solid var(--border); border-radius:10px;"></svg>
             </div>
 
-            <div class="grid-4">
-              <div class="form-group">
-                <label for="fInicio">Fecha inicio</label>
-                <input type="date" id="fInicio" required />
-              </div>
-              <div class="form-group">
-                <label for="fFin">Fecha fin (+90 días)</label>
-                <input type="date" id="fFin" required />
-              </div>
-              <div class="form-group">
-                <label for="fPeso">Peso (kg)</label>
-                <input type="number" step="0.1" id="fPeso" />
-              </div>
-              <div class="form-group">
-                <label for="fGrasa">Grasa (%)</label>
-                <input type="number" step="0.1" id="fGrasa" />
-              </div>
+            <h3 style="font-size:22px;">Historial diario</h3>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Peso</th>
+                    <th>Agua</th>
+                    <th>Sueño</th>
+                    <th>Pasos</th>
+                    <th>Energía</th>
+                    <th>Entreno</th>
+                    <th>Nutrición</th>
+                    <th>Nota</th>
+                  </tr>
+                </thead>
+                <tbody id="diarioTableBody"></tbody>
+              </table>
             </div>
+          </div>
 
-            <div class="grid-2" style="grid-template-columns: 1fr 1fr;">
-              <div class="form-group">
-                <label for="fCintura">Cintura (cm)</label>
-                <input type="number" step="0.1" id="fCintura" />
+          <!-- TAB 3: MEDIDAS & MARCAS -->
+          <div id="tab-medidas" class="hidden">
+            <form onsubmit="guardarMedidasYMarcas(event)">
+              <h3 style="font-size:23px; margin-bottom:10px;">Antropometría</h3>
+              <div class="grid-4" style="margin-bottom:18px;">
+                <div class="form-group"><label for="mPeso">Peso (kg)</label><input type="number" step="0.1" id="mPeso" /></div>
+                <div class="form-group"><label for="mGrasa">Grasa (%)</label><input type="number" step="0.1" id="mGrasa" /></div>
+                <div class="form-group"><label for="mCintura">Cintura (cm)</label><input type="number" step="0.1" id="mCintura" /></div>
+                <div class="form-group"><label for="mCadera">Cadera (cm)</label><input type="number" step="0.1" id="mCadera" /></div>
+                <div class="form-group"><label for="mPecho">Pecho (cm)</label><input type="number" step="0.1" id="mPecho" /></div>
+                <div class="form-group"><label for="mBrazo">Brazo (cm)</label><input type="number" step="0.1" id="mBrazo" /></div>
+                <div class="form-group"><label for="mMuslo">Muslo (cm)</label><input type="number" step="0.1" id="mMuslo" /></div>
               </div>
-              <div class="form-group">
-                <label for="fCadera">Cadera (cm)</label>
-                <input type="number" step="0.1" id="fCadera" />
+
+              <h3 style="font-size:23px; margin-bottom:10px;">Marcas de Fuerza</h3>
+              <div class="grid-4" style="margin-bottom:18px;">
+                <div class="form-group"><label for="kSentadilla">Sentadilla (kg)</label><input type="number" step="0.5" id="kSentadilla" /></div>
+                <div class="form-group"><label for="kBanca">Press Banca (kg)</label><input type="number" step="0.5" id="kBanca" /></div>
+                <div class="form-group"><label for="kMuerto">Peso Muerto (kg)</label><input type="number" step="0.5" id="kMuerto" /></div>
+                <div class="form-group"><label for="kDominadas">Dominadas (reps)</label><input type="number" id="kDominadas" /></div>
               </div>
-            </div>
 
-            <div class="form-group">
-              <label for="fNotas">Notas y retroalimentación semanal del coach</label>
-              <textarea id="fNotas" rows="4" placeholder="Escribe los ajustes de cargas, nutrición o indicaciones de la semana..."></textarea>
-            </div>
+              <button type="submit" class="btn btn-dark btn-sm">Guardar medidas y marcas</button>
+            </form>
+          </div>
 
-            <button type="submit" class="btn btn-dark">Guardar en la nube</button>
-          </form>
+          <!-- TAB 4: FOTOS DE PROGRESO -->
+          <div id="tab-fotos" class="hidden">
+            <form onsubmit="subirFotoProgreso(event)" style="background:var(--bg-page); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:18px;">
+              <h3 style="font-size:22px; margin-bottom:10px;">Subir foto de progreso</h3>
+              <div class="grid-3">
+                <div class="form-group">
+                  <label for="phEtapa">Etapa</label>
+                  <select id="phEtapa">
+                    <option value="Día 1">Día 1 (Inicial)</option>
+                    <option value="Semana 4">Semana 4</option>
+                    <option value="Semana 8">Semana 8</option>
+                    <option value="Semana 12">Semana 12 (Final)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="phAngulo">Ángulo</label>
+                  <select id="phAngulo">
+                    <option value="Frente">Frente</option>
+                    <option value="Perfil">Perfil</option>
+                    <option value="Espalda">Espalda</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="phArchivo">Archivo de imagen</label>
+                  <input type="file" id="phArchivo" accept="image/*" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-bronze btn-sm" id="btnSubirFoto">Subir a la nube</button>
+            </form>
+
+            <h3 style="font-size:22px;">Galería de evolución</h3>
+            <div class="photo-grid" id="fotosGrid"></div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. REEMPLAZA ESTOS DOS VALORES CON LOS DE TU PROYECTO EN SUPABASE
-    // =========================================================================
     const SUPABASE_URL = "https://thsvwftxnfpushmuedxo.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_TBHcEOj2CwI08kfjJWa-bw_5Yr3t6qm";
-
-    const isConfigured =
-      !SUPABASE_URL.includes("TU_SUPABASE_URL_AQUI") &&
-      !SUPABASE_ANON_KEY.includes("TU_SUPABASE_ANON_KEY_AQUI");
-
-    const sb = isConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let currentSession = null;
     let currentRole = "atleta";
     let athletesCache = [];
-    let selectedAthleteId = null;
+    let currentAthlete = null;
     let realtimeChannel = null;
 
     document.addEventListener("DOMContentLoaded", async () => {
-      if (isConfigured) {
-        document.getElementById("setupBanner").classList.add("hidden");
-        setConnState(true, "Conectado a Supabase");
-        const { data: { session } } = await sb.auth.getSession();
-        if (session) {
-          await manejarSesionActiva(session);
-        }
-      } else {
-        setConnState(false, "Configuración pendiente");
-      }
+      document.getElementById("dFecha").value = new Date().toISOString().slice(0, 10);
+      setConnState(true, "Conectado a Supabase");
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) await manejarSesionActiva(session);
     });
 
     function setConnState(ok, text) {
@@ -392,27 +560,44 @@
       document.getElementById("connText").textContent = text;
     }
 
+    function mostrarMensaje(texto, esError = false) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = texto;
+      el.className = "notice " + (esError ? "warn" : "ok");
+      el.classList.remove("hidden");
+    }
+
+    function cambiarTab(tabId, btn) {
+      ["resumen", "diario", "medidas", "fotos"].forEach(id => {
+        document.getElementById("tab-" + id).classList.toggle("hidden", id !== tabId);
+      });
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
     async function iniciarSesion(e) {
       e.preventDefault();
       const msgEl = document.getElementById("loginMsg");
       msgEl.classList.add("hidden");
-
-      if (!isConfigured) {
-        msgEl.textContent = "Primero pega tu SUPABASE_URL y SUPABASE_ANON_KEY en el código.";
-        msgEl.classList.remove("hidden");
-        return;
-      }
-
       const email = document.getElementById("loginEmail").value.trim();
       const password = document.getElementById("loginPass").value;
-
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) {
-        msgEl.textContent = "Credenciales inválidas o error de acceso: " + error.message;
+        msgEl.textContent = "Error de acceso: " + error.message;
         msgEl.classList.remove("hidden");
         return;
       }
       await manejarSesionActiva(data.session);
+    }
+
+    async function cerrarSesion() {
+      if (realtimeChannel) { await sb.removeChannel(realtimeChannel); realtimeChannel = null; }
+      await sb.auth.signOut();
+      currentSession = null;
+      currentAthlete = null;
+      document.getElementById("btnLogout").classList.add("hidden");
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
     }
 
     async function manejarSesionActiva(session) {
@@ -421,151 +606,260 @@
       currentRole = metaRol === "coach" ? "coach" : "atleta";
 
       document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
       document.getElementById("btnLogout").classList.remove("hidden");
 
+      const layout = document.getElementById("mainLayout");
+      const sidebar = document.getElementById("coachSidebar");
+
       if (currentRole === "coach") {
-        document.getElementById("athleteView").classList.add("hidden");
-        document.getElementById("coachView").classList.remove("hidden");
+        layout.classList.add("layout-coach");
+        sidebar.classList.remove("hidden");
         await cargarListaAtletasCoach();
-        prepararNuevoAtleta();
       } else {
-        document.getElementById("coachView").classList.add("hidden");
-        document.getElementById("athleteView").classList.remove("hidden");
+        layout.classList.remove("layout-coach");
+        sidebar.classList.add("hidden");
         await cargarPerfilAtletaEnVivo();
       }
     }
 
-    async function cerrarSesion() {
-      if (realtimeChannel) {
-        await sb.removeChannel(realtimeChannel);
-        realtimeChannel = null;
-      }
-      if (sb) await sb.auth.signOut();
-      currentSession = null;
-      document.getElementById("btnLogout").classList.add("hidden");
-      document.getElementById("athleteView").classList.add("hidden");
-      document.getElementById("coachView").classList.add("hidden");
-      document.getElementById("loginView").classList.remove("hidden");
-    }
-
-    function pintarFichaAtleta(row) {
-      if (!row) return;
-      const ant = (row.datos_seguimiento && row.datos_seguimiento.antropometria) || {};
-      document.getElementById("athName").textContent = row.nombre_completo || "Atleta";
-      document.getElementById("athMeta").textContent =
-        `${row.modalidad || "—"} · Usuario: ${row.usuario_portal || "—"} · Plan ${row.plan_dias || 90} días`;
-      document.getElementById("athFase").textContent = row.fase_actual || "—";
-      document.getElementById("athSemana").textContent = `Semana ${row.semana_actual || 1} de 12`;
-      document.getElementById("athPago").textContent = row.estado_pago || "—";
-      document.getElementById("athVence").textContent = row.fecha_fin || "—";
-      document.getElementById("athPeso").textContent = ant.peso_kg != null ? `${ant.peso_kg} kg` : "—";
-      document.getElementById("athGrasa").textContent = ant.grasa_pct != null ? `${ant.grasa_pct}%` : "—";
-      document.getElementById("athCintura").textContent = ant.cintura_cm != null ? `${ant.cintura_cm} cm` : "—";
-      document.getElementById("athCadera").textContent = ant.cadera_cm != null ? `${ant.cadera_cm} cm` : "—";
-      document.getElementById("athNotas").textContent = row.notas_coach || "Sin observaciones registradas aún.";
-    }
-
-    async function cargarPerfilAtletaEnVivo() {
-      const { data, error } = await sb
-        .from("atletas_emg")
-        .select("*")
-        .eq("auth_user_id", currentSession.user.id)
-        .single();
-
-      if (error || !data) {
-        document.getElementById("athName").textContent = "Perfil pendiente de vincular";
-        document.getElementById("athNotas").textContent =
-          "Tu cuenta ingresó correctamente, pero aún no tiene un registro vinculado en atletas_emg con tu auth_user_id.";
-        return;
-      }
-
-      pintarFichaAtleta(data);
-
-      // Suscripción Realtime: cada vez que el coach guarde cambios en Supabase, el celular actualiza al instante
-      if (realtimeChannel) await sb.removeChannel(realtimeChannel);
-      realtimeChannel = sb
-        .channel("perfil-atleta-" + data.id)
-        .on(
-          "postgres_changes",
-          { event: "UPDATE", schema: "public", table: "atletas_emg", filter: `id=eq.${data.id}` },
-          (payload) => pintarFichaAtleta(payload.new)
-        )
-        .subscribe();
-    }
-
     async function cargarListaAtletasCoach() {
-      const { data, error } = await sb
-        .from("atletas_emg")
-        .select("*")
-        .order("nombre_completo", { ascending: true });
-
-      if (error) {
-        document.getElementById("coachMsg").textContent = "Error al cargar atletas: " + error.message;
-        return;
-      }
+      const { data, error } = await sb.from("atletas_emg").select("*").order("nombre_completo", { ascending: true });
+      if (error) { mostrarMensaje("Error al cargar atletas: " + error.message, true); return; }
       athletesCache = data || [];
       renderListaAtletas();
+      if (currentAthlete) {
+        const actualizado = athletesCache.find(a => a.id === currentAthlete.id);
+        if (actualizado) renderAtleta(actualizado);
+      } else if (athletesCache.length) {
+        renderAtleta(athletesCache[0]);
+      } else {
+        prepararNuevoAtleta();
+      }
     }
 
     function renderListaAtletas() {
       const box = document.getElementById("athletesList");
       if (!athletesCache.length) {
-        box.innerHTML = "<p style='font-size:13.5px; color:var(--text-secondary);'>Aún no hay atletas registrados en la nube.</p>";
+        box.innerHTML = "<p style='font-size:13px; color:var(--text-secondary);'>Aún no hay atletas registrados.</p>";
         return;
       }
       box.innerHTML = athletesCache.map(a => `
-        <div class="athlete-item ${a.id === selectedAthleteId ? "active" : ""}" onclick="seleccionarAtleta('${a.id}')">
+        <div class="athlete-item ${currentAthlete && a.id === currentAthlete.id ? "active" : ""}" onclick="seleccionarAtleta('${a.id}')">
           <strong>${a.nombre_completo}</strong>
           <small>${a.modalidad} · ${a.fase_actual} (Sem ${a.semana_actual}) · ${a.estado_pago}</small>
         </div>
       `).join("");
     }
 
+    function seleccionarAtleta(id) {
+      const a = athletesCache.find(x => x.id === id);
+      if (a) renderAtleta(a);
+    }
+
+    async function cargarPerfilAtletaEnVivo() {
+      const { data, error } = await sb.from("atletas_emg").select("*").eq("auth_user_id", currentSession.user.id).single();
+      if (error || !data) {
+        document.getElementById("panelTitle").textContent = "Perfil pendiente de vincular";
+        document.getElementById("panelMeta").textContent = "Tu cuenta aún no está vinculada a una fila en atletas_emg.";
+        return;
+      }
+      renderAtleta(data);
+      if (realtimeChannel) await sb.removeChannel(realtimeChannel);
+      realtimeChannel = sb.channel("perfil-" + data.id)
+        .on("postgres_changes", { event: "UPDATE", schema: "public", table: "atletas_emg", filter: `id=eq.${data.id}` },
+          (payload) => renderAtleta(payload.new))
+        .subscribe();
+    }
+
     function prepararNuevoAtleta() {
-      selectedAthleteId = null;
+      currentAthlete = null;
       renderListaAtletas();
-      document.getElementById("formTitle").textContent = "Crear nuevo perfil de atleta";
-      document.getElementById("athleteForm").reset();
+      document.getElementById("panelSubtitle").textContent = "Nuevo registro";
+      document.getElementById("panelTitle").textContent = "Crear perfil de atleta";
+      document.getElementById("panelMeta").textContent = "Completa los datos básicos y guarda para habilitar medidas, control diario y fotos.";
+      document.getElementById("perfilForm").reset();
       document.getElementById("editId").value = "";
-      const hoy = new Date();
-      const fin = new Date(hoy);
+      const hoy = new Date(), fin = new Date(hoy);
       fin.setDate(fin.getDate() + 90);
       document.getElementById("fInicio").value = hoy.toISOString().slice(0, 10);
       document.getElementById("fFin").value = fin.toISOString().slice(0, 10);
       document.getElementById("fSemana").value = 1;
+      document.getElementById("diarioTableBody").innerHTML = "";
+      renderPesoChart([]);
+      document.getElementById("fotosGrid").innerHTML = "";
     }
 
-    function seleccionarAtleta(id) {
-      const a = athletesCache.find(item => item.id === id);
-      if (!a) return;
-      selectedAthleteId = a.id;
-      renderListaAtletas();
+    function renderPesoChart(diario) {
+      const svg = document.getElementById("pesoChartSvg");
+      const summary = document.getElementById("pesoResumenTxt");
+      if (!svg || !summary) return;
 
-      const ant = (a.datos_seguimiento && a.datos_seguimiento.antropometria) || {};
-      document.getElementById("formTitle").textContent = "Editando: " + a.nombre_completo;
+      const puntos = (Array.isArray(diario) ? diario : [])
+        .filter(r => r.fecha && r.peso != null && !Number.isNaN(Number(r.peso)))
+        .map(r => ({ fecha: r.fecha, peso: Number(r.peso) }))
+        .sort((a, b) => a.fecha.localeCompare(b.fecha));
+
+      if (puntos.length < 2) {
+        summary.textContent = puntos.length === 1
+          ? `1 registro (${puntos[0].peso} kg · ${puntos[0].fecha}) — agrega otro día para trazar la curva`
+          : "Sin registros de peso aún";
+        svg.innerHTML = `<text x="320" y="100" text-anchor="middle" fill="#5A5149" font-size="13" font-family="Plus Jakarta Sans, sans-serif">Registra al menos 2 fechas con peso para ver la evolución.</text>`;
+        return;
+      }
+
+      const diff = (puntos[puntos.length - 1].peso - puntos[0].peso).toFixed(1);
+      const signo = diff > 0 ? "+" : "";
+      summary.textContent = `${puntos[0].peso} kg → ${puntos[puntos.length - 1].peso} kg (${signo}${diff} kg)`;
+
+      const W = 640, H = 190, padL = 46, padR = 24, padT = 22, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const pesos = puntos.map(p => p.peso);
+      let minP = Math.min(...pesos);
+      let maxP = Math.max(...pesos);
+      if (minP === maxP) { minP -= 1; maxP += 1; }
+      const margin = (maxP - minP) * 0.15;
+      minP -= margin;
+      maxP += margin;
+
+      const xPos = i => padL + (i / (puntos.length - 1)) * plotW;
+      const yPos = p => padT + plotH - ((p - minP) / (maxP - minP)) * plotH;
+
+      let gridSvg = "";
+      for (let g = 0; g <= 3; g++) {
+        const val = minP + (g / 3) * (maxP - minP);
+        const y = yPos(val);
+        gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#EFE8DD" stroke-width="1" />`;
+        gridSvg += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#5A5149" font-size="10.5" font-family="Plus Jakarta Sans, sans-serif">${val.toFixed(1)}</text>`;
+      }
+
+      const coords = puntos.map((p, i) => `${xPos(i).toFixed(1)},${yPos(p.peso).toFixed(1)}`);
+      const areaCoords = `${xPos(0).toFixed(1)},${(padT + plotH).toFixed(1)} ` + coords.join(" ") + ` ${xPos(puntos.length - 1).toFixed(1)},${(padT + plotH).toFixed(1)}`;
+
+      const dotsSvg = puntos.map((p, i) => {
+        const cx = xPos(i).toFixed(1);
+        const cy = yPos(p.peso).toFixed(1);
+        const lbl = p.fecha.slice(5);
+        const showX = puntos.length <= 8 || i === 0 || i === puntos.length - 1 || i % Math.ceil(puntos.length / 6) === 0;
+        return `
+          <circle cx="${cx}" cy="${cy}" r="4.5" fill="#231F1C" stroke="#C6A47E" stroke-width="2" />
+          <text x="${cx}" y="${(Number(cy) - 8).toFixed(1)}" text-anchor="middle" fill="#1F1B18" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">${p.peso}</text>
+          ${showX ? `<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="#5A5149" font-size="10.5" font-family="Plus Jakarta Sans, sans-serif">${lbl}</text>` : ""}
+        `;
+      }).join("");
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="bronzeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8A6D50" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#8A6D50" stop-opacity="0.02" />
+          </linearGradient>
+        </defs>
+        ${gridSvg}
+        <polygon points="${areaCoords}" fill="url(#bronzeGrad)" />
+        <polyline fill="none" stroke="#8A6D50" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${coords.join(" ")}" />
+        ${dotsSvg}
+      `;
+    }
+
+    function renderAtleta(a) {
+      currentAthlete = a;
+      if (currentRole === "coach") renderListaAtletas();
+
+      const datos = a.datos_seguimiento || {};
+      const ant = datos.antropometria || {};
+      const mar = datos.marcas || {};
+      const diario = Array.isArray(datos.diario) ? datos.diario : [];
+      const fotos = Array.isArray(datos.fotos) ? datos.fotos : [];
+
+      const sem = Math.min(12, Math.max(1, a.semana_actual || 1));
+      const pct = Math.round((sem / 12) * 100);
+      document.getElementById("progLabel").textContent = `Semana ${sem} de 12 · ${a.fase_actual || "Adaptación"}`;
+      document.getElementById("progPct").textContent = `${pct}%`;
+      document.getElementById("progFill").style.width = `${pct}%`;
+
+      document.getElementById("panelSubtitle").textContent = currentRole === "coach" ? "Gestionando atleta" : "Mi Hoja de Vida · En Vivo";
+      document.getElementById("panelTitle").textContent = a.nombre_completo;
+      document.getElementById("panelMeta").textContent = `${a.modalidad} · Usuario: ${a.usuario_portal} · ${a.correo}`;
+
+      document.getElementById("kpiFase").textContent = a.fase_actual || "—";
+      document.getElementById("kpiSemana").textContent = `${sem} / 12`;
+      document.getElementById("kpiPago").textContent = a.estado_pago || "—";
+      document.getElementById("kpiVence").textContent = a.fecha_fin || "—";
+
       document.getElementById("editId").value = a.id;
       document.getElementById("fNombre").value = a.nombre_completo || "";
       document.getElementById("fUsuario").value = a.usuario_portal || "";
       document.getElementById("fCorreo").value = a.correo || "";
       document.getElementById("fModalidad").value = a.modalidad || "Presencial";
       document.getElementById("fFase").value = a.fase_actual || "Adaptación";
-      document.getElementById("fSemana").value = a.semana_actual || 1;
+      document.getElementById("fSemana").value = sem;
       document.getElementById("fPago").value = a.estado_pago || "Al día";
       document.getElementById("fInicio").value = a.fecha_inicio || "";
       document.getElementById("fFin").value = a.fecha_fin || "";
-      document.getElementById("fPeso").value = ant.peso_kg ?? "";
-      document.getElementById("fGrasa").value = ant.grasa_pct ?? "";
-      document.getElementById("fCintura").value = ant.cintura_cm ?? "";
-      document.getElementById("fCadera").value = ant.cadera_cm ?? "";
       document.getElementById("fNotas").value = a.notas_coach || "";
+
+      const isCoach = currentRole === "coach";
+      ["fNombre","fUsuario","fCorreo","fModalidad","fFase","fSemana","fPago","fInicio","fFin","fNotas"].forEach(id => {
+        document.getElementById(id).disabled = !isCoach;
+      });
+      document.getElementById("btnGuardarPerfil").classList.toggle("hidden", !isCoach);
+
+      document.getElementById("mPeso").value = ant.peso_kg ?? "";
+      document.getElementById("mGrasa").value = ant.grasa_pct ?? "";
+      document.getElementById("mCintura").value = ant.cintura_cm ?? "";
+      document.getElementById("mCadera").value = ant.cadera_cm ?? "";
+      document.getElementById("mPecho").value = ant.pecho_cm ?? "";
+      document.getElementById("mBrazo").value = ant.brazo_cm ?? "";
+      document.getElementById("mMuslo").value = ant.muslo_cm ?? "";
+      document.getElementById("kSentadilla").value = mar.sentadilla_kg ?? "";
+      document.getElementById("kBanca").value = mar.banca_kg ?? "";
+      document.getElementById("kMuerto").value = mar.peso_muerto_kg ?? "";
+      document.getElementById("kDominadas").value = mar.dominadas ?? "";
+
+      renderPesoChart(diario);
+      const tb = document.getElementById("diarioTableBody");
+      if (!diario.length) {
+        tb.innerHTML = "<tr><td colspan='9' style='color:var(--text-secondary);'>Aún no hay registros diarios.</td></tr>";
+      } else {
+        const ordenados = [...diario].sort((x, y) => (y.fecha || "").localeCompare(x.fecha || ""));
+        tb.innerHTML = ordenados.map(r => `
+          <tr>
+            <td><strong>${r.fecha || "—"}</strong></td>
+            <td>${r.peso != null ? r.peso + " kg" : "—"}</td>
+            <td>${r.agua != null ? r.agua + " L" : "—"}</td>
+            <td>${r.sueno != null ? r.sueno + " h" : "—"}</td>
+            <td>${r.pasos != null ? r.pasos : "—"}</td>
+            <td>${r.energia || "—"}/5</td>
+            <td>${r.entreno || "—"}</td>
+            <td>${r.nutri || "—"}</td>
+            <td>${r.obs || ""}</td>
+          </tr>
+        `).join("");
+      }
+
+      const fg = document.getElementById("fotosGrid");
+      if (!fotos.length) {
+        fg.innerHTML = "<p style='font-size:13px; color:var(--text-secondary);'>Aún no hay fotos subidas.</p>";
+      } else {
+        fg.innerHTML = fotos.map(f => `
+          <div class="photo-card">
+            <img src="${f.url}" alt="${f.etapa} ${f.angulo}" />
+            <div class="meta">
+              <strong>${f.etapa} · ${f.angulo}</strong>
+              <span>${f.fecha || ""}</span>
+            </div>
+          </div>
+        `).join("");
+      }
     }
 
-    async function guardarAtleta(e) {
+    async function guardarPerfil(e) {
       e.preventDefault();
       const id = document.getElementById("editId").value || null;
-      const existente = id ? athletesCache.find(x => x.id === id) : null;
-      const prevDatos = (existente && existente.datos_seguimiento) || { semanas: {}, marcas: {}, fotos: [] };
-
+      const prevDatos = (currentAthlete && currentAthlete.datos_seguimiento) || { antropometria:{}, marcas:{}, diario:[], fotos:[] };
       const payload = {
         nombre_completo: document.getElementById("fNombre").value.trim(),
         usuario_portal: document.getElementById("fUsuario").value.trim(),
@@ -577,38 +871,98 @@
         fecha_inicio: document.getElementById("fInicio").value,
         fecha_fin: document.getElementById("fFin").value,
         notas_coach: document.getElementById("fNotas").value,
-        datos_seguimiento: {
-          ...prevDatos,
-          antropometria: {
-            peso_kg: document.getElementById("fPeso").value ? parseFloat(document.getElementById("fPeso").value) : null,
-            grasa_pct: document.getElementById("fGrasa").value ? parseFloat(document.getElementById("fGrasa").value) : null,
-            cintura_cm: document.getElementById("fCintura").value ? parseFloat(document.getElementById("fCintura").value) : null,
-            cadera_cm: document.getElementById("fCadera").value ? parseFloat(document.getElementById("fCadera").value) : null
-          }
-        }
+        datos_seguimiento: prevDatos
       };
 
-      const msgEl = document.getElementById("coachMsg");
-      if (id) {
-        const { data, error } = await sb.from("atletas_emg").update(payload).eq("id", id).select().single();
-        if (error) {
-          msgEl.textContent = "Error al actualizar: " + error.message;
-          return;
-        }
-        selectedAthleteId = data.id;
-        msgEl.textContent = `Perfil de ${data.nombre_completo} actualizado en tiempo real en la nube.`;
-      } else {
-        const { data, error } = await sb.from("atletas_emg").insert(payload).select().single();
-        if (error) {
-          msgEl.textContent = "Error al crear perfil: " + error.message;
-          return;
-        }
-        selectedAthleteId = data.id;
-        msgEl.textContent = `Nuevo perfil de ${data.nombre_completo} creado en Supabase.`;
-      }
+      const { data, error } = id
+        ? await sb.from("atletas_emg").update(payload).eq("id", id).select().single()
+        : await sb.from("atletas_emg").insert(payload).select().single();
 
+      if (error) { mostrarMensaje("Error al guardar: " + error.message, true); return; }
+      currentAthlete = data;
+      mostrarMensaje(`Perfil de ${data.nombre_completo} guardado en Supabase.`);
       await cargarListaAtletasCoach();
     }
+
+    async function actualizarDatosSeguimiento(nuevoDatos, mensajeOk) {
+      if (!currentAthlete) { mostrarMensaje("Primero crea o selecciona un atleta.", true); return; }
+      const { data, error } = await sb
+        .from("atletas_emg")
+        .update({ datos_seguimiento: nuevoDatos })
+        .eq("id", currentAthlete.id)
+        .select().single();
+      if (error) { mostrarMensaje("Error al guardar: " + error.message, true); return; }
+      renderAtleta(data);
+      mostrarMensaje(mensajeOk);
+    }
+
+    async function guardarControlDiario(e) {
+      e.preventDefault();
+      if (!currentAthlete) return;
+      const datos = currentAthlete.datos_seguimiento || {};
+      const diario = Array.isArray(datos.diario) ? [...datos.diario] : [];
+      const nuevo = {
+        fecha: document.getElementById("dFecha").value,
+        peso: document.getElementById("dPeso").value ? parseFloat(document.getElementById("dPeso").value) : null,
+        agua: document.getElementById("dAgua").value ? parseFloat(document.getElementById("dAgua").value) : null,
+        sueno: document.getElementById("dSueno").value ? parseFloat(document.getElementById("dSueno").value) : null,
+        pasos: document.getElementById("dPasos").value ? parseInt(document.getElementById("dPasos").value, 10) : null,
+        energia: document.getElementById("dEnergia").value,
+        entreno: document.getElementById("dEntreno").value,
+        nutri: document.getElementById("dNutri").value,
+        obs: document.getElementById("dObs").value.trim()
+      };
+      const idx = diario.findIndex(x => x.fecha === nuevo.fecha);
+      if (idx >= 0) diario[idx] = nuevo; else diario.push(nuevo);
+      await actualizarDatosSeguimiento({ ...datos, diario }, `Control diario del ${nuevo.fecha} guardado.`);
+      document.getElementById("dObs").value = "";
+    }
+
+    async function guardarMedidasYMarcas(e) {
+      e.preventDefault();
+      if (!currentAthlete) return;
+      const datos = currentAthlete.datos_seguimiento || {};
+      const num = id => document.getElementById(id).value ? parseFloat(document.getElementById(id).value) : null;
+      const antropometria = {
+        peso_kg: num("mPeso"), grasa_pct: num("mGrasa"), cintura_cm: num("mCintura"),
+        cadera_cm: num("mCadera"), pecho_cm: num("mPecho"), brazo_cm: num("mBrazo"), muslo_cm: num("mMuslo")
+      };
+      const marcas = {
+        sentadilla_kg: num("kSentadilla"), banca_kg: num("kBanca"),
+        peso_muerto_kg: num("kMuerto"), dominadas: num("kDominadas")
+      };
+      await actualizarDatosSeguimiento({ ...datos, antropometria, marcas }, "Medidas y marcas actualizadas en la nube.");
+    }
+
+    async function subirFotoProgreso(e) {
+      e.preventDefault();
+      if (!currentAthlete) return;
+      const file = document.getElementById("phArchivo").files[0];
+      if (!file) return;
+      const btn = document.getElementById("btnSubirFoto");
+      btn.disabled = true; btn.textContent = "Subiendo...";
+
+      const etapa = document.getElementById("phEtapa").value;
+      const angulo = document.getElementById("phAngulo").value;
+      const ext = file.name.split(".").pop();
+      const path = `${currentAthlete.id}/${Date.now()}_${angulo.toLowerCase()}.${ext}`;
+
+      const { error: upErr } = await sb.storage.from("fotos-progreso-emg").upload(path, file, { upsert: true });
+      btn.disabled = false; btn.textContent = "Subir a la nube";
+      if (upErr) { mostrarMensaje("Error al subir foto: " + upErr.message, true); return; }
+
+      const { data: pub } = sb.storage.from("fotos-progreso-emg").getPublicUrl(path);
+      const datos = currentAthlete.datos_seguimiento || {};
+      const fotos = Array.isArray(datos.fotos) ? [...datos.fotos] : [];
+      fotos.unshift({ etapa, angulo, fecha: new Date().toISOString().slice(0, 10), url: pub.publicUrl });
+      await actualizarDatosSeguimiento({ ...datos, fotos }, "Foto subida y vinculada al perfil.");
+      document.getElementById("phArchivo").value = "";
+    }
   </script>
+
+  <footer style="background:#181513; color:#DDD3C5; text-align:center; padding:22px 20px; font-size:12.5px; border-top:1px solid rgba(255,255,255,0.08);">
+    <strong style="display:block; color:#FFFFFF; letter-spacing:0.18em; margin-bottom:4px;">ELITEMOTIONGROUP</strong>
+    <span>elitemotiongroup1@gmail.com · Celular: (310) 815-0519 · Instagram: @elitemotiongroup1</span>
+  </footer>
 </body>
 </html>
