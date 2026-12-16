@@ -367,6 +367,9 @@
                         <button type="button" id="btn-preview-as-athlete" class="px-3.5 py-2.5 rounded-xl bg-arena hover:bg-piedra border border-piedra text-xs font-bold text-carbon cursor-pointer">
                             Ver como Atleta ↗
                         </button>
+                        <button type="button" id="btn-delete-active-athlete" class="px-3.5 py-2.5 rounded-xl bg-red-50 hover:bg-red-700 text-red-800 hover:text-white border border-red-200 hover:border-red-700 text-xs font-bold transition cursor-pointer">
+                            Eliminar Atleta
+                        </button>
                     </div>
                 </div>
 
@@ -760,6 +763,27 @@
         <strong class="block text-white tracking-[0.2em] uppercase mb-1">ELITEMOTIONGROUP</strong>
         <span>elitemotiongroup1@gmail.com · Celular: (310) 815-0519 · Instagram: @elitemotiongroup1</span>
     </footer>
+
+    <!-- Modal Confirmación Eliminar Atleta -->
+    <div id="delete-athlete-modal" class="hidden fixed inset-0 z-50 bg-carbon/75 flex items-center justify-center p-4">
+        <div class="max-w-md w-full bg-white rounded-2xl border border-piedra shadow-2xl p-6 space-y-4 fade-in">
+            <div class="space-y-1">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-red-700">Retiro de Atleta</p>
+                <h3 class="editorial-title text-2xl font-bold text-carbon">¿Eliminar este atleta?</h3>
+                <p id="delete-athlete-desc" class="text-xs text-cafe leading-relaxed">
+                    Se eliminará su registro de la base de datos en Supabase. Esta acción no se puede deshacer.
+                </p>
+            </div>
+            <div class="flex justify-end gap-2.5 pt-2">
+                <button type="button" id="btn-cancel-delete-ath" class="px-4 py-2 rounded-xl bg-arena hover:bg-piedra border border-piedra text-xs font-bold text-carbon cursor-pointer">
+                    Cancelar
+                </button>
+                <button type="button" id="btn-confirm-delete-ath" class="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold cursor-pointer">
+                    Sí, Eliminar
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Lightbox Modal -->
     <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-carbon/85 flex items-center justify-center p-4">
@@ -1238,9 +1262,14 @@
                             <span class="px-2.5 py-1 rounded-full text-xs font-semibold border ${b.cls}">${b.text}</span>
                         </td>
                         <td class="py-3.5 px-4 text-right whitespace-nowrap">
-                            <button type="button" data-open-tr="${a.rowId}" class="px-3.5 py-1.5 rounded-xl bg-carbon hover:bg-bronce text-white text-xs font-bold cursor-pointer">
-                                Abrir Tracker
-                            </button>
+                            <div class="inline-flex items-center gap-2">
+                                <button type="button" data-open-tr="${a.rowId}" class="px-3.5 py-1.5 rounded-xl bg-carbon hover:bg-bronce text-white text-xs font-bold cursor-pointer">
+                                    Abrir Tracker
+                                </button>
+                                <button type="button" data-del-ath="${a.rowId}" data-ath-name="${a.name.replace(/"/g, '&quot;')}" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-700 text-red-800 hover:text-white border border-red-200 hover:border-red-700 text-xs font-bold transition cursor-pointer">
+                                    Eliminar
+                                </button>
+                            </div>
                         </td>
                     `;
                     tbody.appendChild(tr);
@@ -1251,6 +1280,12 @@
                         activeAthleteId = btn.dataset.openTr;
                         coachSubTab = 'profile';
                         switchCoachNav('tracker');
+                    });
+                });
+
+                tbody.querySelectorAll('[data-del-ath]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        openDeleteModal(btn.dataset.delAth, btn.dataset.athName);
                     });
                 });
             }
@@ -2035,7 +2070,53 @@
                 document.getElementById('lightbox-modal').classList.add('hidden');
             });
 
-            // Sesión inicial desde Supabase Auth
+
+            let pendingDeleteRowId = null;
+
+            function openDeleteModal(rowId, name) {
+                pendingDeleteRowId = rowId;
+                document.getElementById('delete-athlete-desc').textContent =
+                    `Se eliminará permanentemente a "${name || 'este atleta'}" y su seguimiento de Supabase. Esta acción no se puede deshacer.`;
+                document.getElementById('delete-athlete-modal').classList.remove('hidden');
+            }
+
+            function closeDeleteModal() {
+                pendingDeleteRowId = null;
+                document.getElementById('delete-athlete-modal').classList.add('hidden');
+            }
+
+            document.getElementById('btn-cancel-delete-ath').addEventListener('click', closeDeleteModal);
+
+            document.getElementById('btn-delete-active-athlete').addEventListener('click', () => {
+                const a = getActiveCoachAthlete();
+                if (!a) return;
+                openDeleteModal(a.rowId, a.name);
+            });
+
+            document.getElementById('btn-confirm-delete-ath').addEventListener('click', async () => {
+                if (!pendingDeleteRowId) return;
+                const targetId = pendingDeleteRowId;
+                const { error } = await sb.from('atletas_emg').delete().eq('id', targetId);
+                closeDeleteModal();
+                if (error) {
+                    showToast('Error al eliminar atleta: ' + error.message, true);
+                    return;
+                }
+                athletes = athletes.filter(x => x.rowId !== targetId);
+                if (activeAthleteId === targetId) {
+                    activeAthleteId = athletes[0] ? athletes[0].rowId : null;
+                }
+                updateCoachAlertsBanner();
+                showToast('Atleta eliminado de Supabase.');
+                if (coachNav === 'tracker') {
+                    if (activeAthleteId) renderCoachTracker();
+                    else switchCoachNav('dashboard');
+                } else {
+                    renderCoachDashboard();
+                }
+            });
+
+                        // Sesión inicial desde Supabase Auth
             (async () => {
                 const { data: { session } } = await sb.auth.getSession();
                 if (session && session.user) {
