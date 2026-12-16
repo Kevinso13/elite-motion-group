@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EMG Portal · Elite Motion Group</title>
+  <title>Performance Tracker · ELITEMOTIONGROUP</title>
   <meta name="theme-color" content="#231F1C" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="EMG Portal" />
+  <meta name="apple-mobile-web-app-title" content="EMG Tracker" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -49,7 +49,7 @@
       z-index: 50;
     }
     .hdr-inner {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -75,7 +75,7 @@
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bronze-bright); }
     .dot.live { background: #4ADE80; }
 
-    .container { max-width: 1240px; margin: 24px auto; padding: 0 20px 60px; }
+    .container { max-width: 1280px; margin: 24px auto; padding: 0 20px 60px; }
 
     .card {
       background: var(--bg-white);
@@ -90,16 +90,16 @@
     .login-box h1 { font-size: 34px; margin-bottom: 6px; }
     .login-box p.sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 20px; }
 
-    .form-group { margin-bottom: 14px; }
+    .form-group { margin-bottom: 13px; }
     label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; color: var(--text-primary); }
     input, select, textarea {
       width: 100%;
-      padding: 10px 13px;
+      padding: 9px 12px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
       background: var(--bg-page);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-primary);
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--bronze); background: #FFFFFF; }
@@ -138,7 +138,7 @@
     .notice.warn { border-color: #D49B4B; background: #FFF8EC; color: var(--warn); font-weight: 600; }
     .notice.ok { border-color: #67A879; background: #F1FAF3; color: var(--ok); font-weight: 600; }
 
-    .layout-coach { display: grid; grid-template-columns: 290px 1fr; gap: 20px; align-items: start; }
+    .layout-coach { display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: start; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
@@ -167,7 +167,7 @@
       padding: 12px 14px;
     }
     .kpi small { display: block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bronze); }
-    .kpi strong { font-size: 19px; font-weight: 800; color: var(--text-primary); }
+    .kpi strong { font-size: 18px; font-weight: 800; color: var(--text-primary); }
 
     .tabs {
       display: flex;
@@ -195,8 +195,34 @@
     }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
-    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--bronze); font-weight: 800; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--bronze); font-weight: 800; }
+    tr.clickable-row:hover td { background: var(--bg-page); cursor: pointer; }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 14px;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .check-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--bronze);
+      cursor: pointer;
+    }
 
     .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
     .photo-card {
@@ -205,7 +231,7 @@
       overflow: hidden;
       background: var(--bg-page);
     }
-    .photo-card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .photo-card img { width: 100%; height: 185px; object-fit: cover; display: block; }
     .photo-card .meta { padding: 8px 10px; font-size: 11.5px; }
     .photo-card .meta strong { display: block; color: var(--text-primary); }
 
@@ -222,7 +248,7 @@
     .hidden { display: none !important; }
 
     @media (max-width: 900px) {
-      .layout-coach, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .layout-coach, .grid-2, .grid-3, .grid-4, .check-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -230,8 +256,8 @@
   <header>
     <div class="hdr-inner">
       <div class="brand-txt">
-        <strong>Elite Motion Group</strong>
-        <span>Portal Unificado en la Nube · 90 Días</span>
+        <strong>ELITEMOTIONGROUP</strong>
+        <span>Performance Tracker · Seguimiento Semanal y Ciclo</span>
       </div>
       <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
         <span class="status-pill" id="connStatus">
@@ -274,11 +300,11 @@
           <div id="athletesList"></div>
         </div>
 
-        <!-- PANEL PRINCIPAL UNIFICADO -->
+        <!-- PANEL PRINCIPAL -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
             <div>
-              <span style="font-size:11px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--bronze);" id="panelSubtitle">Hoja de Vida del Atleta</span>
+              <span style="font-size:11px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--bronze);" id="panelSubtitle">Performance Tracker</span>
               <h2 id="panelTitle" style="font-size:32px;">—</h2>
               <p id="panelMeta" style="font-size:13px; color:var(--text-secondary);">—</p>
             </div>
@@ -291,27 +317,27 @@
 
           <div style="margin-top:12px;">
             <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
-              <span id="progLabel">Progreso del ciclo (90 días)</span>
+              <span id="progLabel">Cronograma de 12 semanas</span>
               <span id="progPct">0%</span>
             </div>
             <div class="progress-bar"><div class="progress-fill" id="progFill" style="width:8%"></div></div>
           </div>
 
-          <!-- PESTAÑAS -->
+          <!-- PESTAÑAS ALINEADAS AL DOCUMENTO -->
           <div class="tabs">
-            <button class="tab-btn active" onclick="cambiarTab('resumen', this)">Resumen & Perfil</button>
-            <button class="tab-btn" onclick="cambiarTab('diario', this)">Control Diario</button>
-            <button class="tab-btn" onclick="cambiarTab('medidas', this)">Medidas & Marcas</button>
+            <button class="tab-btn active" onclick="cambiarTab('datos', this)">Datos del Atleta</button>
+            <button class="tab-btn" onclick="cambiarTab('semanal', this)">Seguimiento Semanal (1–12)</button>
+            <button class="tab-btn" onclick="cambiarTab('mensual', this)">Control Mensual &amp; Evaluación</button>
             <button class="tab-btn" onclick="cambiarTab('fotos', this)">Fotos de Progreso</button>
           </div>
 
-          <!-- TAB 1: RESUMEN & PERFIL -->
-          <div id="tab-resumen">
+          <!-- TAB 1: DATOS DEL ATLETA -->
+          <div id="tab-datos">
             <div class="grid-4" style="margin-bottom:18px;">
-              <div class="kpi"><small>Fase Actual</small><strong id="kpiFase">—</strong></div>
-              <div class="kpi"><small>Semana</small><strong id="kpiSemana">—</strong></div>
-              <div class="kpi"><small>Estado de Pago</small><strong id="kpiPago">—</strong></div>
-              <div class="kpi"><small>Vencimiento</small><strong id="kpiVence">—</strong></div>
+              <div class="kpi"><small>Coach</small><strong id="kpiCoach">Vanessa Tovar</strong></div>
+              <div class="kpi"><small>Semana Actual</small><strong id="kpiSemana">—</strong></div>
+              <div class="kpi"><small>Adherencia Prom.</small><strong id="kpiAdherencia">—</strong></div>
+              <div class="kpi"><small>Fecha Inicio</small><strong id="kpiInicio">—</strong></div>
             </div>
 
             <form id="perfilForm" onsubmit="guardarPerfil(event)">
@@ -333,169 +359,204 @@
 
               <div class="grid-4">
                 <div class="form-group">
-                  <label for="fModalidad">Modalidad</label>
-                  <select id="fModalidad">
-                    <option value="Presencial">Presencial</option>
-                    <option value="Híbrido">Híbrido</option>
-                    <option value="Online">Online</option>
-                  </select>
+                  <label for="fCoach">Coach</label>
+                  <input type="text" id="fCoach" value="Vanessa Tovar" />
                 </div>
                 <div class="form-group">
-                  <label for="fFase">Fase (90 días)</label>
-                  <select id="fFase">
-                    <option value="Adaptación">Adaptación (Sem 1–4)</option>
-                    <option value="Progresión">Progresión (Sem 5–8)</option>
-                    <option value="Consolidación">Consolidación (Sem 9–12)</option>
-                  </select>
+                  <label for="fInicio">Fecha de inicio</label>
+                  <input type="date" id="fInicio" required />
                 </div>
                 <div class="form-group">
-                  <label for="fSemana">Semana (1–12)</label>
+                  <label for="fFin">Fecha cierre (12 sem / anual)</label>
+                  <input type="date" id="fFin" required />
+                </div>
+                <div class="form-group">
+                  <label for="fSemana">Semana activa (1–12)</label>
                   <input type="number" id="fSemana" min="1" max="12" value="1" />
-                </div>
-                <div class="form-group">
-                  <label for="fPago">Estado de pago</label>
-                  <select id="fPago">
-                    <option value="Al día">Al día</option>
-                    <option value="Pendiente">Pendiente</option>
-                    <option value="Vencido">Vencido</option>
-                  </select>
                 </div>
               </div>
 
               <div class="grid-2">
                 <div class="form-group">
-                  <label for="fInicio">Fecha inicio</label>
-                  <input type="date" id="fInicio" required />
+                  <label for="fObjetivo">Objetivo principal</label>
+                  <input type="text" id="fObjetivo" placeholder="Ej. Recomposición corporal, fuerza, rendimiento..." />
                 </div>
                 <div class="form-group">
-                  <label for="fFin">Fecha fin (+90 días)</label>
-                  <input type="date" id="fFin" required />
+                  <label for="fModalidad">Modalidad / Estado</label>
+                  <select id="fModalidad">
+                    <option value="Híbrido">Híbrido</option>
+                    <option value="Presencial">Presencial</option>
+                    <option value="Online">Online</option>
+                  </select>
                 </div>
               </div>
 
-              <div class="form-group">
-                <label for="fNotas">Notas y retroalimentación semanal del coach</label>
-                <textarea id="fNotas" rows="3" placeholder="Ajustes de cargas, nutrición o indicaciones..."></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-dark" id="btnGuardarPerfil">Guardar perfil en la nube</button>
+              <button type="submit" class="btn btn-dark" id="btnGuardarPerfil">Guardar datos del atleta</button>
             </form>
           </div>
 
-          <!-- TAB 2: CONTROL DIARIO -->
-          <div id="tab-diario" class="hidden">
-            <form id="diarioForm" onsubmit="guardarControlDiario(event)" style="background:var(--bg-page); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:18px;">
-              <h3 style="font-size:22px; margin-bottom:12px;">Registrar día</h3>
+          <!-- TAB 2: SEGUIMIENTO SEMANAL (1–12) + CHECKLIST SEMANAL -->
+          <div id="tab-semanal" class="hidden">
+            <form id="semanalForm" onsubmit="guardarSemana(event)" style="background:var(--bg-page); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:18px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                <h3 style="font-size:22px;">Registro Semanal &amp; Checklist Semanal</h3>
+                <span id="adhCalculadaTxt" style="font-size:12px; font-weight:800; color:var(--bronze);">Adherencia automática: 0%</span>
+              </div>
+
               <div class="grid-4">
                 <div class="form-group">
-                  <label for="dFecha">Fecha</label>
-                  <input type="date" id="dFecha" required />
+                  <label for="sSemana">Semana (1–12)</label>
+                  <select id="sSemana" onchange="cargarSemanaEnFormulario()">
+                    <option value="1">Semana 1</option>
+                    <option value="2">Semana 2</option>
+                    <option value="3">Semana 3</option>
+                    <option value="4">Semana 4</option>
+                    <option value="5">Semana 5</option>
+                    <option value="6">Semana 6</option>
+                    <option value="7">Semana 7</option>
+                    <option value="8">Semana 8</option>
+                    <option value="9">Semana 9</option>
+                    <option value="10">Semana 10</option>
+                    <option value="11">Semana 11</option>
+                    <option value="12">Semana 12</option>
+                  </select>
                 </div>
                 <div class="form-group">
-                  <label for="dPeso">Peso (kg)</label>
-                  <input type="number" step="0.1" id="dPeso" placeholder="ej. 74.5" />
+                  <label for="sFecha">Fecha</label>
+                  <input type="date" id="sFecha" required />
                 </div>
                 <div class="form-group">
-                  <label for="dAgua">Agua (L)</label>
-                  <input type="number" step="0.1" id="dAgua" placeholder="ej. 2.5" />
+                  <label for="sPeso">Peso (kg)</label>
+                  <input type="number" step="0.1" id="sPeso" placeholder="ej. 74.5" />
                 </div>
                 <div class="form-group">
-                  <label for="dSueno">Sueño (h)</label>
-                  <input type="number" step="0.5" id="dSueno" placeholder="ej. 7.5" />
+                  <label for="sEntrenos">Entrenos</label>
+                  <input type="text" id="sEntrenos" placeholder="ej. 4/4 sesiones" />
                 </div>
               </div>
-              <div class="grid-4">
+
+              <div class="grid-2">
                 <div class="form-group">
-                  <label for="dPasos">Pasos</label>
-                  <input type="number" id="dPasos" placeholder="ej. 8500" />
+                  <label for="sAdherencia">Adherencia (%) — autocalculada o editable</label>
+                  <input type="number" min="0" max="100" id="sAdherencia" placeholder="0 - 100" />
                 </div>
                 <div class="form-group">
-                  <label for="dEnergia">Energía (1–5)</label>
-                  <select id="dEnergia">
-                    <option value="5">5 · Excelente</option>
-                    <option value="4" selected>4 · Buena</option>
-                    <option value="3">3 · Normal</option>
-                    <option value="2">2 · Baja</option>
-                    <option value="1">1 · Muy baja</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="dEntreno">Entrenamiento</label>
-                  <select id="dEntreno">
-                    <option value="Cumplido">Cumplido</option>
-                    <option value="Parcial">Parcial</option>
-                    <option value="Descanso">Descanso</option>
-                    <option value="No">No cumplido</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="dNutri">Nutrición</label>
-                  <select id="dNutri">
-                    <option value="Cumplida">Cumplida</option>
-                    <option value="Parcial">Parcial</option>
-                    <option value="Libre">Comida libre</option>
-                  </select>
+                  <label for="sAjustes">Ajustes</label>
+                  <input type="text" id="sAjustes" placeholder="Ajustes de cargas o plan para la próxima semana..." />
                 </div>
               </div>
+
+              <label style="margin-bottom:6px;">Checklist Semanal</label>
+              <div class="check-grid" id="checklistBox">
+                <label class="check-item"><input type="checkbox" id="chkEntreno" onchange="recalcularAdherencia()" /> Cumplí el plan de entrenamiento</label>
+                <label class="check-item"><input type="checkbox" id="chkAlimento" onchange="recalcularAdherencia()" /> Cumplí la alimentación</label>
+                <label class="check-item"><input type="checkbox" id="chkSueno" onchange="recalcularAdherencia()" /> Dormí 7-8 horas en promedio</label>
+                <label class="check-item"><input type="checkbox" id="chkAgua" onchange="recalcularAdherencia()" /> Consumí suficiente agua</label>
+                <label class="check-item"><input type="checkbox" id="chkReporte" onchange="recalcularAdherencia()" /> Reporté mis avances</label>
+                <label class="check-item"><input type="checkbox" id="chkEnergia" onchange="recalcularAdherencia()" /> Tuve buena energía</label>
+              </div>
+
               <div class="form-group">
-                <label for="dObs">Observación del día</label>
-                <input type="text" id="dObs" placeholder="Sensaciones, fatiga, molestias o comentarios..." />
+                <label for="sObservaciones">Observaciones</label>
+                <input type="text" id="sObservaciones" placeholder="Observaciones de la semana..." />
               </div>
-              <button type="submit" class="btn btn-bronze btn-sm">Guardar registro diario</button>
+
+              <button type="submit" class="btn btn-bronze btn-sm">Guardar semana en la nube</button>
             </form>
 
+            <!-- GRÁFICA AUTOMÁTICA DE EVOLUCIÓN DE PESO -->
             <div style="background:var(--bg-page); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:18px;">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-                <h3 style="font-size:21px;">Evolución del peso (kg)</h3>
+                <h3 style="font-size:21px;">Evolución del peso semanal (kg)</h3>
                 <span id="pesoResumenTxt" style="font-size:12px; font-weight:700; color:var(--bronze);">Sin registros</span>
               </div>
               <svg id="pesoChartSvg" viewBox="0 0 640 190" style="width:100%; height:auto; display:block; background:#FFFFFF; border:1px solid var(--border); border-radius:10px;"></svg>
             </div>
 
-            <h3 style="font-size:22px;">Historial diario</h3>
+            <!-- TABLA CRONOGRAMA DE SEGUIMIENTO (SEMANAS 1–12) -->
+            <h3 style="font-size:22px;">Cronograma de Seguimiento (Semanas 1 a 12)</h3>
             <div style="overflow-x:auto;">
               <table>
                 <thead>
                   <tr>
+                    <th>Semana</th>
                     <th>Fecha</th>
                     <th>Peso</th>
-                    <th>Agua</th>
-                    <th>Sueño</th>
-                    <th>Pasos</th>
-                    <th>Energía</th>
-                    <th>Entreno</th>
-                    <th>Nutrición</th>
-                    <th>Nota</th>
+                    <th>Adherencia (%)</th>
+                    <th>Entrenos</th>
+                    <th>Observaciones</th>
+                    <th>Ajustes</th>
                   </tr>
                 </thead>
-                <tbody id="diarioTableBody"></tbody>
+                <tbody id="semanalTableBody"></tbody>
               </table>
             </div>
           </div>
 
-          <!-- TAB 3: MEDIDAS & MARCAS -->
-          <div id="tab-medidas" class="hidden">
-            <form id="medidasForm" onsubmit="guardarMedidasYMarcas(event)">
-              <h3 style="font-size:23px; margin-bottom:10px;">Antropometría</h3>
-              <div class="grid-4" style="margin-bottom:18px;">
-                <div class="form-group"><label for="mPeso">Peso (kg)</label><input type="number" step="0.1" id="mPeso" /></div>
-                <div class="form-group"><label for="mGrasa">Grasa (%)</label><input type="number" step="0.1" id="mGrasa" /></div>
-                <div class="form-group"><label for="mCintura">Cintura (cm)</label><input type="number" step="0.1" id="mCintura" /></div>
-                <div class="form-group"><label for="mCadera">Cadera (cm)</label><input type="number" step="0.1" id="mCadera" /></div>
-                <div class="form-group"><label for="mPecho">Pecho (cm)</label><input type="number" step="0.1" id="mPecho" /></div>
-                <div class="form-group"><label for="mBrazo">Brazo (cm)</label><input type="number" step="0.1" id="mBrazo" /></div>
-                <div class="form-group"><label for="mMuslo">Muslo (cm)</label><input type="number" step="0.1" id="mMuslo" /></div>
+          <!-- TAB 3: CONTROL MENSUAL & EVALUACIÓN FINAL -->
+          <div id="tab-mensual" class="hidden">
+            <form id="mensualForm" onsubmit="guardarMensualYEvaluacion(event)">
+              <h3 style="font-size:23px; margin-bottom:10px;">Control Mensual (Mes 1 · Mes 2 · Mes 3)</h3>
+              <div style="overflow-x:auto; margin-bottom:20px;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:80px;">Mes</th>
+                      <th>Peso</th>
+                      <th>Medidas</th>
+                      <th>Fotos</th>
+                      <th>Comentarios Coach</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Mes 1</strong></td>
+                      <td><input type="text" id="m1Peso" placeholder="ej. 75.0 kg" /></td>
+                      <td><input type="text" id="m1Medidas" placeholder="Cintura / cadera / brazo..." /></td>
+                      <td><input type="text" id="m1Fotos" placeholder="Frente / perfil / espalda" /></td>
+                      <td><input type="text" id="m1Coment" placeholder="Comentarios del mes 1..." /></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Mes 2</strong></td>
+                      <td><input type="text" id="m2Peso" placeholder="ej. 73.8 kg" /></td>
+                      <td><input type="text" id="m2Medidas" placeholder="Cintura / cadera / brazo..." /></td>
+                      <td><input type="text" id="m2Fotos" placeholder="Frente / perfil / espalda" /></td>
+                      <td><input type="text" id="m2Coment" placeholder="Comentarios del mes 2..." /></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Mes 3</strong></td>
+                      <td><input type="text" id="m3Peso" placeholder="ej. 72.5 kg" /></td>
+                      <td><input type="text" id="m3Medidas" placeholder="Cintura / cadera / brazo..." /></td>
+                      <td><input type="text" id="m3Fotos" placeholder="Frente / perfil / espalda" /></td>
+                      <td><input type="text" id="m3Coment" placeholder="Comentarios del mes 3..." /></td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
 
-              <h3 style="font-size:23px; margin-bottom:10px;">Marcas de Fuerza</h3>
-              <div class="grid-4" style="margin-bottom:18px;">
-                <div class="form-group"><label for="kSentadilla">Sentadilla (kg)</label><input type="number" step="0.5" id="kSentadilla" /></div>
-                <div class="form-group"><label for="kBanca">Press Banca (kg)</label><input type="number" step="0.5" id="kBanca" /></div>
-                <div class="form-group"><label for="kMuerto">Peso Muerto (kg)</label><input type="number" step="0.5" id="kMuerto" /></div>
-                <div class="form-group"><label for="kDominadas">Dominadas (reps)</label><input type="number" id="kDominadas" /></div>
+              <h3 style="font-size:23px; margin-bottom:10px;">Evaluación Final</h3>
+              <div class="grid-2" style="margin-bottom:14px;">
+                <div class="form-group">
+                  <label for="evResultados">Resultados obtenidos</label>
+                  <textarea id="evResultados" rows="2" placeholder="Síntesis de resultados alcanzados..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="evFortalezas">Fortalezas</label>
+                  <textarea id="evFortalezas" rows="2" placeholder="Puntos fuertes y constancia..."></textarea>
+                </div>
+              </div>
+              <div class="grid-2" style="margin-bottom:16px;">
+                <div class="form-group">
+                  <label for="evMejorar">Aspectos a mejorar</label>
+                  <textarea id="evMejorar" rows="2" placeholder="Áreas de oportunidad..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="evRecomendaciones">Recomendaciones para la siguiente etapa</label>
+                  <textarea id="evRecomendaciones" rows="2" placeholder="Plan anual o siguiente ciclo..."></textarea>
+                </div>
               </div>
 
-              <button type="submit" class="btn btn-dark btn-sm">Guardar medidas y marcas</button>
+              <button type="submit" class="btn btn-dark btn-sm" id="btnGuardarMensual">Guardar control mensual y evaluación</button>
             </form>
           </div>
 
@@ -505,12 +566,12 @@
               <h3 style="font-size:22px; margin-bottom:10px;">Subir foto de progreso</h3>
               <div class="grid-3">
                 <div class="form-group">
-                  <label for="phEtapa">Etapa</label>
+                  <label for="phEtapa">Etapa / Mes</label>
                   <select id="phEtapa">
-                    <option value="Día 1">Día 1 (Inicial)</option>
-                    <option value="Semana 4">Semana 4</option>
-                    <option value="Semana 8">Semana 8</option>
-                    <option value="Semana 12">Semana 12 (Final)</option>
+                    <option value="Mes 1 (Inicio)">Mes 1 (Inicio)</option>
+                    <option value="Mes 2">Mes 2</option>
+                    <option value="Mes 3 (Cierre)">Mes 3 (Cierre)</option>
+                    <option value="Control Anual">Control Anual</option>
                   </select>
                 </div>
                 <div class="form-group">
@@ -543,6 +604,8 @@
     const PORTAL_URL = "https://kevinso13.github.io/elite-motion-group/portal_emg.html";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    const CHK_IDS = ["chkEntreno", "chkAlimento", "chkSueno", "chkAgua", "chkReporte", "chkEnergia"];
+
     let currentSession = null;
     let currentRole = "atleta";
     let athletesCache = [];
@@ -550,7 +613,7 @@
     let realtimeChannel = null;
 
     document.addEventListener("DOMContentLoaded", async () => {
-      document.getElementById("dFecha").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("sFecha").value = new Date().toISOString().slice(0, 10);
       setConnState(true, "Conectado a Supabase");
       const { data: { session } } = await sb.auth.getSession();
       if (session) await manejarSesionActiva(session);
@@ -569,11 +632,18 @@
     }
 
     function cambiarTab(tabId, btn) {
-      ["resumen", "diario", "medidas", "fotos"].forEach(id => {
+      ["datos", "semanal", "mensual", "fotos"].forEach(id => {
         document.getElementById("tab-" + id).classList.toggle("hidden", id !== tabId);
       });
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
+    }
+
+    function recalcularAdherencia() {
+      const marcadas = CHK_IDS.filter(id => document.getElementById(id).checked).length;
+      const pct = Math.round((marcadas / CHK_IDS.length) * 100);
+      document.getElementById("adhCalculadaTxt").textContent = `Adherencia automática: ${pct}% (${marcadas}/6)`;
+      document.getElementById("sAdherencia").value = pct;
     }
 
     async function iniciarSesion(e) {
@@ -648,7 +718,7 @@
       box.innerHTML = athletesCache.map(a => `
         <div class="athlete-item ${currentAthlete && a.id === currentAthlete.id ? "active" : ""}" onclick="seleccionarAtleta('${a.id}')">
           <strong>${a.nombre_completo}</strong>
-          <small>${a.modalidad} · ${a.fase_actual} (Sem ${a.semana_actual}) · ${a.estado_pago}</small>
+          <small>${a.modalidad || "Híbrido"} · Sem ${a.semana_actual || 1}/12</small>
         </div>
       `).join("");
     }
@@ -678,34 +748,63 @@
       renderListaAtletas();
       document.getElementById("panelSubtitle").textContent = "Nuevo registro";
       document.getElementById("panelTitle").textContent = "Crear perfil de atleta";
-      document.getElementById("panelMeta").textContent = "Completa los datos básicos y guarda para habilitar medidas, control diario y fotos.";
+      document.getElementById("panelMeta").textContent = "Completa los datos del atleta y guarda para iniciar su tracker semanal y mensual.";
       document.getElementById("perfilForm").reset();
       document.getElementById("editId").value = "";
+      document.getElementById("fCoach").value = "Vanessa Tovar";
       const hoy = new Date(), fin = new Date(hoy);
       fin.setDate(fin.getDate() + 90);
       document.getElementById("fInicio").value = hoy.toISOString().slice(0, 10);
       document.getElementById("fFin").value = fin.toISOString().slice(0, 10);
       document.getElementById("fSemana").value = 1;
-      document.getElementById("diarioTableBody").innerHTML = "";
       renderPesoChart([]);
+      renderTablaSemanas([]);
       document.getElementById("fotosGrid").innerHTML = "";
     }
 
-    function renderPesoChart(diario) {
+    function cargarSemanaEnFormulario() {
+      const semNum = parseInt(document.getElementById("sSemana").value, 10) || 1;
+      const semanas = (currentAthlete && currentAthlete.datos_seguimiento && Array.isArray(currentAthlete.datos_seguimiento.semanas))
+        ? currentAthlete.datos_seguimiento.semanas
+        : [];
+      const reg = semanas.find(s => Number(s.semana) === semNum) || {};
+      document.getElementById("sFecha").value = reg.fecha || new Date().toISOString().slice(0, 10);
+      document.getElementById("sPeso").value = reg.peso ?? "";
+      document.getElementById("sEntrenos").value = reg.entrenos || "";
+      document.getElementById("sObservaciones").value = reg.observaciones || "";
+      document.getElementById("sAjustes").value = reg.ajustes || "";
+
+      const chk = reg.checklist || {};
+      document.getElementById("chkEntreno").checked = !!chk.entreno;
+      document.getElementById("chkAlimento").checked = !!chk.alimento;
+      document.getElementById("chkSueno").checked = !!chk.sueno;
+      document.getElementById("chkAgua").checked = !!chk.agua;
+      document.getElementById("chkReporte").checked = !!chk.reporte;
+      document.getElementById("chkEnergia").checked = !!chk.energia;
+
+      if (reg.adherencia != null && reg.adherencia !== "") {
+        document.getElementById("sAdherencia").value = reg.adherencia;
+        document.getElementById("adhCalculadaTxt").textContent = `Adherencia: ${reg.adherencia}%`;
+      } else {
+        recalcularAdherencia();
+      }
+    }
+
+    function renderPesoChart(semanas) {
       const svg = document.getElementById("pesoChartSvg");
       const summary = document.getElementById("pesoResumenTxt");
       if (!svg || !summary) return;
 
-      const puntos = (Array.isArray(diario) ? diario : [])
-        .filter(r => r.fecha && r.peso != null && !Number.isNaN(Number(r.peso)))
-        .map(r => ({ fecha: r.fecha, peso: Number(r.peso) }))
-        .sort((a, b) => a.fecha.localeCompare(b.fecha));
+      const puntos = (Array.isArray(semanas) ? semanas : [])
+        .filter(r => r.peso != null && r.peso !== "" && !Number.isNaN(Number(r.peso)))
+        .map(r => ({ sem: Number(r.semana), fecha: r.fecha || `Sem ${r.semana}`, peso: Number(r.peso) }))
+        .sort((a, b) => a.sem - b.sem);
 
       if (puntos.length < 2) {
         summary.textContent = puntos.length === 1
-          ? `1 registro (${puntos[0].peso} kg · ${puntos[0].fecha}) — agrega otro día para trazar la curva`
+          ? `Sem ${puntos[0].sem}: ${puntos[0].peso} kg — registra otra semana para trazar la curva`
           : "Sin registros de peso aún";
-        svg.innerHTML = `<text x="320" y="100" text-anchor="middle" fill="#5A5149" font-size="13" font-family="Plus Jakarta Sans, sans-serif">Registra al menos 2 fechas con peso para ver la evolución.</text>`;
+        svg.innerHTML = `<text x="320" y="100" text-anchor="middle" fill="#5A5149" font-size="13" font-family="Plus Jakarta Sans, sans-serif">Registra al menos 2 semanas con peso para ver la evolución.</text>`;
         return;
       }
 
@@ -742,12 +841,10 @@
       const dotsSvg = puntos.map((p, i) => {
         const cx = xPos(i).toFixed(1);
         const cy = yPos(p.peso).toFixed(1);
-        const lbl = p.fecha.slice(5);
-        const showX = puntos.length <= 8 || i === 0 || i === puntos.length - 1 || i % Math.ceil(puntos.length / 6) === 0;
         return `
           <circle cx="${cx}" cy="${cy}" r="4.5" fill="#231F1C" stroke="#C6A47E" stroke-width="2" />
           <text x="${cx}" y="${(Number(cy) - 8).toFixed(1)}" text-anchor="middle" fill="#1F1B18" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">${p.peso}</text>
-          ${showX ? `<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="#5A5149" font-size="10.5" font-family="Plus Jakarta Sans, sans-serif">${lbl}</text>` : ""}
+          <text x="${cx}" y="${H - 10}" text-anchor="middle" fill="#5A5149" font-size="10.5" font-family="Plus Jakarta Sans, sans-serif">S${p.sem}</text>
         `;
       }).join("");
 
@@ -765,87 +862,110 @@
       `;
     }
 
+    function renderTablaSemanas(semanas) {
+      const tb = document.getElementById("semanalTableBody");
+      const arr = Array.isArray(semanas) ? semanas : [];
+      const filas = [];
+      for (let w = 1; w <= 12; w++) {
+        const r = arr.find(x => Number(x.semana) === w) || {};
+        filas.push(`
+          <tr class="clickable-row" onclick="irASemana(${w})">
+            <td><strong>${w}</strong></td>
+            <td>${r.fecha || "—"}</td>
+            <td>${r.peso != null && r.peso !== "" ? r.peso + " kg" : "—"}</td>
+            <td>${r.adherencia != null && r.adherencia !== "" ? r.adherencia + "%" : "—"}</td>
+            <td>${r.entrenos || "—"}</td>
+            <td>${r.observaciones || "—"}</td>
+            <td>${r.ajustes || "—"}</td>
+          </tr>
+        `);
+      }
+      tb.innerHTML = filas.join("");
+    }
+
+    function irASemana(w) {
+      document.getElementById("sSemana").value = String(w);
+      cargarSemanaEnFormulario();
+    }
+
     function renderAtleta(a) {
       currentAthlete = a;
       if (currentRole === "coach") renderListaAtletas();
 
       const datos = a.datos_seguimiento || {};
-      const ant = datos.antropometria || {};
-      const mar = datos.marcas || {};
-      const diario = Array.isArray(datos.diario) ? datos.diario : [];
+      const semanas = Array.isArray(datos.semanas) ? datos.semanas : [];
+      const mensual = datos.mensual || {};
+      const evalFin = datos.evaluacion_final || {};
       const fotos = Array.isArray(datos.fotos) ? datos.fotos : [];
 
       const sem = Math.min(12, Math.max(1, a.semana_actual || 1));
       const pct = Math.round((sem / 12) * 100);
-      document.getElementById("progLabel").textContent = `Semana ${sem} de 12 · ${a.fase_actual || "Adaptación"}`;
+      document.getElementById("progLabel").textContent = `Semana ${sem} de 12 · ${datos.objetivo || a.fase_actual || "Plan 90 Días"}`;
       document.getElementById("progPct").textContent = `${pct}%`;
       document.getElementById("progFill").style.width = `${pct}%`;
 
-      document.getElementById("panelSubtitle").textContent = currentRole === "coach" ? "Gestionando atleta" : "Mi Hoja de Vida · En Vivo";
+      const adhVals = semanas.map(s => Number(s.adherencia)).filter(v => !Number.isNaN(v));
+      const adhProm = adhVals.length ? Math.round(adhVals.reduce((acc, x) => acc + x, 0) / adhVals.length) + "%" : "—";
+
+      document.getElementById("panelSubtitle").textContent = currentRole === "coach" ? "Gestionando atleta" : "Mi Performance Tracker · En Vivo";
       document.getElementById("panelTitle").textContent = a.nombre_completo;
-      document.getElementById("panelMeta").textContent = `${a.modalidad} · Usuario: ${a.usuario_portal} · ${a.correo}`;
+      document.getElementById("panelMeta").textContent = `${datos.objetivo ? "Objetivo: " + datos.objetivo + " · " : ""}Usuario: ${a.usuario_portal} · ${a.correo}`;
 
-      document.getElementById("kpiFase").textContent = a.fase_actual || "—";
-      document.getElementById("kpiSemana").textContent = `${sem} / 12`;
-      document.getElementById("kpiPago").textContent = a.estado_pago || "—";
-      document.getElementById("kpiVence").textContent = a.fecha_fin || "—";
+      document.getElementById("kpiCoach").textContent = datos.coach || "Vanessa Tovar";
+      document.getElementById("kpiSemana").textContent = `Sem ${sem} / 12`;
+      document.getElementById("kpiAdherencia").textContent = adhProm;
+      document.getElementById("kpiInicio").textContent = a.fecha_inicio || "—";
 
+      // Formulario Datos del Atleta
       document.getElementById("editId").value = a.id;
       document.getElementById("fNombre").value = a.nombre_completo || "";
       document.getElementById("fUsuario").value = a.usuario_portal || "";
       document.getElementById("fCorreo").value = a.correo || "";
-      document.getElementById("fModalidad").value = a.modalidad || "Presencial";
-      document.getElementById("fFase").value = a.fase_actual || "Adaptación";
-      document.getElementById("fSemana").value = sem;
-      document.getElementById("fPago").value = a.estado_pago || "Al día";
+      document.getElementById("fCoach").value = datos.coach || "Vanessa Tovar";
       document.getElementById("fInicio").value = a.fecha_inicio || "";
       document.getElementById("fFin").value = a.fecha_fin || "";
-      document.getElementById("fNotas").value = a.notas_coach || "";
+      document.getElementById("fSemana").value = sem;
+      document.getElementById("fObjetivo").value = datos.objetivo || "";
+      document.getElementById("fModalidad").value = a.modalidad || "Híbrido";
 
+      // Control Mensual (Mes 1, Mes 2, Mes 3)
+      [1, 2, 3].forEach(m => {
+        const md = mensual["mes" + m] || {};
+        document.getElementById(`m${m}Peso`).value = md.peso || "";
+        document.getElementById(`m${m}Medidas`).value = md.medidas || "";
+        document.getElementById(`m${m}Fotos`).value = md.fotos || "";
+        document.getElementById(`m${m}Coment`).value = md.comentarios || "";
+      });
+
+      // Evaluación Final
+      document.getElementById("evResultados").value = evalFin.resultados || "";
+      document.getElementById("evFortalezas").value = evalFin.fortalezas || "";
+      document.getElementById("evMejorar").value = evalFin.mejorar || "";
+      document.getElementById("evRecomendaciones").value = evalFin.recomendaciones || "";
+
+      // Restricción de edición: solo coach ingresa datos; atleta solo visualiza en tiempo real
       const isCoach = currentRole === "coach";
-      ["fNombre","fUsuario","fCorreo","fModalidad","fFase","fSemana","fPago","fInicio","fFin","fNotas"].forEach(id => {
+      ["fNombre","fUsuario","fCorreo","fCoach","fInicio","fFin","fSemana","fObjetivo","fModalidad"].forEach(id => {
         document.getElementById(id).disabled = !isCoach;
       });
       document.getElementById("btnGuardarPerfil").classList.toggle("hidden", !isCoach);
-      document.getElementById("diarioForm").classList.toggle("hidden", !isCoach);
-      document.getElementById("medidasForm").classList.toggle("hidden", !isCoach);
+      document.getElementById("semanalForm").classList.toggle("hidden", !isCoach);
       document.getElementById("fotoUploadForm").classList.toggle("hidden", !isCoach);
-      ["mPeso","mGrasa","mCintura","mCadera","mPecho","mBrazo","mMuslo","kSentadilla","kBanca","kMuerto","kDominadas"].forEach(id => {
+      document.getElementById("btnGuardarMensual").classList.toggle("hidden", !isCoach);
+
+      [1, 2, 3].forEach(m => {
+        ["Peso", "Medidas", "Fotos", "Coment"].forEach(k => {
+          document.getElementById(`m${m}${k}`).disabled = !isCoach;
+        });
+      });
+      ["evResultados", "evFortalezas", "evMejorar", "evRecomendaciones"].forEach(id => {
         document.getElementById(id).disabled = !isCoach;
       });
 
-      document.getElementById("mPeso").value = ant.peso_kg ?? "";
-      document.getElementById("mGrasa").value = ant.grasa_pct ?? "";
-      document.getElementById("mCintura").value = ant.cintura_cm ?? "";
-      document.getElementById("mCadera").value = ant.cadera_cm ?? "";
-      document.getElementById("mPecho").value = ant.pecho_cm ?? "";
-      document.getElementById("mBrazo").value = ant.brazo_cm ?? "";
-      document.getElementById("mMuslo").value = ant.muslo_cm ?? "";
-      document.getElementById("kSentadilla").value = mar.sentadilla_kg ?? "";
-      document.getElementById("kBanca").value = mar.banca_kg ?? "";
-      document.getElementById("kMuerto").value = mar.peso_muerto_kg ?? "";
-      document.getElementById("kDominadas").value = mar.dominadas ?? "";
-
-      renderPesoChart(diario);
-      const tb = document.getElementById("diarioTableBody");
-      if (!diario.length) {
-        tb.innerHTML = "<tr><td colspan='9' style='color:var(--text-secondary);'>Aún no hay registros diarios.</td></tr>";
-      } else {
-        const ordenados = [...diario].sort((x, y) => (y.fecha || "").localeCompare(x.fecha || ""));
-        tb.innerHTML = ordenados.map(r => `
-          <tr>
-            <td><strong>${r.fecha || "—"}</strong></td>
-            <td>${r.peso != null ? r.peso + " kg" : "—"}</td>
-            <td>${r.agua != null ? r.agua + " L" : "—"}</td>
-            <td>${r.sueno != null ? r.sueno + " h" : "—"}</td>
-            <td>${r.pasos != null ? r.pasos : "—"}</td>
-            <td>${r.energia || "—"}/5</td>
-            <td>${r.entreno || "—"}</td>
-            <td>${r.nutri || "—"}</td>
-            <td>${r.obs || ""}</td>
-          </tr>
-        `).join("");
-      }
+      document.getElementById("sSemana").value = String(sem);
+      cargarSemanaEnFormulario();
+      renderPesoChart(semanas);
+      renderTablaSemanas(semanas);
 
       const fg = document.getElementById("fotosGrid");
       if (!fotos.length) {
@@ -867,19 +987,26 @@
       e.preventDefault();
       const id = document.getElementById("editId").value || null;
       const esCreacion = !id;
-      const prevDatos = (currentAthlete && currentAthlete.datos_seguimiento) || { antropometria:{}, marcas:{}, diario:[], fotos:[] };
+      const prevDatos = (currentAthlete && currentAthlete.datos_seguimiento) || {};
+      const datosActualizados = {
+        ...prevDatos,
+        coach: document.getElementById("fCoach").value.trim() || "Vanessa Tovar",
+        objetivo: document.getElementById("fObjetivo").value.trim(),
+        semanas: Array.isArray(prevDatos.semanas) ? prevDatos.semanas : [],
+        mensual: prevDatos.mensual || {},
+        evaluacion_final: prevDatos.evaluacion_final || {},
+        fotos: Array.isArray(prevDatos.fotos) ? prevDatos.fotos : []
+      };
+
       const payload = {
         nombre_completo: document.getElementById("fNombre").value.trim(),
         usuario_portal: document.getElementById("fUsuario").value.trim(),
         correo: document.getElementById("fCorreo").value.trim(),
         modalidad: document.getElementById("fModalidad").value,
-        fase_actual: document.getElementById("fFase").value,
         semana_actual: parseInt(document.getElementById("fSemana").value, 10) || 1,
-        estado_pago: document.getElementById("fPago").value,
         fecha_inicio: document.getElementById("fInicio").value,
         fecha_fin: document.getElementById("fFin").value,
-        notas_coach: document.getElementById("fNotas").value,
-        datos_seguimiento: prevDatos
+        datos_seguimiento: datosActualizados
       };
 
       const { data, error } = id
@@ -888,6 +1015,7 @@
 
       if (error) { mostrarMensaje("Error al guardar: " + error.message, true); return; }
       currentAthlete = data;
+
       let avisoExtra = "";
       if (esCreacion && data.correo) {
         const { error: otpErr } = await sb.auth.signInWithOtp({
@@ -898,13 +1026,12 @@
             data: { nombre_completo: data.nombre_completo, rol: "atleta" }
           }
         });
-        if (otpErr) {
-          avisoExtra = ` (Nota Auth: ${otpErr.message})`;
-        } else {
-          avisoExtra = ` Se envió el enlace de acceso a ${data.correo} y el trigger vinculará su cuenta automáticamente.`;
-        }
+        avisoExtra = otpErr
+          ? ` (Nota Auth: ${otpErr.message})`
+          : ` Se envió el enlace de acceso a ${data.correo} y se enlazará automáticamente.`;
       }
-      mostrarMensaje(`Perfil de ${data.nombre_completo} guardado en Supabase.${avisoExtra}`);
+
+      mostrarMensaje(`Datos de ${data.nombre_completo} guardados en Supabase.${avisoExtra}`);
       await cargarListaAtletasCoach();
     }
 
@@ -920,42 +1047,69 @@
       mostrarMensaje(mensajeOk);
     }
 
-    async function guardarControlDiario(e) {
+    async function guardarSemana(e) {
       e.preventDefault();
       if (!currentAthlete) return;
       const datos = currentAthlete.datos_seguimiento || {};
-      const diario = Array.isArray(datos.diario) ? [...datos.diario] : [];
+      const semanas = Array.isArray(datos.semanas) ? [...datos.semanas] : [];
+      const semNum = parseInt(document.getElementById("sSemana").value, 10) || 1;
+      const pesoVal = document.getElementById("sPeso").value !== "" ? parseFloat(document.getElementById("sPeso").value) : null;
+      const adhVal = document.getElementById("sAdherencia").value !== "" ? parseInt(document.getElementById("sAdherencia").value, 10) : null;
+
       const nuevo = {
-        fecha: document.getElementById("dFecha").value,
-        peso: document.getElementById("dPeso").value ? parseFloat(document.getElementById("dPeso").value) : null,
-        agua: document.getElementById("dAgua").value ? parseFloat(document.getElementById("dAgua").value) : null,
-        sueno: document.getElementById("dSueno").value ? parseFloat(document.getElementById("dSueno").value) : null,
-        pasos: document.getElementById("dPasos").value ? parseInt(document.getElementById("dPasos").value, 10) : null,
-        energia: document.getElementById("dEnergia").value,
-        entreno: document.getElementById("dEntreno").value,
-        nutri: document.getElementById("dNutri").value,
-        obs: document.getElementById("dObs").value.trim()
+        semana: semNum,
+        fecha: document.getElementById("sFecha").value,
+        peso: pesoVal,
+        adherencia: adhVal,
+        entrenos: document.getElementById("sEntrenos").value.trim(),
+        observaciones: document.getElementById("sObservaciones").value.trim(),
+        ajustes: document.getElementById("sAjustes").value.trim(),
+        checklist: {
+          entreno: document.getElementById("chkEntreno").checked,
+          alimento: document.getElementById("chkAlimento").checked,
+          sueno: document.getElementById("chkSueno").checked,
+          agua: document.getElementById("chkAgua").checked,
+          reporte: document.getElementById("chkReporte").checked,
+          energia: document.getElementById("chkEnergia").checked
+        }
       };
-      const idx = diario.findIndex(x => x.fecha === nuevo.fecha);
-      if (idx >= 0) diario[idx] = nuevo; else diario.push(nuevo);
-      await actualizarDatosSeguimiento({ ...datos, diario }, `Control diario del ${nuevo.fecha} guardado.`);
-      document.getElementById("dObs").value = "";
+
+      const idx = semanas.findIndex(x => Number(x.semana) === semNum);
+      if (idx >= 0) semanas[idx] = nuevo; else semanas.push(nuevo);
+      await actualizarDatosSeguimiento({ ...datos, semanas }, `Semana ${semNum} guardada en la nube.`);
     }
 
-    async function guardarMedidasYMarcas(e) {
+    async function guardarMensualYEvaluacion(e) {
       e.preventDefault();
       if (!currentAthlete) return;
       const datos = currentAthlete.datos_seguimiento || {};
-      const num = id => document.getElementById(id).value ? parseFloat(document.getElementById(id).value) : null;
-      const antropometria = {
-        peso_kg: num("mPeso"), grasa_pct: num("mGrasa"), cintura_cm: num("mCintura"),
-        cadera_cm: num("mCadera"), pecho_cm: num("mPecho"), brazo_cm: num("mBrazo"), muslo_cm: num("mMuslo")
+      const mensual = {
+        mes1: {
+          peso: document.getElementById("m1Peso").value.trim(),
+          medidas: document.getElementById("m1Medidas").value.trim(),
+          fotos: document.getElementById("m1Fotos").value.trim(),
+          comentarios: document.getElementById("m1Coment").value.trim()
+        },
+        mes2: {
+          peso: document.getElementById("m2Peso").value.trim(),
+          medidas: document.getElementById("m2Medidas").value.trim(),
+          fotos: document.getElementById("m2Fotos").value.trim(),
+          comentarios: document.getElementById("m2Coment").value.trim()
+        },
+        mes3: {
+          peso: document.getElementById("m3Peso").value.trim(),
+          medidas: document.getElementById("m3Medidas").value.trim(),
+          fotos: document.getElementById("m3Fotos").value.trim(),
+          comentarios: document.getElementById("m3Coment").value.trim()
+        }
       };
-      const marcas = {
-        sentadilla_kg: num("kSentadilla"), banca_kg: num("kBanca"),
-        peso_muerto_kg: num("kMuerto"), dominadas: num("kDominadas")
+      const evaluacion_final = {
+        resultados: document.getElementById("evResultados").value.trim(),
+        fortalezas: document.getElementById("evFortalezas").value.trim(),
+        mejorar: document.getElementById("evMejorar").value.trim(),
+        recomendaciones: document.getElementById("evRecomendaciones").value.trim()
       };
-      await actualizarDatosSeguimiento({ ...datos, antropometria, marcas }, "Medidas y marcas actualizadas en la nube.");
+      await actualizarDatosSeguimiento({ ...datos, mensual, evaluacion_final }, "Control mensual y evaluación final guardados.");
     }
 
     async function subirFotoProgreso(e) {
