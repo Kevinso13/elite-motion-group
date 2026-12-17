@@ -78,17 +78,6 @@
                 <p class="text-xs text-cafe">ELITEMOTIONGROUP · Portal de 90 días</p>
             </div>
 
-            <div class="grid grid-cols-2 gap-2 bg-marfil p-1 rounded-xl border border-piedra">
-                <button type="button" id="role-tab-coach"
-                    class="py-2 px-3 rounded-lg text-xs font-bold bg-carbon text-white transition cursor-pointer">
-                    Coach
-                </button>
-                <button type="button" id="role-tab-athlete"
-                    class="py-2 px-3 rounded-lg text-xs font-bold text-cafe hover:text-carbon transition cursor-pointer">
-                    Atleta
-                </button>
-            </div>
-
             <form id="login-form" class="space-y-4">
                 <input type="hidden" id="login-role" value="coach" />
                 <div>
@@ -1124,10 +1113,7 @@
                 }
             }
 
-            roleTabCoach.addEventListener('click', () => setLoginRoleUI('coach'));
-            roleTabAthlete.addEventListener('click', () => setLoginRoleUI('athlete'));
-            document.getElementById('fill-coach-demo').addEventListener('click', () => {
-                setLoginRoleUI('coach');
+                                    document.getElementById('fill-coach-demo').addEventListener('click', () => {
                 loginEmailInput.value = 'elitemotiongroup1@gmail.com';
             });
 
@@ -1146,8 +1132,9 @@
                 }
 
                 currentAuthUser = data.session.user;
-                const metaRol = (currentAuthUser.user_metadata && currentAuthUser.user_metadata.rol) || 'atleta';
-                currentRole = metaRol === 'coach' ? 'coach' : 'atleta';
+                const signedEmail = String(currentAuthUser.email || '').toLowerCase();
+                const metaRol = (currentAuthUser.user_metadata && currentAuthUser.user_metadata.rol) || '';
+                currentRole = (metaRol === 'coach' || signedEmail === 'elitemotiongroup1@gmail.com') ? 'coach' : 'atleta';
 
                 await loadAthletesFromCloud();
                 subscribeRealtime();
@@ -2214,8 +2201,9 @@
                 const { data: { session } } = await sb.auth.getSession();
                 if (session && session.user) {
                     currentAuthUser = session.user;
-                    const metaRol = (currentAuthUser.user_metadata && currentAuthUser.user_metadata.rol) || 'atleta';
-                    currentRole = metaRol === 'coach' ? 'coach' : 'atleta';
+                    const initEmail = String(currentAuthUser.email || '').toLowerCase();
+                    const metaRol = (currentAuthUser.user_metadata && currentAuthUser.user_metadata.rol) || '';
+                    currentRole = (metaRol === 'coach' || initEmail === 'elitemotiongroup1@gmail.com') ? 'coach' : 'atleta';
                     await loadAthletesFromCloud();
                     subscribeRealtime();
                 }
