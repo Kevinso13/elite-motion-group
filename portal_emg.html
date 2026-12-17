@@ -64,90 +64,64 @@
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- =====================================================================
-         PANTALLA DE INICIO: ACCESO COACH Y ATLETA (SUPABASE AUTH)
+         PANTALLA DE INICIO SENCILLA
          ===================================================================== -->
-    <div id="login-view" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-marfil">
-        <div class="w-full max-w-4xl bg-white border border-piedra rounded-3xl shadow-md p-6 sm:p-10 fade-in">
-            <div class="text-center border-b border-piedra pb-6 mb-7">
-                <svg class="w-24 h-16 mx-auto mb-2" viewBox="0 0 180 116" role="img" xmlns="http://www.w3.org/2000/svg">
+    <div id="login-view" class="min-h-screen flex items-center justify-center p-4 bg-marfil">
+        <div class="w-full max-w-md bg-white border border-piedra rounded-2xl shadow-sm p-6 sm:p-8 space-y-5 fade-in">
+            <div class="text-center space-y-1">
+                <svg class="w-16 h-11 mx-auto" viewBox="0 0 180 116" role="img" xmlns="http://www.w3.org/2000/svg">
                     <title>ELITEMOTIONGROUP</title>
                     <path d="M44 72 L57 42 C62 32 71 26 84 22 L118 12 L110 24 L78 34 C72 36 69 39 67 45 L108 35 L101 46 L63 57 C60 58 58 60 57 63 L96 53 L88 65 L44 72 Z" fill="#8A6D50"></path>
                     <text x="90" y="100" text-anchor="middle" fill="#1F1B18" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="18" letter-spacing="7">ELITE</text>
                 </svg>
-                <p class="text-[11px] font-bold uppercase tracking-[0.26em] text-bronce">ELITEMOTIONGROUP · Ciclo de 90 Días</p>
-                <h1 class="editorial-title text-3xl sm:text-4xl font-bold text-carbon mt-1">EMG Portal y Gestión</h1>
-                <p class="text-xs sm:text-sm text-cafe mt-1">Inicia sesión para gestionar el equipo como coach o consultar tu plan, días restantes y evolución en tiempo real.</p>
+                <h1 class="editorial-title text-3xl font-bold text-carbon">Iniciar sesión</h1>
+                <p class="text-xs text-cafe">ELITEMOTIONGROUP · Portal de 90 días</p>
             </div>
 
-            <div class="grid grid-cols-2 gap-3 mb-6">
+            <div class="grid grid-cols-2 gap-2 bg-marfil p-1 rounded-xl border border-piedra">
                 <button type="button" id="role-tab-coach"
-                    class="py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-carbon text-white border-2 border-carbon transition cursor-pointer">
-                    Acceso Coach (Vanessa Tovar)
+                    class="py-2 px-3 rounded-lg text-xs font-bold bg-carbon text-white transition cursor-pointer">
+                    Coach
                 </button>
                 <button type="button" id="role-tab-athlete"
-                    class="py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-arena text-carbon border-2 border-piedra hover:border-bronce transition cursor-pointer">
-                    Acceso Atleta (Portal Celular)
+                    class="py-2 px-3 rounded-lg text-xs font-bold text-cafe hover:text-carbon transition cursor-pointer">
+                    Atleta
                 </button>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-                <div class="lg:col-span-7 bg-marfil/70 border border-piedra rounded-2xl p-5 sm:p-6">
-                    <form id="login-form" class="space-y-4">
-                        <input type="hidden" id="login-role" value="coach" />
-                        <div>
-                            <label id="login-user-label" for="login-email" class="block text-xs font-bold uppercase tracking-wider text-carbon mb-1.5">
-                                Correo del Coach
-                            </label>
-                            <input type="email" id="login-email" required autocomplete="email" placeholder="elitemotiongroup1@gmail.com"
-                                class="w-full px-4 py-3 rounded-xl bg-white border border-piedra text-sm text-carbon font-medium focus:outline-none focus:border-bronce" />
-                        </div>
-                        <div>
-                            <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-carbon mb-1.5">
-                                Contraseña
-                            </label>
-                            <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••"
-                                class="w-full px-4 py-3 rounded-xl bg-white border border-piedra text-sm text-carbon font-medium focus:outline-none focus:border-bronce" />
-                        </div>
-
-                        <div id="login-error" class="hidden text-xs font-semibold text-red-800 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
-                            Error al iniciar sesión. Verifica el correo y la contraseña.
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-                            <button type="submit" id="login-submit-btn"
-                                class="flex-1 py-3.5 px-5 rounded-xl bg-carbon hover:bg-bronce text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition shadow-xs cursor-pointer">
-                                Ingresar como Coach
-                            </button>
-                            <button type="button" id="btn-send-pass-link"
-                                class="py-3.5 px-4 rounded-xl bg-arena hover:bg-piedra border border-piedra text-carbon text-xs font-bold uppercase tracking-wider transition cursor-pointer">
-                                Crear / Cambiar Clave
-                            </button>
-                        </div>
-                        <p id="pass-link-help" class="text-[11px] text-cafe leading-relaxed">
-                            Tu usuario es el <strong>correo</strong> que registró tu coach. Si aún no tienes contraseña, escribe tu correo y pulsa <strong>Crear / Cambiar Clave</strong> para recibir un enlace de activación.
-                        </p>
-                    </form>
+            <form id="login-form" class="space-y-4">
+                <input type="hidden" id="login-role" value="coach" />
+                <div>
+                    <label id="login-user-label" for="login-email" class="block text-xs font-bold text-carbon mb-1">
+                        Correo electrónico
+                    </label>
+                    <input type="email" id="login-email" required autocomplete="email" placeholder="correo@ejemplo.com"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-marfil border border-piedra text-sm text-carbon focus:outline-none focus:border-bronce focus:bg-white" />
+                </div>
+                <div>
+                    <label for="login-password" class="block text-xs font-bold text-carbon mb-1">
+                        Contraseña
+                    </label>
+                    <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-marfil border border-piedra text-sm text-carbon focus:outline-none focus:border-bronce focus:bg-white" />
                 </div>
 
-                <div class="lg:col-span-5 bg-arena/65 border border-piedra rounded-2xl p-5 space-y-4">
-                    <div>
-                        <p class="text-[11px] font-bold uppercase tracking-widest text-bronce">Nube Supabase Activa</p>
-                        <h2 class="editorial-title text-2xl font-bold text-carbon">Cuenta Oficial</h2>
-                        <p class="text-xs text-cafe mt-0.5">Sincronización en tiempo real entre el panel del coach y el portal del atleta.</p>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-white border border-piedra space-y-1.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold text-carbon">Coach · ELITEMOTIONGROUP</span>
-                            <button type="button" id="fill-coach-demo" class="text-[11px] font-bold text-bronce hover:underline cursor-pointer">Usar correo oficial</button>
-                        </div>
-                        <p class="text-xs text-cafe">Correo: <strong class="text-carbon">elitemotiongroup1@gmail.com</strong></p>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-white border border-piedra text-xs text-cafe space-y-1">
-                        <p class="font-bold text-carbon">¿Eres atleta?</p>
-                        <p>Ingresa con el correo registrado por tu coach y tu contraseña para ver tu tiempo restante, fases, semanas, medidas, fotos y pagos en vivo.</p>
-                    </div>
+                <div id="login-error" class="hidden text-xs font-semibold text-red-800 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5">
+                    Error al iniciar sesión. Verifica el correo y la contraseña.
                 </div>
-            </div>
+
+                <button type="submit" id="login-submit-btn"
+                    class="w-full py-3 px-4 rounded-xl bg-carbon hover:bg-bronce text-white text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                    Ingresar
+                </button>
+
+                <div class="text-center pt-1">
+                    <button type="button" id="btn-send-pass-link"
+                        class="text-xs font-semibold text-bronce hover:underline cursor-pointer">
+                        Crear o restablecer contraseña por correo
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -1136,17 +1110,17 @@
                 loginRoleInput.value = role;
                 document.getElementById('login-error').classList.add('hidden');
                 if (role === 'coach') {
-                    roleTabCoach.className = 'py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-carbon text-white border-2 border-carbon transition cursor-pointer';
-                    roleTabAthlete.className = 'py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-arena text-carbon border-2 border-piedra hover:border-bronce transition cursor-pointer';
-                    loginUserLabel.textContent = 'Correo del Coach';
+                    roleTabCoach.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-carbon text-white transition cursor-pointer';
+                    roleTabAthlete.className = 'py-2 px-3 rounded-lg text-xs font-bold text-cafe hover:text-carbon transition cursor-pointer';
+                    loginUserLabel.textContent = 'Correo del coach';
                     loginEmailInput.placeholder = 'elitemotiongroup1@gmail.com';
                     loginSubmitBtn.textContent = 'Ingresar como Coach';
                 } else {
-                    roleTabAthlete.className = 'py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-bronce text-white border-2 border-bronce transition cursor-pointer';
-                    roleTabCoach.className = 'py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-arena text-carbon border-2 border-piedra hover:border-bronce transition cursor-pointer';
-                    loginUserLabel.textContent = 'Correo del Atleta';
+                    roleTabAthlete.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-bronce text-white transition cursor-pointer';
+                    roleTabCoach.className = 'py-2 px-3 rounded-lg text-xs font-bold text-cafe hover:text-carbon transition cursor-pointer';
+                    loginUserLabel.textContent = 'Correo del atleta';
                     loginEmailInput.placeholder = 'atleta@correo.com';
-                    loginSubmitBtn.textContent = 'Ingresar a mi Portal';
+                    loginSubmitBtn.textContent = 'Ingresar';
                 }
             }
 
