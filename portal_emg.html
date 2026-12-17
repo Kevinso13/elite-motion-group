@@ -79,9 +79,8 @@
             </div>
 
             <form id="login-form" class="space-y-4">
-                <input type="hidden" id="login-role" value="coach" />
                 <div>
-                    <label id="login-user-label" for="login-email" class="block text-xs font-bold text-carbon mb-1">
+                    <label for="login-email" class="block text-xs font-bold text-carbon mb-1">
                         Correo electrónico
                     </label>
                     <input type="email" id="login-email" required autocomplete="email" placeholder="correo@ejemplo.com"
@@ -928,7 +927,6 @@
                 ];
             }
 
-            // Adapta cualquier fila de public.atletas_emg a la estructura completa del tracker
             function hydrateAthleteRow(row) {
                 const d = (row.datos_seguimiento && typeof row.datos_seguimiento === 'object') ? row.datos_seguimiento : {};
                 const startDate = row.fecha_inicio || d.startDate || todayISO();
@@ -1042,7 +1040,6 @@
                     .subscribe();
             }
 
-            // ---------------- CÁLCULOS DE TIEMPO RESTANTE Y VENCIMIENTO ----------------
             function getAthleteMetrics(a) {
                 const weeks = a.weeks || [];
                 let planSum = 0, doneSum = 0, sleepSum = 0, sleepN = 0, energySum = 0, energyN = 0;
@@ -1086,36 +1083,8 @@
                 return { text: `${d} días restantes`, cls: 'bg-emerald-50 text-emerald-800 border-emerald-200', kind: 'active', days: d };
             }
 
-            // ---------------- LOGIN ----------------
-            const roleTabCoach = document.getElementById('role-tab-coach');
-            const roleTabAthlete = document.getElementById('role-tab-athlete');
-            const loginRoleInput = document.getElementById('login-role');
-            const loginUserLabel = document.getElementById('login-user-label');
             const loginEmailInput = document.getElementById('login-email');
             const loginPassInput = document.getElementById('login-password');
-            const loginSubmitBtn = document.getElementById('login-submit-btn');
-
-            function setLoginRoleUI(role) {
-                loginRoleInput.value = role;
-                document.getElementById('login-error').classList.add('hidden');
-                if (role === 'coach') {
-                    roleTabCoach.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-carbon text-white transition cursor-pointer';
-                    roleTabAthlete.className = 'py-2 px-3 rounded-lg text-xs font-bold text-cafe hover:text-carbon transition cursor-pointer';
-                    loginUserLabel.textContent = 'Correo del coach';
-                    loginEmailInput.placeholder = 'elitemotiongroup1@gmail.com';
-                    loginSubmitBtn.textContent = 'Ingresar como Coach';
-                } else {
-                    roleTabAthlete.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-bronce text-white transition cursor-pointer';
-                    roleTabCoach.className = 'py-2 px-3 rounded-lg text-xs font-bold text-cafe hover:text-carbon transition cursor-pointer';
-                    loginUserLabel.textContent = 'Correo del atleta';
-                    loginEmailInput.placeholder = 'atleta@correo.com';
-                    loginSubmitBtn.textContent = 'Ingresar';
-                }
-            }
-
-                                    document.getElementById('fill-coach-demo').addEventListener('click', () => {
-                loginEmailInput.value = 'elitemotiongroup1@gmail.com';
-            });
 
             document.getElementById('login-form').addEventListener('submit', async e => {
                 e.preventDefault();
@@ -1185,7 +1154,6 @@
                 }
             }
 
-            // ---------------- NAVEGACIÓN COACH ----------------
             function switchCoachNav(nav) {
                 coachNav = nav;
                 ['dashboard', 'enroll', 'tracker', 'alerts', 'sync'].forEach(v => {
@@ -1202,7 +1170,6 @@
                 if (nav === 'enroll') prepareEnrollForm();
                 if (nav === 'tracker') renderCoachTracker();
                 if (nav === 'alerts') renderCoachAlerts();
-                if (nav === 'sync') {}
             }
 
             document.querySelectorAll('.cnav-btn').forEach(btn => {
@@ -1310,7 +1277,6 @@
             document.getElementById('coach-search').addEventListener('input', renderCoachDashboard);
             document.getElementById('coach-filter-mod').addEventListener('change', renderCoachDashboard);
 
-            // ---------------- INSCRIBIR NUEVO ATLETA ----------------
             function nextCode() {
                 let maxN = 0;
                 athletes.forEach(a => {
@@ -1385,7 +1351,6 @@
                 switchCoachNav('tracker');
             });
 
-            // ---------------- TRACKER DEL COACH ----------------
             function getActiveCoachAthlete() {
                 return athletes.find(a => a.rowId === activeAthleteId) || athletes[0];
             }
@@ -1875,7 +1840,6 @@
                 });
             }
 
-            // Respaldo JSON
             function downloadJSON(payload, filename) {
                 const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
                 const url = URL.createObjectURL(blob);
@@ -1929,7 +1893,6 @@
                 this.value = '';
             });
 
-            // ---------------- PORTAL DEL ATLETA (SOLO LECTURA) ----------------
             function renderAthletePortal(rowId) {
                 const a = athletes.find(x => x.rowId === rowId) || athletes[0];
                 if (!a) {
@@ -2094,7 +2057,6 @@
                 document.getElementById('lightbox-modal').classList.add('hidden');
             });
 
-
             let pendingDeleteRowId = null;
 
             function openDeleteModal(rowId, name) {
@@ -2140,11 +2102,10 @@
                 }
             });
 
-            
             document.getElementById('btn-send-pass-link').addEventListener('click', async () => {
                 const email = loginEmailInput.value.trim();
                 if (!email) {
-                    showToast('Escribe primero el correo del atleta para enviar el enlace de contraseña.', true);
+                    showToast('Escribe primero el correo para enviar el enlace de contraseña.', true);
                     loginEmailInput.focus();
                     return;
                 }
@@ -2196,7 +2157,6 @@
                 }
             });
 
-                        // Sesión inicial desde Supabase Auth
             (async () => {
                 const { data: { session } } = await sb.auth.getSession();
                 if (session && session.user) {
